@@ -68,7 +68,7 @@ app_settings = [
     ("INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone",
      '"UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"'),
     ("GENERATE_INFOPLIST_FILE", "YES"),
-    ("CURRENT_PROJECT_VERSION", "28"),
+    ("CURRENT_PROJECT_VERSION", "29"),
     ("MARKETING_VERSION", "1.0"),
     ("SWIFT_EMIT_LOC_STRINGS", "YES"),
     ("CODE_SIGN_ENTITLEMENTS", "Support/App.entitlements"),
@@ -78,7 +78,7 @@ kbd_settings = [
     ("PRODUCT_NAME", '"$(TARGET_NAME)"'),
     ("INFOPLIST_FILE", "Support/Keyboard-Info.plist"),
     ("GENERATE_INFOPLIST_FILE", "YES"),
-    ("CURRENT_PROJECT_VERSION", "28"),
+    ("CURRENT_PROJECT_VERSION", "29"),
     ("MARKETING_VERSION", "1.0"),
     ("SKIP_INSTALL", "YES"),
     ("SWIFT_EMIT_LOC_STRINGS", "YES"),
@@ -422,7 +422,7 @@ def scheme(tid, name, product, is_ext, launch_tid=None, launch_name=None, launch
 
 open(f"{SCHEMES}/Kukkuniiaat.xcscheme", "w").write(
     scheme(I['appTarget'], "Kukkuniiaat", "Kukkuniiaat.app", False,
-           storekit="Support/Kukkuniiaat.storekit"))
+           storekit="../../Support/Kukkuniiaat.storekit"))
 open(f"{SCHEMES}/KukkuniiaatKeyboard.xcscheme", "w").write(
     scheme(I['kbdTarget'], "KukkuniiaatKeyboard", "KukkuniiaatKeyboard.appex", True,
            launch_tid=I['appTarget'], launch_name="Kukkuniiaat", launch_product="Kukkuniiaat.app"))

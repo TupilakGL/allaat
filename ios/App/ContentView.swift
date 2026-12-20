@@ -1,4 +1,5 @@
 import SwiftUI
+import StoreKit
 import Entitlement
 import KeyboardUI
 
@@ -21,6 +22,7 @@ struct ContentView: View {
         return days <= 1 ? T("home.trial.last") : T("home.trial", ["days": String(days)])
     }
     @Environment(\.scenePhase) private var phase
+    @State private var showManage = false
     // Written by the keyboard itself the first time it appears in an app,
     // so "seen" means it has been added in Settings and used.
     @State private var seen = KeyboardDiagnostics.lastSeen != nil
@@ -108,17 +110,27 @@ struct ContentView: View {
                     NavigationLink { PrivacyPage() } label: {
                         Row(T("home.privacy"), "lock.shield", T("home.privacy.detail"))
                     }
-                    if !purchases.isUnlocked {
-                        // in the free trial: days left, and the way to buy
-                        NavigationLink { PaywallView(purchases: purchases) } label: {
-                            Row(trialText, "clock", T("home.trial.detail"))
-                        }
-                    } else if purchases.sharedByFamily {
-                        Label(T("home.unlocked.family"), systemImage: "person.2.fill")
-                            .foregroundStyle(.green)
-                    } else {
+                    if purchases.isUnlocked {
+                        // testers and development builds
                         Label(T("home.unlocked"), systemImage: "checkmark.seal.fill")
                             .foregroundStyle(.green)
+                    } else {
+                        // the free trial's days left, or the running
+                        // subscription; both lead to Apple's page to manage
+                        // or cancel it
+                        Button { showManage = true } label: {
+                            if purchases.isInTrial {
+                                Row(trialText, "clock", T("home.trial.detail",
+                                                          ["price": purchases.product?.displayPrice ?? ""]))
+                            } else {
+                                Row(T("home.subscribed"), "checkmark.seal.fill", T("home.manage"))
+                            }
+                        }
+                        .manageSubscriptionsSheet(isPresented: $showManage)
+                        // back from Apple's page: pick up a cancellation at once
+                        .onChange(of: showManage) { _, open in
+                            if !open { Task { await purchases.refresh() } }
+                        }
                     }
                     if seen {
                         NavigationLink {

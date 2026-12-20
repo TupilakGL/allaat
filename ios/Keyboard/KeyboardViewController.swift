@@ -151,7 +151,7 @@ final class KeyboardViewController: UIInputViewController {
     }
 
     private func refreshForEntitlement() {
-        // bought, or inside the 7-day free trial
+        // subscribed (the 7-day free trial included), or a tester
         if Entitlement.canType() {
             guard panel == nil else { return }
             lockedView?.removeFromSuperview(); lockedView = nil
@@ -183,10 +183,18 @@ final class KeyboardViewController: UIInputViewController {
 
     private func showLocked() {
         let locked = LockedKeyboardView(showsNextKeyboardKey: needsInputModeSwitchKey,
-                                        message: AppText.t(Entitlement.trialEnds == nil ? "keyboard.locked" : "keyboard.locked.trialEnded"))
+                                        message: AppText.t(Self.lockedMessageKey))
         locked.onNextKeyboard = { [weak self] in self?.advanceToNextInputMode() }
         pin(locked)
         self.lockedView = locked
+    }
+
+    /// Why the keyboard is locked: a paid month ran out, the free trial
+    /// ended, or there was never a subscription.
+    private static var lockedMessageKey: String {
+        let until = Entitlement.subscribedUntil, trial = Entitlement.trialEnds
+        if until != nil, until != trial { return "keyboard.locked.expired" }
+        return trial != nil ? "keyboard.locked.trialEnded" : "keyboard.locked"
     }
 
     private func pin(_ v: UIView) {

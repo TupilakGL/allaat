@@ -1,30 +1,36 @@
 import XCTest
 @testable import Entitlement
 
-/// The 7-day free trial: when the keyboard types, and the days shown.
 final class TrialTests: XCTestCase {
+    private func days(_ n: Double) -> TimeInterval { n * 24 * 3600 }
     private let start = Date(timeIntervalSince1970: 1_800_000_000)
-    private func days(_ d: Double) -> TimeInterval { d * 24 * 3600 }
 
-    func testTrialLastsSevenDays() {
+    func testTrialEndIsSevenDaysLater() {
         XCTAssertEqual(Entitlement.trialEnd(startingAt: start), start.addingTimeInterval(days(7)))
     }
 
-    func testTypesDuringTrialOnly() {
-        let end = Entitlement.trialEnd(startingAt: start)
-        XCTAssertTrue(Entitlement.canType(unlocked: false, trialEnds: end, now: start))
-        XCTAssertTrue(Entitlement.canType(unlocked: false, trialEnds: end, now: end.addingTimeInterval(-1)))
-        XCTAssertFalse(Entitlement.canType(unlocked: false, trialEnds: end, now: end))
-        XCTAssertFalse(Entitlement.canType(unlocked: false, trialEnds: nil, now: start))
+    func testTypesUntilTheSubscriptionEnds() {
+        let end = start.addingTimeInterval(days(30))
+        XCTAssertTrue(Entitlement.canType(unlocked: false, subscribedUntil: end, willRenew: false, now: start))
+        XCTAssertTrue(Entitlement.canType(unlocked: false, subscribedUntil: end, willRenew: false, now: end.addingTimeInterval(-1)))
+        XCTAssertFalse(Entitlement.canType(unlocked: false, subscribedUntil: end, willRenew: false, now: end))
+        XCTAssertFalse(Entitlement.canType(unlocked: false, subscribedUntil: nil, willRenew: false, now: start))
     }
 
-    func testBoughtAlwaysTypes() {
-        let end = Entitlement.trialEnd(startingAt: start)
-        XCTAssertTrue(Entitlement.canType(unlocked: true, trialEnds: end, now: end.addingTimeInterval(days(100))))
-        XCTAssertTrue(Entitlement.canType(unlocked: true, trialEnds: nil, now: start))
+    func testRenewingSubscriptionGetsGraceUntilTheAppRecordsIt() {
+        let end = start.addingTimeInterval(days(30))
+        let graceEnd = end.addingTimeInterval(days(Double(Entitlement.renewalGraceDays)))
+        XCTAssertTrue(Entitlement.canType(unlocked: false, subscribedUntil: end, willRenew: true, now: end))
+        XCTAssertTrue(Entitlement.canType(unlocked: false, subscribedUntil: end, willRenew: true, now: graceEnd.addingTimeInterval(-1)))
+        XCTAssertFalse(Entitlement.canType(unlocked: false, subscribedUntil: end, willRenew: true, now: graceEnd))
     }
 
-    func testDaysLeft() {
+    func testTesterUnlockAlwaysTypes() {
+        XCTAssertTrue(Entitlement.canType(unlocked: true, subscribedUntil: nil, willRenew: false, now: start))
+        XCTAssertTrue(Entitlement.canType(unlocked: true, subscribedUntil: start, willRenew: false, now: start.addingTimeInterval(days(100))))
+    }
+
+    func testTrialDaysLeft() {
         let end = Entitlement.trialEnd(startingAt: start)
         XCTAssertEqual(Entitlement.trialDaysLeft(trialEnds: end, now: start), 7)
         XCTAssertEqual(Entitlement.trialDaysLeft(trialEnds: end, now: start.addingTimeInterval(days(0.5))), 7)

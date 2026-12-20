@@ -251,7 +251,7 @@ struct TesterTools: View {
             if PurchaseManager.testingAllowed {
                 Section {
                     if purchases.isTestingAsNewCustomer {
-                        if !purchases.isUnlocked, purchases.trialEnds != nil, purchases.canType {
+                        if purchases.isInTrial {
                             Button(T("testers.newcustomer.endtrial"), role: .destructive) {
                                 purchases.endTrialForTesting()
                             }
@@ -344,13 +344,11 @@ struct TesterTools: View {
             Section("DEBUG BUILD ONLY") {
                 Button("Lock the keyboard again", role: .destructive) {
                     purchases.debugSetUnlocked(false)
-                }
-                Button("Forget the free trial", role: .destructive) {
-                    purchases.debugSetTrialEnds(nil)
+                    purchases.debugSetSubscription(until: nil, trial: false)
                 }
                 Button("End the free trial now", role: .destructive) {
                     purchases.debugSetUnlocked(false)
-                    purchases.debugSetTrialEnds(Date().addingTimeInterval(-60))
+                    purchases.debugSetSubscription(until: Date().addingTimeInterval(-60), trial: true)
                 }
             }
             #endif

@@ -1,38 +1,7 @@
 {
   "identifier": "6A0D9E1A-0000-4000-8000-000000000001",
   "nonRenewingSubscriptions": [],
-  "products": [
-    {
-      "displayPrice": "80.00",
-      "familyShareable": true,
-      "internalID": "6A0D9E1A-0000-4000-8000-000000000002",
-      "localizations": [
-        {
-          "description": "Unlocks the Allaat keyboard for you and up to five family members (Family Sharing), forever. One payment, no subscription.",
-          "displayName": "Allaat Unlock",
-          "locale": "en_US"
-        }
-      ],
-      "productID": "com.allaat.app.unlock",
-      "referenceName": "Allaat Unlock",
-      "type": "NonConsumable"
-    },
-    {
-      "displayPrice": "0.0",
-      "familyShareable": false,
-      "internalID": "6A0D9E1A-0000-4000-8000-000000000003",
-      "localizations": [
-        {
-          "description": "Try Allaat free for 7 days. After that the keyboard stops typing until you unlock it with the one-time purchase.",
-          "displayName": "7-day Free Trial",
-          "locale": "en_US"
-        }
-      ],
-      "productID": "com.allaat.app.trial7",
-      "referenceName": "7-day Trial",
-      "type": "NonConsumable"
-    }
-  ],
+  "products": [],
   "settings": {
     "_askToBuyEnabled": false,
     "_billingIssuesEnabled": false,
@@ -42,7 +11,41 @@
     "_storefront": "DNK",
     "_storeKitErrors": []
   },
-  "subscriptionGroups": [],
+  "subscriptionGroups": [
+    {
+      "id": "6A0D9E1A-0000-4000-8000-000000000010",
+      "localizations": [],
+      "name": "Allaat",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "80.00",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6A0D9E1A-0000-4000-8000-000000000011",
+          "introductoryOffer": {
+            "internalID": "6A0D9E1A-0000-4000-8000-000000000012",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P1W"
+          },
+          "localizations": [
+            {
+              "description": "Greenlandic keyboard with word prediction. Renews monthly; 7 days free first.",
+              "displayName": "Allaat Monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.allaat.app.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Allaat Monthly",
+          "subscriptionGroupID": "6A0D9E1A-0000-4000-8000-000000000010",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
   "version": {
     "major": 3,
     "minor": 0

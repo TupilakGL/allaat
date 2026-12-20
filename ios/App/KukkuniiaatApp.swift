@@ -4,6 +4,7 @@ import Entitlement
 @main
 struct KukkuniiaatApp: App {
     @StateObject private var purchases = PurchaseManager()
+    @Environment(\.scenePhase) private var phase
     // Kalaallisut by default; the home screen switch can pick English.
     // Every screen is rebuilt when it changes, so all texts follow at once.
     @AppStorage(AppText.languageKey, store: UserDefaults(suiteName: Entitlement.appGroupID))
@@ -37,6 +38,11 @@ struct KukkuniiaatApp: App {
             }
             }
             .id(language)
+            // Each time the app comes forward: re-read the subscription, so
+            // the keyboard gets the new end date after a renewal.
+            .onChange(of: phase) { _, now in
+                if now == .active { Task { await purchases.refresh() } }
+            }
         }
     }
 }

@@ -4,6 +4,7 @@ import Entitlement
 struct PaywallView: View {
     @ObservedObject var purchases: PurchaseManager
     var onUnlocked: (() -> Void)? = nil
+    @Environment(\.dismiss) private var dismiss
     // The app's language; the whole app is rebuilt when it changes (see KukkuniiaatApp).
     @AppStorage(AppText.languageKey, store: UserDefaults(suiteName: Entitlement.appGroupID))
     private var language = "kl"
@@ -42,69 +43,52 @@ struct PaywallView: View {
                     featureRow("checkmark.circle.fill", T("buy.feature2"))
                     featureRow("checkmark.circle.fill", T("buy.feature3"))
                     featureRow("checkmark.circle.fill", T("buy.feature4"))
-                    featureRow("person.2.fill", T("buy.feature5"))
                 }
                 .padding()
                 .background(.thickMaterial, in: RoundedRectangle(cornerRadius: 16))
                 .padding(.horizontal)
 
-                if purchases.trialUsed, !purchases.canType {
+                if purchases.trialEnded {
                     Text(T("buy.trial.ended"))
                         .font(.subheadline.weight(.semibold))
                         .multilineTextAlignment(.center)
                         .padding(.horizontal)
                 }
 
-                // The free trial, offered once, with its terms shown before it
-                // starts (App Review 3.1.1): how long, what stops, the price.
-                if !purchases.trialUsed, let trial = purchases.trialProduct, let product = purchases.product {
+                // One subscription; the free trial is its introductory offer.
+                // Its terms are shown before buying (App Review 3.1.2): name,
+                // length, price per month, automatic renewal, how to cancel.
+                if let product = purchases.product {
                     VStack(spacing: 10) {
                         Button {
                             Task {
-                                await purchases.startTrial()
-                                if purchases.canType { onUnlocked?() }
+                                await purchases.subscribe()
+                                if purchases.canType { onUnlocked?(); dismiss() }
                             }
                         } label: {
-                            Text(T("buy.trial.start"))
-                                .font(.headline)
-                                .frame(maxWidth: .infinity)
-                                .padding()
-                                .background(.tint, in: RoundedRectangle(cornerRadius: 14))
-                                .foregroundStyle(.white)
+                            HStack {
+                                if purchases.isLoading {
+                                    ProgressView().tint(.white)
+                                } else {
+                                    Text(purchases.isEligibleForTrial
+                                         ? T("buy.trial.start")
+                                         : T("buy.subscribe", ["price": product.displayPrice]))
+                                        .font(.headline)
+                                }
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(.tint, in: RoundedRectangle(cornerRadius: 14))
+                            .foregroundStyle(.white)
                         }
                         .disabled(purchases.isLoading)
-                        .accessibilityHint(trial.displayName)
-                        Text(T("buy.trial.terms", ["price": product.displayPrice]))
+                        .accessibilityHint(product.displayName)
+                        Text(T(purchases.isEligibleForTrial ? "buy.trial.terms" : "buy.sub.terms",
+                               ["price": product.displayPrice]))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
                     }
-                    .padding(.horizontal)
-                }
-
-                if let product = purchases.product {
-                    Button {
-                        Task {
-                            await purchases.purchase()
-                            if purchases.isUnlocked { onUnlocked?() }
-                        }
-                    } label: {
-                        HStack {
-                            if purchases.isLoading {
-                                ProgressView().tint(.white)
-                            } else {
-                                Text(T("buy.unlock", ["price": product.displayPrice]))
-                                    .font(.headline)
-                            }
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(offersTrial ? AnyShapeStyle(.clear) : AnyShapeStyle(.tint),
-                                    in: RoundedRectangle(cornerRadius: 14))
-                        .overlay(RoundedRectangle(cornerRadius: 14).stroke(.tint, lineWidth: offersTrial ? 1.5 : 0))
-                        .foregroundStyle(offersTrial ? AnyShapeStyle(.tint) : AnyShapeStyle(.white))
-                    }
-                    .disabled(purchases.isLoading)
                     .padding(.horizontal)
                 } else {
                     ProgressView(T("buy.loading"))
@@ -114,11 +98,17 @@ struct PaywallView: View {
                 Button(T("buy.restore")) {
                     Task {
                         await purchases.restore()
-                        if purchases.isUnlocked { onUnlocked?() }
+                        if purchases.canType { onUnlocked?(); dismiss() }
                     }
                 }
                 .font(.footnote)
                 .disabled(purchases.isLoading)
+
+                HStack(spacing: 20) {
+                    Link(T("buy.terms"), destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
+                    Link(T("buy.privacy"), destination: URL(string: "https://allaat.com/privacy/")!)
+                }
+                .font(.footnote)
 
                 #if DEBUG
                 VStack(spacing: 6) {
@@ -126,12 +116,12 @@ struct PaywallView: View {
                         .font(.caption2.weight(.bold))
                         .foregroundStyle(.orange)
                     Button("Simulate trial start (7 days)") {
-                        purchases.debugSetTrialEnds(Entitlement.trialEnd(startingAt: Date()))
+                        purchases.debugSetSubscription(until: Entitlement.trialEnd(startingAt: Date()), trial: true)
                         onUnlocked?()
                     }
                     .buttonStyle(.bordered)
                     .tint(.orange)
-                    Button("Simulate purchase (unlock keyboard)") {
+                    Button("Simulate tester unlock") {
                         purchases.debugSetUnlocked(true)
                         onUnlocked?()
                     }
@@ -172,9 +162,6 @@ struct PaywallView: View {
             }
         }
     }
-
-    /// The trial button leads; the unlock button steps back beside it.
-    private var offersTrial: Bool { !purchases.trialUsed && purchases.trialProduct != nil }
 
     private func featureRow(_ icon: String, _ text: String) -> some View {
         HStack(alignment: .top, spacing: 10) {
