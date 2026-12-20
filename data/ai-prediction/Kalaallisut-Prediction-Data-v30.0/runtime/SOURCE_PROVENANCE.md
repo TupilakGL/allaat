@@ -1,0 +1,3 @@
+# v25.0 data provenance
+
+Source: Kalaallisut Prediction Data v24.0, whose SHA256SUMS.txt was checked before copying. Inherited synthetic_sentences contains 3,030 unreviewed AI-generated examples. New phrase and next-word records are deterministic contiguous spans/counts of the 2,577-sentence training partition, not independently authored sentences or measured real-world frequencies. No new language material, external dictionary, external API, pretrained weights, or authentic native-speaker contributions were imported. No linguistic certification is claimed. Inherited documentation and license are retained. See DATA_PROVENANCE_v24.md and earlier records. All new suggestion lookups are optional, disabled by default.

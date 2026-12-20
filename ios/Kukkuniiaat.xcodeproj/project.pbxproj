@@ -1,0 +1,440 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0440B2FE32CDC80EE7CCBEF0 /* Kukkuniiaat.storekit in Resources */ = {isa = PBXBuildFile; fileRef = FD6735129A2128B1CC3B73A7 /* Kukkuniiaat.storekit */; };
+		327F898F6075990D4C761AE3 /* Entitlement in Frameworks */ = {isa = PBXBuildFile; productRef = FC9A21FF6082400D32662414 /* Entitlement */; };
+		3E1F1EC01D31E87B8181BE4D /* kal.dfa in Resources */ = {isa = PBXBuildFile; fileRef = 1781F16B8B2C90A5BED3C467 /* kal.dfa */; };
+		45A29995B9142710C003C167 /* kal.frq in Resources */ = {isa = PBXBuildFile; fileRef = 9E3561B40D09D513625FD8F8 /* kal.frq */; };
+		489E720388FCDDFD4935AFB9 /* Entitlement in Frameworks */ = {isa = PBXBuildFile; productRef = 08BE3DEF482688D853B1D34E /* Entitlement */; };
+		6AEC290C3B53CE8AFF5BCAD7 /* KeyboardUI in Frameworks */ = {isa = PBXBuildFile; productRef = C4594BDCE6974C88CCD8FFB6 /* KeyboardUI */; };
+		6CE83BF1BE28ABB7DB749C85 /* KeyboardUI in Frameworks */ = {isa = PBXBuildFile; productRef = F7F7FC0B28FBD2EA6CA96892 /* KeyboardUI */; };
+		BC3D6F29819E575618686FFF /* KukkuniiaatKeyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F0997841BD67474E66F783B6 /* KukkuniiaatKeyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C471A0249FD4AE2EB1686C8F /* KalaallisutEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 3594E61E649E885EB841D379 /* KalaallisutEngine */; };
+		DA80A3A15D49C27774460A3C /* kal.bg in Resources */ = {isa = PBXBuildFile; fileRef = 0A0F46691B7F54D169446620 /* kal.bg */; };
+		F774FE57BDC5A4393F8B0FE0 /* KalaallisutEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 50DEB56B959776E11D1DC653 /* KalaallisutEngine */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1F68A1BE48BAEACEE8486C8D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 06F9FB1B4F626240315A54D9;
+			remoteInfo = KukkuniiaatKeyboard;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		435B7FD0987BE1D18114E92B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				BC3D6F29819E575618686FFF /* KukkuniiaatKeyboard.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0A0F46691B7F54D169446620 /* kal.bg */ = {isa = PBXFileReference; lastKnownFileType = file; name = kal.bg; path = ../build/kal.bg; sourceTree = "<group>"; };
+		1781F16B8B2C90A5BED3C467 /* kal.dfa */ = {isa = PBXFileReference; lastKnownFileType = file; name = kal.dfa; path = ../build/kal.dfa; sourceTree = "<group>"; };
+		8BCD5BC4CDFDF0918087C782 /* Kukkuniiaat.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Kukkuniiaat.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9E3561B40D09D513625FD8F8 /* kal.frq */ = {isa = PBXFileReference; lastKnownFileType = file; name = kal.frq; path = ../build/kal.frq; sourceTree = "<group>"; };
+		F0997841BD67474E66F783B6 /* KukkuniiaatKeyboard.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KukkuniiaatKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		FD6735129A2128B1CC3B73A7 /* Kukkuniiaat.storekit */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = Kukkuniiaat.storekit; path = Support/Kukkuniiaat.storekit; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		5E0D91DC8CD9C549CEBD6FFB /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		BFD0647AF5B6357BDAA7AF84 /* Keyboard */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Keyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		78AE8C6BEB2A40A6D824CCEE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C471A0249FD4AE2EB1686C8F /* KalaallisutEngine in Frameworks */,
+				6AEC290C3B53CE8AFF5BCAD7 /* KeyboardUI in Frameworks */,
+				327F898F6075990D4C761AE3 /* Entitlement in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C2A2F2FD058A348EC1C46354 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F774FE57BDC5A4393F8B0FE0 /* KalaallisutEngine in Frameworks */,
+				6CE83BF1BE28ABB7DB749C85 /* KeyboardUI in Frameworks */,
+				489E720388FCDDFD4935AFB9 /* Entitlement in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		328EC33DF3954DC9B83FA285 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8BCD5BC4CDFDF0918087C782 /* Kukkuniiaat.app */,
+				F0997841BD67474E66F783B6 /* KukkuniiaatKeyboard.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E50290A24C49A459B43487C5 = {
+			isa = PBXGroup;
+			children = (
+				5E0D91DC8CD9C549CEBD6FFB /* App */,
+				BFD0647AF5B6357BDAA7AF84 /* Keyboard */,
+				1781F16B8B2C90A5BED3C467 /* kal.dfa */,
+				9E3561B40D09D513625FD8F8 /* kal.frq */,
+				0A0F46691B7F54D169446620 /* kal.bg */,
+				FD6735129A2128B1CC3B73A7 /* Kukkuniiaat.storekit */,
+				328EC33DF3954DC9B83FA285 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		06F9FB1B4F626240315A54D9 /* KukkuniiaatKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DE34C91C145C53CF01C3F7D9 /* Build configuration list for PBXNativeTarget "KukkuniiaatKeyboard" */;
+			buildPhases = (
+				74C122255D8F26C3171BAA75 /* Sources */,
+				C2A2F2FD058A348EC1C46354 /* Frameworks */,
+				29F2CD2A6369012545F27608 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				BFD0647AF5B6357BDAA7AF84 /* Keyboard */,
+			);
+			name = KukkuniiaatKeyboard;
+			packageProductDependencies = (
+				50DEB56B959776E11D1DC653 /* KalaallisutEngine */,
+				F7F7FC0B28FBD2EA6CA96892 /* KeyboardUI */,
+				08BE3DEF482688D853B1D34E /* Entitlement */,
+			);
+			productName = KukkuniiaatKeyboard;
+			productReference = F0997841BD67474E66F783B6 /* KukkuniiaatKeyboard.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C13732C8E715C9BEE4FA51C9 /* Kukkuniiaat */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8E040F02DDDF06E4C67F15D2 /* Build configuration list for PBXNativeTarget "Kukkuniiaat" */;
+			buildPhases = (
+				971ED9D05B25DB6C4D7680D4 /* Sources */,
+				78AE8C6BEB2A40A6D824CCEE /* Frameworks */,
+				364863F9F2E558B0F50473FC /* Resources */,
+				435B7FD0987BE1D18114E92B /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				28BA7C55124F4A6A140B1B0D /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5E0D91DC8CD9C549CEBD6FFB /* App */,
+			);
+			name = Kukkuniiaat;
+			packageProductDependencies = (
+				3594E61E649E885EB841D379 /* KalaallisutEngine */,
+				C4594BDCE6974C88CCD8FFB6 /* KeyboardUI */,
+				FC9A21FF6082400D32662414 /* Entitlement */,
+			);
+			productName = Kukkuniiaat;
+			productReference = 8BCD5BC4CDFDF0918087C782 /* Kukkuniiaat.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		98F54143AB4E86B28C3AFEE0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					06F9FB1B4F626240315A54D9 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					C13732C8E715C9BEE4FA51C9 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+				};
+			};
+			buildConfigurationList = 642847098F0B60C253877A57 /* Build configuration list for PBXProject "Kukkuniiaat" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				kl,
+				Base,
+			);
+			mainGroup = E50290A24C49A459B43487C5;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				EA14623075E8914AC366FB8C /* XCLocalSwiftPackageReference "../KalaallisutEngine" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 328EC33DF3954DC9B83FA285 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C13732C8E715C9BEE4FA51C9 /* Kukkuniiaat */,
+				06F9FB1B4F626240315A54D9 /* KukkuniiaatKeyboard */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		29F2CD2A6369012545F27608 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3E1F1EC01D31E87B8181BE4D /* kal.dfa in Resources */,
+				45A29995B9142710C003C167 /* kal.frq in Resources */,
+				DA80A3A15D49C27774460A3C /* kal.bg in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		364863F9F2E558B0F50473FC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0440B2FE32CDC80EE7CCBEF0 /* Kukkuniiaat.storekit in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		74C122255D8F26C3171BAA75 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		971ED9D05B25DB6C4D7680D4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		28BA7C55124F4A6A140B1B0D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 06F9FB1B4F626240315A54D9 /* KukkuniiaatKeyboard */;
+			targetProxy = 1F68A1BE48BAEACEE8486C8D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		5A8C91857F674E16E2724F47 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Support/App.entitlements;
+				CURRENT_PROJECT_VERSION = 27;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Support/App-Info.plist";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_CFBundleDisplayName = Allaat;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.allaat.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		67B845E3C774B9A155E61E53 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Support/Keyboard.entitlements;
+				CURRENT_PROJECT_VERSION = 27;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Support/Keyboard-Info.plist";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.allaat.app.keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		811CB99F7A296F7846C18A7F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = FF36743JY3;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = s;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		D08DD63EED508AD30D0CB0B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = FF36743JY3;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D7EEEB1096F9239500C64E5C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Support/Keyboard.entitlements;
+				CURRENT_PROJECT_VERSION = 27;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Support/Keyboard-Info.plist";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.allaat.app.keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		E9B2E96ABC5F6856F2BE79CF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Support/App.entitlements;
+				CURRENT_PROJECT_VERSION = 27;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Support/App-Info.plist";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_CFBundleDisplayName = Allaat;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.allaat.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		642847098F0B60C253877A57 /* Build configuration list for PBXProject "Kukkuniiaat" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D08DD63EED508AD30D0CB0B4 /* Debug */,
+				811CB99F7A296F7846C18A7F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8E040F02DDDF06E4C67F15D2 /* Build configuration list for PBXNativeTarget "Kukkuniiaat" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E9B2E96ABC5F6856F2BE79CF /* Debug */,
+				5A8C91857F674E16E2724F47 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DE34C91C145C53CF01C3F7D9 /* Build configuration list for PBXNativeTarget "KukkuniiaatKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D7EEEB1096F9239500C64E5C /* Debug */,
+				67B845E3C774B9A155E61E53 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		EA14623075E8914AC366FB8C /* XCLocalSwiftPackageReference "../KalaallisutEngine" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../KalaallisutEngine;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		08BE3DEF482688D853B1D34E /* Entitlement */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Entitlement;
+		};
+		3594E61E649E885EB841D379 /* KalaallisutEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KalaallisutEngine;
+		};
+		50DEB56B959776E11D1DC653 /* KalaallisutEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KalaallisutEngine;
+		};
+		C4594BDCE6974C88CCD8FFB6 /* KeyboardUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KeyboardUI;
+		};
+		F7F7FC0B28FBD2EA6CA96892 /* KeyboardUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KeyboardUI;
+		};
+		FC9A21FF6082400D32662414 /* Entitlement */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Entitlement;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+}

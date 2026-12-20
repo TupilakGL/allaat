@@ -1,0 +1,37 @@
+test	passed
+default disabled	1
+disabled event not stored	1
+all historical disabled rankings exact	1
+all historical empty enabled rankings exact	1
+deny gate	1
+unknown not automatically learned	1
+invalid token excluded	1
+accepted word promoted	1
+boost capped	1
+rejections demote	1
+counter capped	1
+explicit custom added	1
+prefix gate	1
+context saved	1
+no context next result leak	1
+phrase requires explicit save	1
+phrase prefix	1
+completed correction available	1
+unfinished protected	1
+protected qujanaq	1
+protected qujan	1
+protected zztestword	1
+protected zztest	1
+old phrase hidden	1
+old boost expired	1
+all historical consent-off rankings exact with populated data	1
+pause prevents learning	1
+all historical paused rankings exact with populated data	1
+pause hides private phrase	1
+prune stale automatic words	1
+explicit word persists	1
+prune stale phrase	1
+reset all data	1
+reset disables	1
+foreign keys valid	1
+test integrity	1

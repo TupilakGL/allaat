@@ -1,0 +1,24 @@
+### Lists the analyser's stems by part of speech for the Explorer app (run in build/):
+###   ../build/foma-src/foma/foma -f ../tools/lemmas.foma   → stems_n/v/prop/other.txt
+
+load stack kal.foma
+define KAL ;
+define Lo [a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|æ|ø|å|é|á|í|ú|ó|ü|ö|ä|%-|%'] ;
+define Up [A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z|Æ|Ø|Å] ;
+define Stem [Lo | Up] Lo* ;
+define U KAL.u ;
+regex [ U .o. [ Stem [%+N:0] [?:0]* ] ].l ;
+print size
+print lower-words > stems_n.txt
+clear stack
+regex [ U .o. [ Stem [%+V:0] [?:0]* ] ].l ;
+print size
+print lower-words > stems_v.txt
+clear stack
+regex [ U .o. [ Stem [%+Prop:0] [?:0]* ] ].l ;
+print size
+print lower-words > stems_prop.txt
+clear stack
+regex [ U .o. [ Stem [[%+Pron|%+Interj|%+part|%+Adv|%+Conj|%+PersPron|%+DemPron|%+IndefPron|%+IntPron|%+ReflPron|%+Num]:0] [?:0]* ] ].l ;
+print size
+print lower-words > stems_other.txt

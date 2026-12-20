@@ -1,0 +1,760 @@
+[
+  {
+    "lemma": "nerivoq",
+    "meaning": "eat",
+    "forms": {
+      "1sg": "nerivunga",
+      "2sg": "nerivutit",
+      "3sg": "nerivoq",
+      "1pl": "nerivugut",
+      "2pl": "nerivusi",
+      "3pl": "nerivut"
+    }
+  },
+  {
+    "lemma": "sulivoq",
+    "meaning": "work",
+    "forms": {
+      "1sg": "sulivunga",
+      "2sg": "sulivutit",
+      "3sg": "sulivoq",
+      "1pl": "sulivugut",
+      "2pl": "sulivusi",
+      "3pl": "sulivut"
+    }
+  },
+  {
+    "lemma": "atuarpoq",
+    "meaning": "read",
+    "forms": {
+      "1sg": "atuarpunga",
+      "2sg": "atuarputit",
+      "3sg": "atuarpoq",
+      "1pl": "atuarpugut",
+      "2pl": "atuarpusi",
+      "3pl": "atuarput"
+    }
+  },
+  {
+    "lemma": "allappoq",
+    "meaning": "write",
+    "forms": {
+      "1sg": "allappunga",
+      "2sg": "allapputit",
+      "3sg": "allappoq",
+      "1pl": "allappugut",
+      "2pl": "allappusi",
+      "3pl": "allapput"
+    }
+  },
+  {
+    "lemma": "angalavoq",
+    "meaning": "travel",
+    "forms": {
+      "1sg": "angalavunga",
+      "2sg": "angalavutit",
+      "3sg": "angalavoq",
+      "1pl": "angalavugut",
+      "2pl": "angalavusi",
+      "3pl": "angalavut"
+    }
+  },
+  {
+    "lemma": "sinippoq",
+    "meaning": "sleep",
+    "forms": {
+      "1sg": "sinippunga",
+      "2sg": "sinipputit",
+      "3sg": "sinippoq",
+      "1pl": "sinippugut",
+      "2pl": "sinippusi",
+      "3pl": "sinipput"
+    }
+  },
+  {
+    "lemma": "pisuppoq",
+    "meaning": "walk",
+    "forms": {
+      "1sg": "pisuppunga",
+      "2sg": "pisupputit",
+      "3sg": "pisuppoq",
+      "1pl": "pisuppugut",
+      "2pl": "pisuppusi",
+      "3pl": "pisupput"
+    }
+  },
+  {
+    "lemma": "nuannaarpoq",
+    "meaning": "be happy",
+    "forms": {
+      "1sg": "nuannaarpunga",
+      "2sg": "nuannaarputit",
+      "3sg": "nuannaarpoq",
+      "1pl": "nuannaarpugut",
+      "2pl": "nuannaarpusi",
+      "3pl": "nuannaarput"
+    }
+  },
+  {
+    "lemma": "qasuvoq",
+    "meaning": "be tired",
+    "forms": {
+      "1sg": "qasuvunga",
+      "2sg": "qasuvutit",
+      "3sg": "qasuvoq",
+      "1pl": "qasuvugut",
+      "2pl": "qasuvusi",
+      "3pl": "qasuvut"
+    }
+  },
+  {
+    "lemma": "imerpoq",
+    "meaning": "drink",
+    "forms": {
+      "1sg": "imerpunga",
+      "2sg": "imerputit",
+      "3sg": "imerpoq",
+      "1pl": "imerpugut",
+      "2pl": "imerpusi",
+      "3pl": "imerput"
+    }
+  },
+  {
+    "lemma": "utaqqivoq",
+    "meaning": "wait",
+    "forms": {
+      "1sg": "utaqqivunga",
+      "2sg": "utaqqivutit",
+      "3sg": "utaqqivoq",
+      "1pl": "utaqqivugut",
+      "2pl": "utaqqivusi",
+      "3pl": "utaqqivut"
+    }
+  },
+  {
+    "lemma": "tikippoq",
+    "meaning": "arrive",
+    "forms": {
+      "1sg": "tikippunga",
+      "2sg": "tikipputit",
+      "3sg": "tikippoq",
+      "1pl": "tikippugut",
+      "2pl": "tikippusi",
+      "3pl": "tikipput"
+    }
+  },
+  {
+    "lemma": "aallarpoq",
+    "meaning": "depart",
+    "forms": {
+      "1sg": "aallarpunga",
+      "2sg": "aallarputit",
+      "3sg": "aallarpoq",
+      "1pl": "aallarpugut",
+      "2pl": "aallarpusi",
+      "3pl": "aallarput"
+    }
+  },
+  {
+    "lemma": "angerlarpoq",
+    "meaning": "go home",
+    "forms": {
+      "1sg": "angerlarpunga",
+      "2sg": "angerlarputit",
+      "3sg": "angerlarpoq",
+      "1pl": "angerlarpugut",
+      "2pl": "angerlarpusi",
+      "3pl": "angerlarput"
+    }
+  },
+  {
+    "lemma": "oqaluppoq",
+    "meaning": "speak",
+    "forms": {
+      "1sg": "oqaluppunga",
+      "2sg": "oqalupputit",
+      "3sg": "oqaluppoq",
+      "1pl": "oqaluppugut",
+      "2pl": "oqaluppusi",
+      "3pl": "oqalupput"
+    }
+  },
+  {
+    "lemma": "ilinniarpoq",
+    "meaning": "study",
+    "forms": {
+      "1sg": "ilinniarpunga",
+      "2sg": "ilinniarputit",
+      "3sg": "ilinniarpoq",
+      "1pl": "ilinniarpugut",
+      "2pl": "ilinniarpusi",
+      "3pl": "ilinniarput"
+    }
+  },
+  {
+    "lemma": "makippoq",
+    "meaning": "get up",
+    "forms": {
+      "1sg": "makippunga",
+      "2sg": "makipputit",
+      "3sg": "makippoq",
+      "1pl": "makippugut",
+      "2pl": "makippusi",
+      "3pl": "makipput"
+    }
+  },
+  {
+    "lemma": "qujavoq",
+    "meaning": "give thanks",
+    "forms": {
+      "1sg": "qujavunga",
+      "2sg": "qujavutit",
+      "3sg": "qujavoq",
+      "1pl": "qujavugut",
+      "2pl": "qujavusi",
+      "3pl": "qujavut"
+    }
+  },
+  {
+    "lemma": "aliasuppoq",
+    "meaning": "be sad",
+    "forms": {
+      "1sg": "aliasuppunga",
+      "2sg": "aliasupputit",
+      "3sg": "aliasuppoq",
+      "1pl": "aliasuppugut",
+      "2pl": "aliasuppusi",
+      "3pl": "aliasupput"
+    }
+  },
+  {
+    "lemma": "kamappoq",
+    "meaning": "be angry",
+    "forms": {
+      "1sg": "kamappunga",
+      "2sg": "kamapputit",
+      "3sg": "kamappoq",
+      "1pl": "kamappugut",
+      "2pl": "kamappusi",
+      "3pl": "kamapput"
+    }
+  },
+  {
+    "lemma": "ernumavoq",
+    "meaning": "worry",
+    "forms": {
+      "1sg": "ernumavunga",
+      "2sg": "ernumavutit",
+      "3sg": "ernumavoq",
+      "1pl": "ernumavugut",
+      "2pl": "ernumavusi",
+      "3pl": "ernumavut"
+    }
+  },
+  {
+    "lemma": "periarfissaqarpoq",
+    "meaning": "have an opportunity",
+    "forms": {
+      "1sg": "periarfissaqarpunga",
+      "2sg": "periarfissaqarputit",
+      "3sg": "periarfissaqarpoq",
+      "1pl": "periarfissaqarpugut",
+      "2pl": "periarfissaqarpusi",
+      "3pl": "periarfissaqarput"
+    }
+  },
+  {
+    "lemma": "sianerpoq",
+    "meaning": "telephone",
+    "forms": {
+      "1sg": "sianerpunga",
+      "2sg": "sianerputit",
+      "3sg": "sianerpoq",
+      "1pl": "sianerpugut",
+      "2pl": "sianerpusi",
+      "3pl": "sianerput"
+    }
+  },
+  {
+    "lemma": "tusarnaarpoq",
+    "meaning": "listen",
+    "forms": {
+      "1sg": "tusarnaarpunga",
+      "2sg": "tusarnaarputit",
+      "3sg": "tusarnaarpoq",
+      "1pl": "tusarnaarpugut",
+      "2pl": "tusarnaarpusi",
+      "3pl": "tusarnaarput"
+    }
+  },
+  {
+    "lemma": "erinarsorpoq",
+    "meaning": "sing",
+    "forms": {
+      "1sg": "erinarsorpunga",
+      "2sg": "erinarsorputit",
+      "3sg": "erinarsorpoq",
+      "1pl": "erinarsorpugut",
+      "2pl": "erinarsorpusi",
+      "3pl": "erinarsorput"
+    }
+  },
+  {
+    "lemma": "isiginnaarpoq",
+    "meaning": "watch",
+    "forms": {
+      "1sg": "isiginnaarpunga",
+      "2sg": "isiginnaarputit",
+      "3sg": "isiginnaarpoq",
+      "1pl": "isiginnaarpugut",
+      "2pl": "isiginnaarpusi",
+      "3pl": "isiginnaarput"
+    }
+  },
+  {
+    "lemma": "qasuersaarpoq",
+    "meaning": "rest",
+    "forms": {
+      "1sg": "qasuersaarpunga",
+      "2sg": "qasuersaarputit",
+      "3sg": "qasuersaarpoq",
+      "1pl": "qasuersaarpugut",
+      "2pl": "qasuersaarpusi",
+      "3pl": "qasuersaarput"
+    }
+  },
+  {
+    "lemma": "eqqarsarpoq",
+    "meaning": "think",
+    "forms": {
+      "1sg": "eqqarsarpunga",
+      "2sg": "eqqarsarputit",
+      "3sg": "eqqarsarpoq",
+      "1pl": "eqqarsarpugut",
+      "2pl": "eqqarsarpusi",
+      "3pl": "eqqarsarput"
+    }
+  },
+  {
+    "lemma": "oqaloqarpoq",
+    "meaning": "have a conversation",
+    "forms": {
+      "1sg": "oqaloqarpunga",
+      "2sg": "oqaloqarputit",
+      "3sg": "oqaloqarpoq",
+      "1pl": "oqaloqarpugut",
+      "2pl": "oqaloqarpusi",
+      "3pl": "oqaloqarput"
+    }
+  },
+  {
+    "lemma": "ilisimavoq",
+    "meaning": "know",
+    "forms": {
+      "1sg": "ilisimavunga",
+      "2sg": "ilisimavutit",
+      "3sg": "ilisimavoq",
+      "1pl": "ilisimavugut",
+      "2pl": "ilisimavusi",
+      "3pl": "ilisimavut"
+    }
+  },
+  {
+    "lemma": "piarpoq",
+    "meaning": "hurry",
+    "forms": {
+      "1sg": "piarpunga",
+      "2sg": "piarputit",
+      "3sg": "piarpoq",
+      "1pl": "piarpugut",
+      "2pl": "piarpusi",
+      "3pl": "piarput"
+    }
+  },
+  {
+    "lemma": "nipilersorpoq",
+    "meaning": "play music",
+    "forms": {
+      "1sg": "nipilersorpunga",
+      "2sg": "nipilersorputit",
+      "3sg": "nipilersorpoq",
+      "1pl": "nipilersorpugut",
+      "2pl": "nipilersorpusi",
+      "3pl": "nipilersorput"
+    }
+  },
+  {
+    "lemma": "assiliivoq",
+    "meaning": "take photographs",
+    "forms": {
+      "1sg": "assiliivunga",
+      "2sg": "assiliivutit",
+      "3sg": "assiliivoq",
+      "1pl": "assiliivugut",
+      "2pl": "assiliivusi",
+      "3pl": "assiliivut"
+    }
+  },
+  {
+    "lemma": "kaappoq",
+    "meaning": "be hungry",
+    "forms": {
+      "1sg": "kaappunga",
+      "2sg": "kaapputit",
+      "3sg": "kaappoq",
+      "1pl": "kaappugut",
+      "2pl": "kaappusi",
+      "3pl": "kaapput"
+    }
+  },
+  {
+    "lemma": "nillerpoq",
+    "meaning": "be cold",
+    "forms": {
+      "1sg": "nillerpunga",
+      "2sg": "nillerputit",
+      "3sg": "nillerpoq",
+      "1pl": "nillerpugut",
+      "2pl": "nillerpusi",
+      "3pl": "nillerput"
+    }
+  },
+  {
+    "lemma": "kissarpoq",
+    "meaning": "be hot",
+    "forms": {
+      "1sg": "kissarpunga",
+      "2sg": "kissarputit",
+      "3sg": "kissarpoq",
+      "1pl": "kissarpugut",
+      "2pl": "kissarpusi",
+      "3pl": "kissarput"
+    }
+  },
+  {
+    "lemma": "anivoq",
+    "meaning": "go out",
+    "forms": {
+      "1sg": "anivunga",
+      "2sg": "anivutit",
+      "3sg": "anivoq",
+      "1pl": "anivugut",
+      "2pl": "anivusi",
+      "3pl": "anivut"
+    }
+  },
+  {
+    "lemma": "iserpoq",
+    "meaning": "enter",
+    "forms": {
+      "1sg": "iserpunga",
+      "2sg": "iserputit",
+      "3sg": "iserpoq",
+      "1pl": "iserpugut",
+      "2pl": "iserpusi",
+      "3pl": "iserput"
+    }
+  },
+  {
+    "lemma": "pisiniarpoq",
+    "meaning": "shop",
+    "forms": {
+      "1sg": "pisiniarpunga",
+      "2sg": "pisiniarputit",
+      "3sg": "pisiniarpoq",
+      "1pl": "pisiniarpugut",
+      "2pl": "pisiniarpusi",
+      "3pl": "pisiniarput"
+    }
+  },
+  {
+    "lemma": "sungiusaavoq",
+    "meaning": "train",
+    "forms": {
+      "1sg": "sungiusaavunga",
+      "2sg": "sungiusaavutit",
+      "3sg": "sungiusaavoq",
+      "1pl": "sungiusaavugut",
+      "2pl": "sungiusaavusi",
+      "3pl": "sungiusaavut"
+    }
+  },
+  {
+    "lemma": "qungujippoq",
+    "meaning": "smile",
+    "forms": {
+      "1sg": "qungujippunga",
+      "2sg": "qungujipputit",
+      "3sg": "qungujippoq",
+      "1pl": "qungujippugut",
+      "2pl": "qungujippusi",
+      "3pl": "qungujipput"
+    }
+  },
+  {
+    "lemma": "ataatsimiippoq",
+    "meaning": "attend a meeting",
+    "forms": {
+      "1sg": "ataatsimiippunga",
+      "2sg": "ataatsimiipputit",
+      "3sg": "ataatsimiippoq",
+      "1pl": "ataatsimiippugut",
+      "2pl": "ataatsimiippusi",
+      "3pl": "ataatsimiipput"
+    }
+  },
+  {
+    "lemma": "pinnguarpoq",
+    "meaning": "play",
+    "forms": {
+      "1sg": "pinnguarpunga",
+      "2sg": "pinnguarputit",
+      "3sg": "pinnguarpoq",
+      "1pl": "pinnguarpugut",
+      "2pl": "pinnguarpusi",
+      "3pl": "pinnguarput"
+    }
+  },
+  {
+    "lemma": "naluppoq",
+    "meaning": "swim / not know",
+    "forms": {
+      "1sg": "naluppunga",
+      "2sg": "nalupputit",
+      "3sg": "naluppoq",
+      "1pl": "naluppugut",
+      "2pl": "naluppusi",
+      "3pl": "nalupput"
+    }
+  },
+  {
+    "lemma": "nassiussivoq",
+    "meaning": "send",
+    "forms": {
+      "1sg": "nassiussivunga",
+      "2sg": "nassiussivutit",
+      "3sg": "nassiussivoq",
+      "1pl": "nassiussivugut",
+      "2pl": "nassiussivusi",
+      "3pl": "nassiussivut"
+    }
+  },
+  {
+    "lemma": "allagarsivoq",
+    "meaning": "receive a letter",
+    "forms": {
+      "1sg": "allagarsivunga",
+      "2sg": "allagarsivutit",
+      "3sg": "allagarsivoq",
+      "1pl": "allagarsivugut",
+      "2pl": "allagarsivusi",
+      "3pl": "allagarsivut"
+    }
+  },
+  {
+    "lemma": "atuartitsivoq",
+    "meaning": "teach",
+    "forms": {
+      "1sg": "atuartitsivunga",
+      "2sg": "atuartitsivutit",
+      "3sg": "atuartitsivoq",
+      "1pl": "atuartitsivugut",
+      "2pl": "atuartitsivusi",
+      "3pl": "atuartitsivut"
+    }
+  },
+  {
+    "lemma": "misissuisarpoq",
+    "meaning": "usually examine",
+    "forms": {
+      "1sg": "misissuisarpunga",
+      "2sg": "misissuisarputit",
+      "3sg": "misissuisarpoq",
+      "1pl": "misissuisarpugut",
+      "2pl": "misissuisarpusi",
+      "3pl": "misissuisarput"
+    }
+  },
+  {
+    "lemma": "apeqquteqarpoq",
+    "meaning": "have a question",
+    "forms": {
+      "1sg": "apeqquteqarpunga",
+      "2sg": "apeqquteqarputit",
+      "3sg": "apeqquteqarpoq",
+      "1pl": "apeqquteqarpugut",
+      "2pl": "apeqquteqarpusi",
+      "3pl": "apeqquteqarput"
+    }
+  },
+  {
+    "lemma": "ikiuivoq",
+    "meaning": "help",
+    "forms": {
+      "1sg": "ikiuivunga",
+      "2sg": "ikiuivutit",
+      "3sg": "ikiuivoq",
+      "1pl": "ikiuivugut",
+      "2pl": "ikiuivusi",
+      "3pl": "ikiuivut"
+    }
+  },
+  {
+    "lemma": "illu",
+    "meaning": "house",
+    "forms": {
+      "noun.sg.abs": "illu",
+      "noun.sg.rel": "illup",
+      "noun.sg.loc": "illumi",
+      "noun.sg.all": "illumut",
+      "noun.sg.abl": "illumit",
+      "noun.sg.prol": "illukkut",
+      "noun.sg.ins": "illumik",
+      "noun.pl.abs": "illut",
+      "noun.pl.loc": "illuni",
+      "noun.pl.all": "illunut",
+      "noun.pl.abl": "illunit",
+      "noun.pl.ins": "illunik"
+    }
+  },
+  {
+    "lemma": "nuna",
+    "meaning": "land",
+    "forms": {
+      "noun.sg.abs": "nuna",
+      "noun.sg.rel": "nunap",
+      "noun.sg.loc": "nunami",
+      "noun.sg.all": "nunamut",
+      "noun.sg.abl": "nunamit",
+      "noun.sg.prol": "nunakkut",
+      "noun.sg.ins": "nunamik",
+      "noun.pl.abs": "nunat",
+      "noun.pl.loc": "nunani",
+      "noun.pl.all": "nunanut",
+      "noun.pl.abl": "nunanit",
+      "noun.pl.ins": "nunanik"
+    }
+  },
+  {
+    "lemma": "illoqarfik",
+    "meaning": "town",
+    "forms": {
+      "noun.sg.abs": "illoqarfik",
+      "noun.sg.rel": "illoqarfiup",
+      "noun.sg.loc": "illoqarfimmi",
+      "noun.sg.all": "illoqarfimmut",
+      "noun.sg.abl": "illoqarfimmit",
+      "noun.sg.prol": "illoqarfikkut",
+      "noun.sg.ins": "illoqarfimmik",
+      "noun.pl.abs": "illoqarfiit",
+      "noun.pl.loc": "illoqarfinni",
+      "noun.pl.all": "illoqarfinnut",
+      "noun.pl.abl": "illoqarfinnit",
+      "noun.pl.ins": "illoqarfinnik"
+    }
+  },
+  {
+    "lemma": "atuarfik",
+    "meaning": "school",
+    "forms": {
+      "noun.sg.abs": "atuarfik",
+      "noun.sg.rel": "atuarfiup",
+      "noun.sg.loc": "atuarfimmi",
+      "noun.sg.all": "atuarfimmut",
+      "noun.sg.abl": "atuarfimmit",
+      "noun.sg.prol": "atuarfikkut",
+      "noun.sg.ins": "atuarfimmik",
+      "noun.pl.abs": "atuarfiit",
+      "noun.pl.loc": "atuarfinni",
+      "noun.pl.all": "atuarfinnut",
+      "noun.pl.abl": "atuarfinnit",
+      "noun.pl.ins": "atuarfinnik"
+    }
+  },
+  {
+    "lemma": "suliffik",
+    "meaning": "workplace",
+    "forms": {
+      "noun.sg.abs": "suliffik",
+      "noun.sg.rel": "suliffiup",
+      "noun.sg.loc": "suliffimmi",
+      "noun.sg.all": "suliffimmut",
+      "noun.sg.abl": "suliffimmit",
+      "noun.sg.prol": "suliffikkut",
+      "noun.sg.ins": "suliffimmik",
+      "noun.pl.abs": "suliffiit",
+      "noun.pl.loc": "suliffinni",
+      "noun.pl.all": "suliffinnut",
+      "noun.pl.abl": "suliffinnit",
+      "noun.pl.ins": "suliffinnik"
+    }
+  },
+  {
+    "lemma": "umiarsuaq",
+    "meaning": "ship",
+    "forms": {
+      "noun.sg.abs": "umiarsuaq",
+      "noun.sg.rel": "umiarsuup",
+      "noun.sg.loc": "umiarsuarmi",
+      "noun.sg.all": "umiarsuarmut",
+      "noun.sg.abl": "umiarsuarmit",
+      "noun.sg.ins": "umiarsuarmik",
+      "noun.pl.abs": "umiarsuit",
+      "noun.pl.loc": "umiarsuarni",
+      "noun.pl.all": "umiarsuarnut",
+      "noun.pl.abl": "umiarsuarnit",
+      "noun.pl.ins": "umiarsuarnik"
+    }
+  },
+  {
+    "lemma": "qimmeq",
+    "meaning": "dog",
+    "forms": {
+      "noun.sg.abs": "qimmeq",
+      "noun.sg.rel": "qimmip",
+      "noun.sg.loc": "qimmimi",
+      "noun.sg.all": "qimmimut",
+      "noun.sg.abl": "qimmimit",
+      "noun.sg.ins": "qimmimik",
+      "noun.pl.abs": "qimmit",
+      "noun.pl.loc": "qimmini",
+      "noun.pl.all": "qimminut",
+      "noun.pl.abl": "qimminit",
+      "noun.pl.ins": "qimminik"
+    }
+  },
+  {
+    "lemma": "inuk",
+    "meaning": "person",
+    "forms": {
+      "noun.sg.abs": "inuk",
+      "noun.sg.rel": "inuup",
+      "noun.sg.loc": "inummi",
+      "noun.sg.all": "inummut",
+      "noun.sg.abl": "inummit",
+      "noun.sg.ins": "inummik",
+      "noun.pl.abs": "inuit",
+      "noun.pl.loc": "inunni",
+      "noun.pl.all": "inunnut",
+      "noun.pl.abl": "inunnit",
+      "noun.pl.ins": "inunnik"
+    }
+  },
+  {
+    "lemma": "qaqqaq",
+    "meaning": "mountain",
+    "forms": {
+      "noun.sg.abs": "qaqqaq",
+      "noun.sg.rel": "qaqqap",
+      "noun.sg.loc": "qaqqami",
+      "noun.sg.all": "qaqqamut",
+      "noun.sg.abl": "qaqqamit",
+      "noun.sg.ins": "qaqqamik",
+      "noun.pl.abs": "qaqqat",
+      "noun.pl.loc": "qaqqani",
+      "noun.pl.all": "qaqqanut",
+      "noun.pl.abl": "qaqqanit",
+      "noun.pl.ins": "qaqqanik"
+    }
+  }
+]

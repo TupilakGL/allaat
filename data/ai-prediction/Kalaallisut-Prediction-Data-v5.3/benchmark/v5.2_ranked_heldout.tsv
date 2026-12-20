@@ -1,0 +1,142 @@
+sentence_id	test	input	expected	top3	hit	top1_hit
+1	completion	aqa	aqagu	aqagu|aqagukkut|aqagumut	1	1
+1	completion	ullaa	ullaakkut	ullaakkut|ullaaq|ullaap	1	1
+1	completion	pisiniarfi	pisiniarfiliassaanga	pisiniarfik|pisiniarfimmut|pisiniarfimmi	0	0
+2	completion	ull	ullumi	ullumi|ullaakkut|ullaaq	1	1
+2	completion	kaff	kaffimik	kaffimik|kaffi|kaffisorpunga	1	1
+2	completion	imerp	imerpunga	imerpunga|imerpara|imerpoq	1	1
+3	completion	oqarasu	oqarasuaatiga	oqarasuaatiga|oqarasuaatikkut|oqarasuaat	1	1
+3	completion	nerrivim	nerrivimmiippoq	nerrivimmut|nerrivimmi|nerrivimmit	0	0
+4	completion	ikinng	ikinngutiga	ikinngutiga|ikinngutikka|ikinngutigiippugut	1	1
+4	completion	ippa	ippassaq	ippassaq|ippa|ippat	1	1
+4	completion	pulaa	pulaarpara	pulaassavara|pulaassavakka|pulaarpara	1	0
+5	completion	unnu	unnukkut	unnugu|unnukkut|unnuaq	1	0
+5	completion	ilaqut	ilaquttakka	ilaquttakka|ilaqutariit|ilaquttagut	1	1
+5	completion	ilagi	ilagivakka	ilagissavakka|ilagisarpakka|ilagiviuk	0	0
+6	completion	si	sila	sila|sianissaanga|sinippoq	1	1
+6	completion	ajunng	ajunngippat	ajunngitsumik|ajunngilanga|ajunngippat	1	0
+6	completion	pisuttuar	pisuttuarniarpunga	pisuttuarusuppunga|pisuttuarniarpugut|pisuttuarluta	0	0
+7	completion	ataatsim	ataatsimiinnerup	ataatsimiinneq|ataatsimiinnissamut|ataatsimiinnermi	0	0
+7	completion	king	kingorna	kingusinnerusukkut|kingorna|kingullermi	1	0
+7	completion	angerla	angerlassaanga	angerlarpunga|angerlarsimassaanga|angerlarsimapput	0	0
+8	completion	sapa	sapaatip	sapaatip|sapaatip-akunnera|sapaatit	1	1
+8	completion	akunn	akunnerani	akunnerata|akunnerani|akunnera	1	0
+8	completion	agger	aggersumi	aggersumi|aggeravit|aggerit	1	1
+8	completion	angalas	angalassaagut	angalassaanga|angalassaagut|angalasarpugut	1	0
+9	completion	umiar	umiarsuaq	umiarsuaq|umiarsualivimmi|umiarsualivimmut	1	1
+9	completion	ull	ullumi	ullumi|ullaakkut|ullaaq	1	1
+9	completion	tiki	tikippoq	tikippoq|tikinnissaa|tikissava	1	1
+10	completion	aqa	aqagu	aqagu|aqagukkut|aqagumut	1	1
+10	completion	sulinngiff	sulinngiffeqarpunga	sulinngiffeqarneq|sulinngiffeqarlunga|sulinngiffeqarnissara	0	0
+11	completion	taa	taanna	taanna|taama|taakku	1	1
+11	completion	sum	sumut	sumi|sumiippa|sumut	1	0
+11	completion	iliv	iliviuk	ilivakka|ilivigit|iliveqarfik	0	0
+12	completion	piffissa	piffissaqaleruit	piffissaq|piffissaqanngilanga|piffissaqaleruit	1	0
+12	completion	sian	sianerit	sianissaanga|sianerit|sianerpoq	1	0
+13	completion	kaf	kaffi	kaffimik|kaffi|kaffisorpunga	1	0
+13	completion	su	suli	suli|suna|sumi	1	1
+13	completion	kissa	kissarpoq	kissarpoq|kissarpallaarpoq|kissaappakkit	1	1
+14	completion	ull	ullumi	ullumi|ullaakkut|ullaaq	1	1
+14	completion	apingaat	apingaatsiarpoq		0	0
+15	completion	anaa	anaanaga	anaanaga|anaana|anaanannut	1	1
+15	completion	sianerfig	sianerfigissavara	sianerfiginnga|sianerfigisinnaavakkit|sianerfigissavakkit	0	0
+16	completion	atua	atuagaq	atuagaq|atuarpara|atuakkamik	1	1
+16	completion	taa	taanna	taanna|taama|taakku	1	1
+16	completion	nuanna	nuannarivara	nuannaarpunga|nuannaraara|nuannarivara	1	0
+17	completion	ass	assit	assit|assi|assiliivunga	1	1
+17	completion	nut	nutaat	nutaaq|nutaat|nutaarsiassat	1	0
+17	completion	takusinn	takusinnaavakka	takusinnaaviuk|takusinnaavakka|takusinnaavara	1	0
+18	completion	sulia	suliassat	suliassaq|suliassat|suliassara	1	0
+18	completion	aqa	aqagu	aqagu|aqagukkut|aqagumut	1	1
+18	completion	naammassi	naammassissavakka	naammassivakka|naammassinngilara|naammassivoq	0	0
+19	completion	ull	ullup	ullumi|ullaakkut|ullaaq	0	0
+19	completion	qeqq	qeqqani	qeqqata|qeqqani|qeqqussanik	1	0
+19	completion	naapis	naapissaagut	naapissaagut|naapissinnaavugut|naapissavugut	1	1
+20	completion	si	sila	sila|sianissaanga|sinippoq	1	1
+20	completion	nille	nillerpoq	nillerpoq|nillertuuvoq|nillertoq	1	1
+20	completion	anorler	anorlerlunilu	anorlerpoq|anorlerujussuarpoq|anorlerujussuuvoq	0	0
+21	completion	timmis	timmisartoq	timmisartoq|timmisartumut|timmissat	1	1
+21	completion	aqa	aqagu	aqagu|aqagukkut|aqagumut	1	1
+21	completion	tikis	tikissaaq	tikissava|tikissavit|tikissaaq	1	0
+22	completion	ull	ullumi	ullumi|ullaakkut|ullaaq	1	1
+22	completion	sinilluan	sinilluanngilanga	sinilluanngilanga	1	1
+23	completion	taa	taakku	taanna|taama|taakku	1	0
+23	completion	tama	tamarmik	tamanna|tamaasa|tamarmik	1	0
+23	completion	tikere	tikereerput	tikereerpoq|tikereerpit|tikereerpugut	0	0
+24	completion	niuerta	niuertarfimmi	niuertarfik|niuertarfimmi|niuertarfiit	1	0
+24	completion	immu	immummik	immummik|immuk|immulerivik	1	1
+24	completion	pisiv	pisivunga	pisivunga	1	1
+25	completion	iff	iffiaq	iffiaq|iffiamik|iffiugaq	1	1
+25	completion	nerere	nerereerpara	nerereerpunga|nerereerput|nerereerlunga	0	0
+26	completion	ull	ullumi	ullumi|ullaakkut|ullaaq	1	1
+26	completion	su	suli	suli|suna|sumi	1	1
+26	completion	piffissaqa	piffissaqarluarputit	piffissaqanngilanga|piffissaqaleruit|piffissaqaruit	0	0
+27	completion	igal	igalaap	igalaaq|igalaat|igalaami	0	0
+27	completion	silat	silataani	silataani|silataa|silataaniipput	1	1
+27	completion	aputeq	aputeqarpoq	aputeqarpoq|aputeqanngilaq|aputeqanngitsoq	1	1
+28	completion	neriup	neriuppunga	neriuppunga|neriuppoq|neriuppugut	1	1
+28	completion	aqa	aqagu	aqagu|aqagukkut|aqagumut	1	1
+28	completion	takuss	takussalluta	takussaagut|takuss|takussavatsigit	0	0
+29	completion	aqqus	aqqusineq	aqqusinermi|aqqusineq|aqqusinikkut	1	0
+29	completion	ull	ullumi	ullumi|ullaakkut|ullaaq	1	1
+29	completion	quasa	quasappoq	quasappoq|quasapput	1	1
+30	completion	aalis	aalisakkat	aalisakkat|aalisagaq|aalisakkanik	1	1
+30	completion	igaffim	igaffimmiipput	igaffimmi|igaffimmiippoq|igaffimmiippunga	0	0
+31	completion	ull	ullaaq	ullumi|ullaakkut|ullaaq	1	0
+31	completion	siusis	siusissukkut	siusissukkut	1	1
+31	completion	aniv	anivunga	anivunga|anivugut|anivoq	1	1
+1	next_word	aqagu	ullaakkut	ullaakkut|takussaagut|unnukkut	1	1
+1	next_word	aqagu ullaakkut	pisiniarfiliassaanga	bussimik|aallassaagut|angerlassaagut	0	0
+2	next_word	ullumi	kaffimik	unnukkut|qanoq|sila	0	0
+2	next_word	ullumi kaffimik	imerpunga	imerpunga|imersinnaavunga|imerusuppit	1	1
+3	next_word	oqarasuaatiga	nerrivimmiippoq	angerlarsimaffinniippoq|ikippara|nanivara	0	0
+4	next_word	ikinngutiga	ippassaq	aqagu|ilagalugu|maqaasivara	0	0
+4	next_word	ikinngutiga ippassaq	pulaarpara	unnukkut|aalisakkanik|aliasuppunga	0	0
+5	next_word	unnukkut	ilaquttakka	ilaquttakka|ikinngutiga|aalisagartussaagut	1	1
+5	next_word	unnukkut ilaquttakka	ilagivakka	ilagalugit|ilagissavakka|pulaassavakka	0	0
+6	next_word	sila	ajunngippat	ajunngippat|qanoq|ajorpat	1	1
+6	next_word	sila ajunngippat	pisuttuarniarpunga	aqagu|silami	0	0
+7	next_word	ataatsimiinnerup	kingorna		0	0
+7	next_word	ataatsimiinnerup kingorna	angerlassaanga	sianissaanga|angerlarluta|angerlarpugut	0	0
+8	next_word	sapaatip	akunnerani	akunnerata|akunnerani|akunnera	1	0
+8	next_word	sapaatip akunnerani	aggersumi	aggersumi|kingullermi|pingasoriarlunga	1	1
+8	next_word	sapaatip akunnerani aggersumi	angalassaagut	sulinngiffeqassaanga|sulissaagut|sulissaanga	0	0
+9	next_word	umiarsuaq	ullumi	aallareerpoq|qaqugu|suli	0	0
+9	next_word	umiarsuaq ullumi	tikippoq	unnukkut|qanoq|sila	0	0
+10	next_word	aqagu	sulinngiffeqarpunga	ullaakkut|takussaagut|unnukkut	0	0
+11	next_word	taanna	sumut	nalunngilara|atuarpara|nalunngiliuk	0	0
+11	next_word	taanna sumut	iliviuk	ilivigit|ingerlaarpit|ingerlavit	0	0
+12	next_word	piffissaqaleruit	sianerit	allagit|allanniarina|uannut	0	0
+13	next_word	kaffi	suli	imeruk|kissarpallaarpoq|kissarpoq	0	0
+13	next_word	kaffi suli	kissarpoq	aanngilaq|naammassinngilaq|naammassinngilara	0	0
+14	next_word	ullumi	apingaatsiarpoq	unnukkut|qanoq|sila	0	0
+15	next_word	anaanaga	sianerfigissavara	ajunngilaq|ikiussavara|ilagaara	0	0
+16	next_word	atuagaq	taanna	taanna|nutaaq|utertissavara	1	1
+16	next_word	atuagaq taanna	nuannarivara	soqutiginarpoq|atuareerpara|atuarsimavara	0	0
+17	next_word	assit	nutaat	nassiuppakka|nuannaraakka|nuanneqaat	0	0
+17	next_word	assit nutaat	takusinnaavakka	ilikkarpakka|ilinniarpakka|ilinniarpunga	0	0
+18	next_word	suliassat	aqagu	naammassivakka|agguaappagut|amerlapput	0	0
+18	next_word	suliassat aqagu	naammassissavakka	ullaakkut|takussaagut|unnukkut	0	0
+19	next_word	ullup	qeqqani	qeqqani|qeqqata	1	1
+19	next_word	ullup qeqqani	naapissaagut	nerissaagut	0	0
+20	next_word	sila	nillerpoq	ajunngippat|qanoq|ajorpat	0	0
+20	next_word	sila nillerpoq	anorlerlunilu		0	0
+21	next_word	timmisartoq	aqagu	qaqugu|aallareerpoq|kinguaattoorpoq	0	0
+21	next_word	timmisartoq aqagu	tikissaaq	ullaakkut|takussaagut|unnukkut	0	0
+22	next_word	ullumi	sinilluanngilanga	unnukkut|qanoq|sila	0	0
+23	next_word	taakku	tamarmik	ilaginissaat|ilinniarpakka|paasinngilakka	0	0
+23	next_word	taakku tamarmik	tikereerput	piareerput|angerlarsimapput|anipput	0	0
+24	next_word	niuertarfimmi	immummik	naapippakkit|tunissutissanik	0	0
+24	next_word	niuertarfimmi immummik	pisivunga	akulerussivunga|pisiarpunga|pisiassaqarpugut	0	0
+25	next_word	iffiaq	nerereerpara	nutaaq|aggortarpara|pisiaraara	0	0
+26	next_word	ullumi	suli	unnukkut|qanoq|sila	0	0
+26	next_word	ullumi suli	piffissaqarluarputit	aanngilaq|naammassinngilaq|naammassinngilara	0	0
+27	next_word	igalaap	silataani		0	0
+27	next_word	igalaap silataani	aputeqarpoq	aputeqarpoq|meeqqat|utaqqivunga	1	1
+28	next_word	neriuppunga	aqagu	ajunngitsumik|ajunngitsutit|aqagu	1	0
+28	next_word	neriuppunga aqagu	takussalluta	silagissasoq|ullaakkut|takussaagut	0	0
+29	next_word	aqqusineq	ullumi	quasappoq|sermiuvoq|taanna	0	0
+29	next_word	aqqusineq ullumi	quasappoq	unnukkut|qanoq|sila	0	0
+30	next_word	aalisakkat	igaffimmiipput	igappakka|mamaraakka|mamartorujussuupput	0	0
+31	next_word	ullaaq	siusissukkut	manna|apivoq|iterama	0	0
+31	next_word	ullaaq siusissukkut	anivunga	iterpunga	0	0

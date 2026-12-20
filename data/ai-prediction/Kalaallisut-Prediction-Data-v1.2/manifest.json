@@ -1,0 +1,22 @@
+{
+  "locale": "kl-GL",
+  "version": "1.2.0-data",
+  "source_release": "1.1.0-data + new AI-authored data",
+  "status": "AI-generated; not linguistically validated",
+  "core_word_forms": 5671,
+  "bigrams": 1027,
+  "trigrams": 191,
+  "morphology_entries": 404,
+  "non_template_sentence_examples": 1198,
+  "experimental_forms_included": 0,
+  "template_sentences_included": 0,
+  "weight_type": "synthetic; not observed usage frequencies",
+  "external_language_data_imported_in_this_export": false,
+  "encoding": "UTF-8",
+  "license_status": "draft inherited notices; no downstream license selected",
+  "new_word_forms": 238,
+  "new_sentence_examples": 166,
+  "new_bigrams": 198,
+  "new_trigrams": 65,
+  "software_checks_passed": 24
+}

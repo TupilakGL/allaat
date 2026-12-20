@@ -1,0 +1,14 @@
+Kalaallisut Language Pack — Independent AI Edition — v0.9.0
+
+Origin: AI-generated code and language examples created for the requesting
+keyboard developer, with earlier independent releases carried forward.
+No external language databases or APIs were directly imported in this update.
+No affiliation with or endorsement by Oqaasileriffik, GiellaLT or OpenAI.
+
+Rights holder: [insert actual legal name or organization before distribution]
+Copyright year: [insert applicable year, where copyright subsists]
+Distribution terms: [insert chosen license or proprietary terms]
+
+These placeholders are intentionally unfilled. This file does not assert that
+AI-generated output necessarily qualifies for copyright or exclusive protection.
+See LICENSE.txt and DATA_PROVENANCE.md before publishing.

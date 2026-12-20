@@ -1,0 +1,37 @@
+{
+  "version": "30.0 RC2",
+  "source_checksum_counts": {
+    "Kalaallisut-Prediction-Data-v29.0.zip": 51,
+    "Kalaallisut-Neural-Model-v28.0.zip": 21,
+    "Kalaallisut-Personal-Learning-v26.0.zip": 15
+  },
+  "counts": {
+    "profile_replay": 2429,
+    "personal_baseline_replay": 1388,
+    "spelling_replay": 2295,
+    "protected_words": 7795
+  },
+  "checks_passed": 42,
+  "checks_total": 42,
+  "base_bytes": 5595136,
+  "spelling_bytes": 48889856,
+  "personal_bytes": 40960,
+  "simulation": {
+    "before": [
+      "qujanaq",
+      "qujanarsuaq",
+      "qujanarujussuaq"
+    ],
+    "after_12_accepts": [
+      "qujanaq",
+      "qujanarsuaq",
+      "qujanarlu"
+    ]
+  },
+  "limits": [
+    "Synthetic replay, not independent accuracy",
+    "No native speaker validation, iPhone testing or Core ML conversion",
+    "No new training or words",
+    "Host application required for opt-in, sensitive fields and private storage"
+  ]
+}

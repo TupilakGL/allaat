@@ -1,0 +1,38 @@
+# --- Never published ---------------------------------------------------------
+# An old text-collection experiment, never used by the keyboard.
+/corpus/
+/tools/corpus/
+# Greenland's address register (GAR) and the street-name review: not ours to
+# publish without permission. The OpenStreetMap street names are published.
+/tools/streets/gar-streets.json
+/tools/streets/forespoergsler.md
+/tools/streets/gennemgang.html
+/tools/streets/review.csv
+/tools/streets/Allaat-gadenavne-review.csv
+# Oqaasileriffik's Kukkuniiaat spell checker: download it from Oqaasileriffik
+# (see README), it is not redistributed here.
+/Kukkuniiaat.oxt
+# The GitHub command-line tool used to publish this repository.
+/tools/gh/
+
+# --- Not source: design work, App Store material --------------------------------
+/design/
+/release/
+
+# --- Build output -------------------------------------------------------------
+/build/
+.build/
+**/build/
+/android/out/
+.gradle/
+DerivedData/
+xcuserdata/
+*.xcarchive
+*.ipa
+*.dSYM/
+*.pyc
+__pycache__/
+.DS_Store
+
+# Xcode index cache that landed inside the project
+/ios/Kukkuniiaat.xcodeproj/-Xcc/

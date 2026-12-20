@@ -1,0 +1,82 @@
+{
+  "test_sentences": 31,
+  "method": "Same fixed v5.0 AI-authored holdout; drafts authored without reading test sentences; exact matches excluded.  normalized exact matches excluded from all training. Not a native-speaker benchmark. Top 3 completion after ceil(length/2) characters, rank by weight then word. Next word: longest available 3/2/1-word context, rank by count then weight then word, no suggestions on unknown context. Includes unknown words in denominators. No app latency or keystroke-savings measurement. Near-duplicates or inherited dictionary/phrase exposure may remain. Corpus-only variant uses corpus unigrams and ngrams; not the default runtime.",
+  "results": {
+    "v5.2": {
+      "tokens": 86,
+      "known_tokens": 78,
+      "coverage_pct": 90.7,
+      "completion_cases": 86,
+      "completion_top3_hits": 65,
+      "completion_top3_pct": 75.58,
+      "completion_top1_hits": 46,
+      "next_word_cases": 55,
+      "next_word_top3_hits": 10,
+      "next_word_top3_pct": 18.18,
+      "next_word_top1_hits": 5,
+      "next_word_suggestions_shown": 52
+    },
+    "v5.3": {
+      "tokens": 86,
+      "known_tokens": 79,
+      "coverage_pct": 91.86,
+      "completion_cases": 86,
+      "completion_top3_hits": 66,
+      "completion_top3_pct": 76.74,
+      "completion_top1_hits": 46,
+      "next_word_cases": 55,
+      "next_word_top3_hits": 10,
+      "next_word_top3_pct": 18.18,
+      "next_word_top1_hits": 5,
+      "next_word_suggestions_shown": 52
+    },
+    "v5.3_corpus_only": {
+      "tokens": 86,
+      "known_tokens": 75,
+      "coverage_pct": 87.21,
+      "completion_cases": 86,
+      "completion_top3_hits": 67,
+      "completion_top3_pct": 77.91,
+      "completion_top1_hits": 48,
+      "next_word_cases": 55,
+      "next_word_top3_hits": 10,
+      "next_word_top3_pct": 18.18,
+      "next_word_top1_hits": 6,
+      "next_word_suggestions_shown": 52
+    }
+  },
+  "optional_ranked": {
+    "completion_hits_top3": 67,
+    "completion_hits_top1": 46,
+    "completion_cases": 86,
+    "completion_top3_pct": 77.91,
+    "next_word_hits_top3": 10,
+    "next_word_hits_top1": 8,
+    "next_word_cases": 55,
+    "next_word_top3_pct": 18.18
+  },
+  "ranking_development": {
+    "completion_hits_top3": 25,
+    "completion_hits_top1": 16,
+    "completion_cases": 38,
+    "completion_top3_pct": 65.79,
+    "next_word_hits_top3": 1,
+    "next_word_hits_top1": 1,
+    "next_word_cases": 21,
+    "next_word_top3_pct": 4.76
+  },
+  "previous_optional_ranked": {
+    "completion_hits_top3": 67,
+    "completion_hits_top1": 46,
+    "completion_cases": 86,
+    "completion_top3_pct": 77.91,
+    "next_word_hits_top3": 10,
+    "next_word_hits_top1": 8,
+    "next_word_cases": 55,
+    "next_word_top3_pct": 18.18
+  },
+  "exported_sql_parity": {
+    "queries": 141,
+    "matched": 141
+  }
+}

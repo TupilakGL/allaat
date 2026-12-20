@@ -1,0 +1,12 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE settings(id INTEGER PRIMARY KEY CHECK(id=1), enabled INTEGER NOT NULL CHECK(enabled IN (0,1)), paused INTEGER NOT NULL CHECK(paused IN (0,1)));
+INSERT INTO settings VALUES(1,0,0);
+CREATE TABLE words(word TEXT PRIMARY KEY CHECK(length(word) BETWEEN 2 AND 64 AND word NOT GLOB '*[^a-z]*'), added INTEGER NOT NULL DEFAULT 0 CHECK(added IN(0,1)), typed INTEGER NOT NULL DEFAULT 0 CHECK(typed BETWEEN 0 AND 100), accepted INTEGER NOT NULL DEFAULT 0 CHECK(accepted BETWEEN 0 AND 100), rejected INTEGER NOT NULL DEFAULT 0 CHECK(rejected BETWEEN 0 AND 100), last_day INTEGER NOT NULL CHECK(last_day>=0)) WITHOUT ROWID;
+CREATE TABLE contexts(previous TEXT NOT NULL CHECK(length(previous) BETWEEN 2 AND 64 AND previous NOT GLOB '*[^a-z]*'), word TEXT NOT NULL REFERENCES words(word) ON DELETE CASCADE, used INTEGER NOT NULL CHECK(used BETWEEN 0 AND 100), last_day INTEGER NOT NULL CHECK(last_day>=0), PRIMARY KEY(previous,word)) WITHOUT ROWID;
+CREATE TABLE phrases(phrase TEXT PRIMARY KEY CHECK(length(phrase) BETWEEN 5 AND 192 AND phrase NOT GLOB '*[^a-z ]*' AND phrase=trim(phrase) AND instr(phrase,'  ')=0 AND length(phrase)-length(replace(phrase,' ','')) BETWEEN 1 AND 3), used INTEGER NOT NULL CHECK(used BETWEEN 1 AND 100), last_day INTEGER NOT NULL CHECK(last_day>=0)) WITHOUT ROWID;
+CREATE TABLE corrections(typo TEXT NOT NULL CHECK(length(typo) BETWEEN 2 AND 64 AND typo NOT GLOB '*[^a-z]*'), word TEXT NOT NULL REFERENCES words(word) ON DELETE CASCADE, used INTEGER NOT NULL CHECK(used BETWEEN 1 AND 100), last_day INTEGER NOT NULL CHECK(last_day>=0), PRIMARY KEY(typo,word), CHECK(typo<>word)) WITHOUT ROWID;
+CREATE INDEX contexts_recency ON contexts(last_day);
+CREATE INDEX words_recency ON words(last_day);
+CREATE INDEX phrases_recency ON phrases(last_day);
+CREATE INDEX corrections_recency ON corrections(last_day);
+PRAGMA user_version=26;

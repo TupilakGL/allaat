@@ -1,0 +1,60 @@
+sentence_id	test	input	expected	top3	hit	top1_hit
+1	completion	ull	ullumi	ullumi|ullaakkut|ullaaq	1	1
+1	completion	aalisariart	aalisariartoqanngilaq	aalisariartorniarpugut	0	0
+2	completion	akikinn	akikinnerusoq	akikinnerusunik|akikinnerua|akikinnerusumik	0	0
+2	completion	toqqa	toqqarpara		0	0
+3	completion	allak	allakkatit	allakkat|allakkakka|allakkatit	1	0
+3	completion	atuaree	atuareerpakkit	atuareerpara|atuareersimaviuk|atuareeruma	0	0
+4	completion	qan	qanoq	qanoq|qanga|qanilliartorpoq	1	1
+4	completion	pisoqarsi	pisoqarsimanersoq	pisoqarsinnaavoq	0	0
+4	completion	nalu	naluara	naluara|nalunngilara|nalunngiliuk	1	1
+5	completion	paasiss	paasissutissat	paasissutissat|paasissutissanik|paasissavara	1	1
+5	completion	allanngor	allanngortippakka	allanngorpoq|allanngortippara|allanngortiguk	0	0
+6	completion	at	ateq	atuagaq|atuarpara|ataataga	0	0
+6	completion	naluna	nalunaarummi	nalunaarutigissavara|nalunaaqutaq|nalunaarfigissavakkit	0	0
+6	completion	allass	allassimavoq	allassaanga|allassimavoq|allassinnaavit	1	0
+7	completion	timmi	timmissat	timmisartoq|timmisartumut|timmissat	1	0
+7	completion	takusa	takusarpakka	takusarpakka	1	1
+8	completion	utaqqisi	utaqqisitsigama	utaqqisinnaavit|utaqqisikkakkit|utaqqisinnaavinga	0	0
+8	completion	utoqqats	utoqqatserpunga	utoqqatserpunga	1	1
+9	completion	tamatu	tamatumunnga	tamatuma|tamatumunnga	1	0
+9	completion	pissut	pissutaasoq	pissutigalugu|pissutsit	0	0
+9	completion	nalu	naluara	naluara|nalunngilara|nalunngiliuk	1	1
+10	completion	qarasa	qarasaasiaq	qarasaasiara|qarasaasiaq|qarasaasianni	1	0
+10	completion	qamip	qamippara	qamippoq|qamippakka|qamippara	1	0
+11	completion	aqa	aqagu	aqagu|aqagukkut|aqagumut	1	1
+11	completion	takun	takunissat	takuneqarsinnaavoq|takunngilakkit|takunissat	1	0
+11	completion	qilana	qilanaaraara	qilanaaraara|qilanaarpunga|qilanaaqaagut	1	1
+12	completion	atis	atisakka	atisakka|atisat|atisaat	1	1
+12	completion	pane	panerput	panerput|panertut|panerpoq	1	1
+13	completion	isumaqatigiinn	isumaqatigiinngikkaluarluta	isumaqatigiinngikkaluarluta|isumaqatigiinngilagut|isumaqatigiinneq	1	1
+13	completion	oqaloqatigii	oqaloqatigiissinnaavugut	oqaloqatigiippugut|oqaloqatigiissaagut|oqaloqatigiissinnaavugut	1	0
+14	completion	poort	poortugaq		0	0
+14	completion	su	suli	suli|suna|sumi	1	1
+14	completion	tikinn	tikinngilaq	tikinnissaa|tikinngilaq|tikinniarpit	1	0
+15	completion	namm	nammineq	nammineq|nammineerlunga|nammineerluni	1	1
+15	completion	aalajangiis	aalajangiisinnaavutit	aalajangiisartoq|aalajangiisartut|aalajangiissut	0	0
+16	completion	igaff	igaffimmi	igaffimmi|igaffik|igaffimmiippoq	1	1
+16	completion	kiappal	kiappallaarpoq		0	0
+17	completion	aallaqqiss	aallaqqissinnaavutit	aallaqqissaanga	0	0
+1	next_word	ullumi	aalisariartoqanngilaq	unnukkut|qanoq|sila	0	0
+2	next_word	akikinnerusoq	toqqarpara		0	0
+3	next_word	allakkatit	atuareerpakkit	atuarniarpakka|atuarpakka|tigoreerpakka	0	0
+4	next_word	qanoq	pisoqarsimanersoq	ippa|ippit|isumaqarpit	0	0
+4	next_word	qanoq pisoqarsimanersoq	naluara		0	0
+5	next_word	paasissutissat	allanngortippakka	amigaatigakka|amigarpakka|atuarpara	0	0
+6	next_word	ateq	nalunaarummi	taanna	0	0
+6	next_word	ateq nalunaarummi	allassimavoq		0	0
+7	next_word	timmissat	takusarpakka	timmipput|tingipput	0	0
+8	next_word	utaqqisitsigama	utoqqatserpunga		0	0
+9	next_word	tamatumunnga	pissutaasoq		0	0
+9	next_word	tamatumunnga pissutaasoq	naluara		0	0
+10	next_word	qarasaasiaq	qamippara	atorlugu|nutaaq|qaminngavoq	0	0
+11	next_word	aqagu	takunissat	ullaakkut|takussaagut|unnukkut	0	0
+11	next_word	aqagu takunissat	qilanaaraara	qilanaaraara	1	1
+12	next_word	atisakka	panerput	asappakka|errorpakka|errortorpakka	0	0
+13	next_word	isumaqatigiinngikkaluarluta	oqaloqatigiissinnaavugut	ikinngutigiippugut	0	0
+14	next_word	poortugaq	suli		0	0
+14	next_word	poortugaq suli	tikinngilaq	aanngilaq|naammassinngilaq|naammassinngilara	0	0
+15	next_word	nammineq	aalajangiisinnaavutit	misileqqissavara	0	0
+16	next_word	igaffimmi	kiappallaarpoq	erruivunga|igavunga|kaagiliorpunga	0	0

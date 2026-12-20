@@ -1,0 +1,1 @@
+WITH contexts(priority,context) AS (VALUES(1,:context3),(2,:context2),(3,:context1)), chosen AS (SELECT min(priority) AS priority FROM contexts JOIN context_scores USING(context) WHERE contexts.context<>'') SELECT word,score,0 AS tier FROM contexts JOIN chosen USING(priority) JOIN context_scores USING(context) ORDER BY score DESC,word LIMIT 3;

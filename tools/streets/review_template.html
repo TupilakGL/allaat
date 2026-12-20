@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allaat – gadenavne</title>
+<style>
+:root { --bg:#fff; --fg:#111; --muted:#666; --line:#e3e3e6; --chip:#f2f2f5; --nej:#fdecec; --nejfg:#b3261e; --ja:#e8f5ec; --jafg:#1e7a3c; --accent:#0B1F3A; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1c1c1e; --fg:#f2f2f2; --muted:#9a9a9f; --line:#333; --chip:#2c2c2e; --nej:#3a1f1f; --nejfg:#ff8a80; --ja:#1d3326; --jafg:#7bd88f; --accent:#9fc3ff; } }
+* { box-sizing: border-box; }
+body { margin:0; font:15px/1.4 -apple-system, system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+header { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 16px; z-index:2; }
+h1 { font-size:18px; margin:0 0 8px; }
+.bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+input[type=search], select { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--fg); }
+button { font:inherit; padding:7px 12px; border-radius:8px; border:1px solid var(--line); background:var(--chip); color:var(--fg); cursor:pointer; }
+button.save { background:var(--accent); color:var(--bg); border:none; font-weight:600; }
+.stats { color:var(--muted); font-size:13px; }
+.help { color:var(--muted); font-size:13px; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; }
+th, td { text-align:left; padding:6px 10px; border-bottom:1px solid var(--line); vertical-align:middle; }
+th { font-size:12px; color:var(--muted); font-weight:600; position:sticky; top:var(--hh,120px); background:var(--bg); }
+tr.nej td.name { text-decoration:line-through; color:var(--muted); }
+.tog { min-width:52px; font-weight:600; }
+.tog.ja { background:var(--ja); color:var(--jafg); border-color:transparent; }
+.tog.nej { background:var(--nej); color:var(--nejfg); border-color:transparent; }
+td.fix input { width:100%; min-width:140px; font:inherit; padding:4px 6px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--fg); }
+td.note { color:var(--muted); font-size:13px; }
+td.off { font-size:14px; white-space:nowrap; }
+td.off .same { color:var(--jafg); }
+td.off .none { color:var(--muted); }
+td.off .diff { font-weight:600; }
+td.off button { padding:2px 8px; font-size:12px; margin-left:6px; }
+tr.changed td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.wrap { padding:0 8px 40px; overflow-x:auto; }
+</style>
+</head>
+<body>
+<header id="hd">
+  <h1>Allaat – gadenavne (OpenStreetMap)</h1>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Søg navn …">
+    <select id="town"><option value="">Alle byer</option></select>
+    <select id="kind">
+      <option value="">Alle</option>
+      <option value="unknown">Ord analysatoren ikke kender</option>
+      <option value="danish">Danske navne</option>
+      <option value="aqq">Med “Aqq.”</option>
+      <option value="diff">Staves anderledes i adresseregistret</option>
+      <option value="missing">Findes ikke i adresseregistret</option>
+      <option value="typo">Sandsynlige stavefejl (nej)</option>
+      <option value="ja">Kun ja</option>
+      <option value="nej">Kun nej</option>
+      <option value="changed">Kun dem jeg har ændret</option>
+    </select>
+    <button class="save" id="save">Gem decisions.csv</button>
+    <span class="stats" id="stats"></span>
+  </div>
+  <p class="help">Klik <b>ja/nej</b> for at beholde eller fjerne et navn. Skriv den rigtige stavemåde i feltet, hvis den er forkert. Dine valg huskes i browseren, også hvis du lukker siden. Kolonnen <b>Adresseregistret</b> viser stavemåden i Grønlands officielle adresseregister (via NunaGIS) – ✓ når den er den samme; <b>Brug</b> sætter registrets stavemåde ind. Registret har også fejl, så det er kun en hjælp. Tryk <b>Gem</b> når du er færdig (eller undervejs) – filen lander i Overførsler.</p>
+</header>
+<div class="wrap">
+<table>
+  <thead><tr><th>Behold?</th><th>Gadenavn</th><th>Rigtig stavemåde</th><th>Adresseregistret</th><th>By</th><th>Note</th></tr></thead>
+  <tbody id="tb"></tbody>
+</table>
+</div>
+<script>
+const DATA = /*DATA*/[];
+const KEY = 'allaat-streets-review-v1';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+const cur = r => saved[r.n] || { k: r.k, f: r.f };
+const changed = r => { const s = saved[r.n]; return s && (s.k !== r.k || s.f !== r.f); };
+
+const towns = [...new Set(DATA.map(r => r.t))].sort((a, b) => a.localeCompare(b, 'da'));
+const sel = document.getElementById('town');
+towns.forEach(t => { const o = document.createElement('option'); o.value = o.textContent = t; sel.appendChild(o); });
+
+function matches(r) {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const town = sel.value, kind = document.getElementById('kind').value, c = cur(r);
+  if (q && !r.n.toLowerCase().includes(q) && !(c.f || '').toLowerCase().includes(q)) return false;
+  if (town && r.t !== town) return false;
+  switch (kind) {
+    case 'unknown': return r.note.includes('not known');
+    case 'danish': return r.note.includes('Danish');
+    case 'aqq': return /\bAqq\b/.test(r.n);
+    case 'diff': return r.o && r.o !== 'same' && r.o !== 'n/a';
+    case 'missing': return r.o === '';
+    case 'typo': return r.note.startsWith('likely a misspelling');
+    case 'ja': return c.k === 'ja';
+    case 'nej': return c.k === 'nej';
+    case 'changed': return changed(r);
+  }
+  return true;
+}
+const esc = s => s.replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+function offCell(r) {
+  if (r.o === 'same') return '<span class="same">✓ samme</span>';
+  if (r.o === 'n/a') return '<span class="none" title="Adresseregistret dækker ikke denne by">–</span>';
+  if (!r.o) return '<span class="none">ikke med</span>';
+  return `<span class="diff">${esc(r.o)}</span><button class="use">Brug</button>`;
+}
+function render() {
+  const tb = document.getElementById('tb'); const out = [];
+  DATA.forEach((r, i) => {
+    if (!matches(r)) return;
+    const c = cur(r);
+    out.push(`<tr data-i="${i}" class="${c.k}${changed(r) ? ' changed' : ''}">
+      <td><button class="tog ${c.k}">${c.k}</button></td>
+      <td class="name">${esc(r.n)}</td>
+      <td class="fix"><input value="${esc(c.f || '')}" placeholder="—"></td>
+      <td class="off">${offCell(r)}</td>
+      <td>${esc(r.t)}</td><td class="note">${esc(r.note)}</td></tr>`);
+  });
+  tb.innerHTML = out.join('');
+  stats();
+}
+function stats() {
+  let ja = 0, ch = 0; DATA.forEach(r => { if (cur(r).k === 'ja') ja++; if (changed(r)) ch++; });
+  document.getElementById('stats').textContent = `${ja} beholdes · ${DATA.length - ja} fjernes · ${ch} ændret af dig`;
+}
+document.getElementById('tb').addEventListener('click', e => {
+  const b = e.target.closest('button.tog'); if (!b) return;
+  const tr = b.closest('tr'), r = DATA[+tr.dataset.i], c = cur(r);
+  saved[r.n] = { k: c.k === 'ja' ? 'nej' : 'ja', f: c.f || '' }; persist();
+  b.textContent = saved[r.n].k; b.className = 'tog ' + saved[r.n].k;
+  tr.className = saved[r.n].k + (changed(r) ? ' changed' : ''); stats();
+});
+document.getElementById('tb').addEventListener('click', e => {
+  const b = e.target.closest('button.use'); if (!b) return;
+  const tr = b.closest('tr'), r = DATA[+tr.dataset.i];
+  saved[r.n] = { k: 'ja', f: r.o }; persist();
+  tr.querySelector('td.fix input').value = r.o;
+  const t = tr.querySelector('button.tog'); t.textContent = 'ja'; t.className = 'tog ja';
+  tr.className = 'ja' + (changed(r) ? ' changed' : ''); stats();
+});
+document.getElementById('tb').addEventListener('input', e => {
+  if (!e.target.matches('td.fix input')) return;
+  const tr = e.target.closest('tr'), r = DATA[+tr.dataset.i], c = cur(r);
+  saved[r.n] = { k: c.k, f: e.target.value.trim() }; persist();
+  tr.classList.toggle('changed', changed(r)); stats();
+});
+['q', 'town', 'kind'].forEach(id => document.getElementById(id).addEventListener('input', render));
+document.getElementById('save').addEventListener('click', () => {
+  const q = s => /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  const lines = ['Keep? (ja/nej);Correct spelling;Street name;Nearest town (approx.);OSM objects;Note'];
+  DATA.forEach(r => { const c = cur(r); lines.push([c.k, c.f || '', r.n, r.t, r.c, r.note].map(v => q(String(v))).join(';')); });
+  const blob = new Blob(['﻿' + lines.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'decisions.csv'; a.click();
+});
+const fixHeader = () => document.documentElement.style.setProperty('--hh', document.getElementById('hd').offsetHeight + 'px');
+window.addEventListener('resize', fixHeader); fixHeader();
+render();
+</script>
+</body>
+</html>

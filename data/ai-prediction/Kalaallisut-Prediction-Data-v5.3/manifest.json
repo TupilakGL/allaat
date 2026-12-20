@@ -1,0 +1,47 @@
+{
+  "locale": "kl-GL",
+  "version": "5.3.0-data",
+  "source_release": "v5.2 + new AI-authored examples",
+  "status": "AI-generated; not linguistically validated",
+  "core_word_forms": 6722,
+  "bigrams": 2354,
+  "trigrams": 572,
+  "morphology_entries": 404,
+  "non_template_sentence_examples": 2406,
+  "experimental_forms_included": 0,
+  "template_sentences_included": 0,
+  "weight_type": "synthetic; not observed usage frequencies",
+  "external_language_data_imported_in_this_export": false,
+  "encoding": "UTF-8",
+  "license_status": "draft inherited notices; no downstream license selected",
+  "new_word_forms": 100,
+  "new_sentence_examples": 141,
+  "new_bigrams": 166,
+  "new_trigrams": 58,
+  "software_checks_passed": 59,
+  "fourgrams": 74,
+  "surface_endings": 2000,
+  "new_fourgrams": 5,
+  "theme": "Conversational corpus expansion with frozen ranking weights",
+  "character_ngrams": 30354,
+  "prefix_transitions": 35491,
+  "character_model": "distinct dictionary types, context lengths 0–5; optional",
+  "heldout_sentences": 31,
+  "corpus_only_counts": {
+    "1": 2392,
+    "2": 2342,
+    "3": 570,
+    "4": 74
+  },
+  "stage1_targets": {
+    "word_forms": 10000,
+    "sentences": 5000,
+    "met": false
+  },
+  "optional_ranking": {
+    "word_scores": 6722,
+    "context_candidates": 7903,
+    "character_probabilities": 30354,
+    "development_sentences": 17
+  }
+}

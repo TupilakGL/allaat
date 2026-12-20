@@ -1,0 +1,3 @@
+# Data provenance — v30.0
+
+Inputs: v29.0 Complete (base, spelling, audit and v26 sidecar); v28.0 Neural Model (weights, tokenizer, corpora and model tests); v26.0 Personal Learning archive (manifest verified for source comparison). No external language data or new training material was added. The personal test events are disposable synthetic events; no private learned records ship. All inherited linguistic material is AI-generated or derived from earlier AI-generated data according to its source documentation; not independently linguistically validated. Source files and original license/provenance documents remain in `rollback/` and `neural_v28/`. No new public redistribution license is selected.

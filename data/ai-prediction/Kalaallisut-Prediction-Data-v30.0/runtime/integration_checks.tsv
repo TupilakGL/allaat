@@ -1,0 +1,43 @@
+check	passed
+all seven profile ordered word replays	1
+empty personal template	1
+learning starts disabled	1
+personal exact scores and order: disabled	1
+disabled write blocked	1
+personal exact scores and order: enabled empty	1
+denied event blocked	1
+unknown automatic learning blocked	1
+learning target core	1
+acceptance changes ranking	1
+rejection restores ranking	1
+explicit custom word eligible	1
+custom word hidden when denied	1
+personal saved phrase lookup	1
+personal correction lookup	1
+unfinished personal correction blocked	1
+known prefix protected from personal correction	1
+shared typo suggestions available	1
+personal-aware shared query initially agrees	1
+explicit personal word protected from shared spelling	1
+personal correction suppressed for added word	1
+denied personalization does not affect shared correction	1
+personal exact scores and order: populated permission denied	1
+personal exact scores and order: populated paused	1
+paused private phrases hidden	1
+paused spelling equals shared	1
+old automatic preference expires	1
+all synthetic spelling replays	1
+all eligible protected words	1
+shared spelling disabled gate	1
+shared spelling unfinished gate	1
+reset clears personal data	1
+reset disables learning	1
+prediction_v30.db integrity	1
+prediction_v30.db foreign keys	1
+spelling_v30.db integrity	1
+spelling_v30.db foreign keys	1
+personal_learning_v26.db integrity	1
+personal_learning_v26.db foreign keys	1
+base database byte-identical	1
+spelling database byte-identical	1
+personal template byte-identical	1

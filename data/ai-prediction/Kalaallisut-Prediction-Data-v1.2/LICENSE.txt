@@ -1,0 +1,24 @@
+KALAALLISUT LANGUAGE PACK v0.9 — RIGHTS AND LICENSING NOTICE (DRAFT)
+
+This is a private developer delivery. No public redistribution license is
+selected or granted by this notice. The recipient should choose the terms
+under which any downstream app or separately distributed package is offered.
+No third-party license is purported to be granted here.
+
+OpenAI terms address ownership of generated output as between the user and
+OpenAI, subject to applicable law. They also impose conditions on use, including
+third-party rights, accurate disclosure of AI generation, and restrictions on
+using output to develop competing models. Consult the terms applicable to your
+account and use at the time of distribution:
+https://openai.com/policies/terms-of-use/
+https://openai.com/policies/eu-terms-of-use/
+
+This notice is not an OpenAI license, endorsement, legal clearance, or a
+warranty of copyright, exclusivity, accuracy or non-infringement. The package
+contains unreviewed synthetic language data. No permission is claimed for any
+third-party materials. All local laws and platform requirements still apply.
+
+Before public release: identify the actual rights holder (if any), choose a
+license for the code and data separately, review third-party rights, and
+finalize your app's terms and privacy disclosures. Do not present AI-generated
+material as entirely human-authored.

@@ -1,0 +1,9 @@
+# v30.0 — optional personal-learning integration
+
+The empty v26 sidecar and original schema are retained byte-for-byte. Use `README_v26.md` for the complete event and privacy contract, but replace references to the v25 main database with `prediction_v30.db`. The personal completion SQL now uses the same indexed prefix range as v29; do not truncate the candidate set before re-ranking. The shared base, spelling sidecar and personal sidecar were exercised together using desktop SQLite. See the v30 verification report.
+
+Learning remains off by default. Copy the empty template to protected writable storage only after opt-in. Never overwrite an existing user's personal database during a dictionary upgrade. Use a separate writable connection for recording events, and attach the private database as `personal` only for permitted lookups. Skip personal queries entirely when disabled or in sensitive/uncertain fields; use the baseline queries instead. Never ship a populated personal database. No full message or raw keystroke logging is authorized. Explicit saved phrases and aggregate word/context data can still be sensitive. The database is not encrypted and privacy relies on host safeguards.
+
+When the optional spelling database is also attached as `spelling`, use `spelling/spelling_correction_personal_guard.sql` (from the spelling package) for shared spelling suggestions in eligible fields, with `allow=1` only when permitted. It protects explicitly added personal words and their prefixes when personalization is enabled and unpaused. Otherwise use the plain shared query. Personal correction is a separate opt-in lookup and requires no spelling attachment. Neither query automatically replaces text.
+
+The inherited `tests.tsv` and `verification_report.json` in this folder describe v26 testing, not new v30 results. The v30 integration report is at the release root. No iPhone or app privacy behavior has been verified.

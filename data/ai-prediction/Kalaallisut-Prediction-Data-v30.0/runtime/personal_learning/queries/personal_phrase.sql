@@ -1,0 +1,1 @@
+SELECT phrase,used FROM personal.phrases WHERE :allow=1 AND EXISTS(SELECT 1 FROM personal.settings WHERE id=1 AND enabled=1 AND paused=0) AND length(:prefix)>=2 AND substr(phrase,1,length(:prefix))=:prefix AND :day-last_day<=90 ORDER BY used DESC,last_day DESC,phrase LIMIT 3;

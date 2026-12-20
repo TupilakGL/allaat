@@ -1,0 +1,40 @@
+{
+  "completion_coefficients": {
+    "legacy_log1p": 1,
+    "corpus_log1p": 1,
+    "character_mean_log_probability": 0
+  },
+  "next_word_coefficients": {
+    "corpus_mix": 0.25,
+    "shorter_context_decay": 0.25,
+    "word_score_prior": 0
+  },
+  "development_sentences": 17,
+  "test_sentences": 31,
+  "selection": "Frozen v5.2 coefficients; no new tuning",
+  "completion_grid": [],
+  "next_word_grid": [],
+  "metrics": {
+    "development": {
+      "completion_hits_top3": 25,
+      "completion_hits_top1": 16,
+      "completion_cases": 38,
+      "completion_top3_pct": 65.79,
+      "next_word_hits_top3": 1,
+      "next_word_hits_top1": 1,
+      "next_word_cases": 21,
+      "next_word_top3_pct": 4.76
+    },
+    "heldout": {
+      "completion_hits_top3": 67,
+      "completion_hits_top1": 46,
+      "completion_cases": 86,
+      "completion_top3_pct": 77.91,
+      "next_word_hits_top3": 10,
+      "next_word_hits_top1": 8,
+      "next_word_cases": 55,
+      "next_word_top3_pct": 18.18
+    }
+  },
+  "limitations": "Synthetic small sets, prior benchmark repeatedly used and known; not an independent native-speaker test. Exact sentence disjointness only. No actual keyboard testing."
+}

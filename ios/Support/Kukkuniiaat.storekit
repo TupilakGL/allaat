@@ -1,0 +1,50 @@
+{
+  "identifier": "6A0D9E1A-0000-4000-8000-000000000001",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "29.99",
+      "familyShareable": true,
+      "internalID": "6A0D9E1A-0000-4000-8000-000000000002",
+      "localizations": [
+        {
+          "description": "Unlocks the Allaat keyboard for you and up to five family members (Family Sharing), forever. One payment, no subscription.",
+          "displayName": "Allaat Unlock",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.allaat.app.unlock",
+      "referenceName": "Allaat Unlock",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.0",
+      "familyShareable": false,
+      "internalID": "6A0D9E1A-0000-4000-8000-000000000003",
+      "localizations": [
+        {
+          "description": "Try Allaat free for 7 days. After that the keyboard stops typing until you unlock it with the one-time purchase.",
+          "displayName": "7-day Free Trial",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.allaat.app.trial7",
+      "referenceName": "7-day Trial",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_askToBuyEnabled": false,
+    "_billingIssuesEnabled": false,
+    "_disableDialogView": false,
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

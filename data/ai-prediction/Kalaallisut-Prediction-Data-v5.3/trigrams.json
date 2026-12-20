@@ -1,0 +1,4578 @@
+[
+  {
+    "context": [
+      "aalisagaq",
+      "taanna"
+    ],
+    "next": "nerisinnaavarput",
+    "count": 1
+  },
+  {
+    "context": [
+      "aalisakkat",
+      "nillataartitsivimmut"
+    ],
+    "next": "ilivakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "aalisakkat",
+      "nutaat"
+    ],
+    "next": "pisiaraakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "aalisakkat",
+      "panertut"
+    ],
+    "next": "mamaraakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "aalisariut",
+      "umiarsualivimmut"
+    ],
+    "next": "tikippoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "aamma",
+      "ataasiarlutit"
+    ],
+    "next": "oqarit",
+    "count": 1
+  },
+  {
+    "context": [
+      "aamma",
+      "taama"
+    ],
+    "next": "isumaqarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "aasami",
+      "nuna"
+    ],
+    "next": "qorsuuvoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "aatama",
+      "oqaluttuaanut"
+    ],
+    "next": "tusarnaarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ajornartorsiut",
+      "taanna"
+    ],
+    "next": "aaqqiissavarput",
+    "count": 1
+  },
+  {
+    "context": [
+      "ajunngippat",
+      "aqagu"
+    ],
+    "next": "aalisarniarpugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "ajunngippat",
+      "aqagu"
+    ],
+    "next": "aallassaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "ajunngippat",
+      "aqagu"
+    ],
+    "next": "pisuttuarniarpugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "ajunngippat",
+      "silami"
+    ],
+    "next": "nerissaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "akia",
+      "qanoq"
+    ],
+    "next": "ippa",
+    "count": 1
+  },
+  {
+    "context": [
+      "akiliut",
+      "tigugakku"
+    ],
+    "next": "qujavunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "akissut",
+      "suli"
+    ],
+    "next": "tigunngilara",
+    "count": 1
+  },
+  {
+    "context": [
+      "akunnerani",
+      "aggersumi"
+    ],
+    "next": "sulinngiffeqassaanga",
+    "count": 1
+  },
+  {
+    "context": [
+      "akunnerani",
+      "aggersumi"
+    ],
+    "next": "sulissaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "akunnerani",
+      "aggersumi"
+    ],
+    "next": "sulissaanga",
+    "count": 1
+  },
+  {
+    "context": [
+      "akunnerani",
+      "kingullermi"
+    ],
+    "next": "angalavunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "akunnerani",
+      "kingullermi"
+    ],
+    "next": "ilinniaqatikka",
+    "count": 1
+  },
+  {
+    "context": [
+      "akunnerani",
+      "kingullermi"
+    ],
+    "next": "napparsimavunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "akunnerani",
+      "pingasoriarlunga"
+    ],
+    "next": "sungiusaavunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "akunnerani",
+      "tulliuttumi"
+    ],
+    "next": "angalassaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "akunnerata",
+      "naanerani"
+    ],
+    "next": "aalisarniarpugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "akunnerata",
+      "naanerani"
+    ],
+    "next": "angerlarsimassaanga",
+    "count": 1
+  },
+  {
+    "context": [
+      "akunnerata",
+      "naanerani"
+    ],
+    "next": "ikinngutikka",
+    "count": 1
+  },
+  {
+    "context": [
+      "akunnerata",
+      "naanerani"
+    ],
+    "next": "ilaquttakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "akunnerata",
+      "naanerani"
+    ],
+    "next": "pisuttuassaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "akunnerata",
+      "naanerani"
+    ],
+    "next": "pulaassavatsigit",
+    "count": 1
+  },
+  {
+    "context": [
+      "akunnerata",
+      "naanerani"
+    ],
+    "next": "qasuersaassaanga",
+    "count": 1
+  },
+  {
+    "context": [
+      "akunnerata",
+      "naanerani"
+    ],
+    "next": "sinilluarniarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "akunnerata",
+      "naanerani"
+    ],
+    "next": "sulissavit",
+    "count": 1
+  },
+  {
+    "context": [
+      "allagaq",
+      "kingusinnerusukkut"
+    ],
+    "next": "atuassavara",
+    "count": 1
+  },
+  {
+    "context": [
+      "allagaq",
+      "nutaaq"
+    ],
+    "next": "allappara",
+    "count": 1
+  },
+  {
+    "context": [
+      "allagaq",
+      "takuukku"
+    ],
+    "next": "akissuteqarit",
+    "count": 1
+  },
+  {
+    "context": [
+      "allagaq",
+      "tigugakku"
+    ],
+    "next": "nuannaarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "allagaq",
+      "uteqqillugu"
+    ],
+    "next": "nassiuguk",
+    "count": 1
+  },
+  {
+    "context": [
+      "allakkat",
+      "suli"
+    ],
+    "next": "atuarsimanngilakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "allakkatit",
+      "tamaasa"
+    ],
+    "next": "atuarpakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "allakkavit",
+      "ilaat"
+    ],
+    "next": "atuarpara",
+    "count": 1
+  },
+  {
+    "context": [
+      "allamiut",
+      "oqaatsii"
+    ],
+    "next": "ilinniarpakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "aluu",
+      "qanoq"
+    ],
+    "next": "ippit",
+    "count": 1
+  },
+  {
+    "context": [
+      "anaanaga",
+      "ilagalugu"
+    ],
+    "next": "pisuttuarama",
+    "count": 1
+  },
+  {
+    "context": [
+      "anaanaga",
+      "ullumi"
+    ],
+    "next": "sianerfigaara",
+    "count": 1
+  },
+  {
+    "context": [
+      "anaanat",
+      "qanoq"
+    ],
+    "next": "ippa",
+    "count": 1
+  },
+  {
+    "context": [
+      "anaanavit",
+      "qanoq"
+    ],
+    "next": "ippa",
+    "count": 1
+  },
+  {
+    "context": [
+      "angajora",
+      "illoqarfimmi"
+    ],
+    "next": "allami",
+    "count": 1
+  },
+  {
+    "context": [
+      "angalanerit",
+      "qanoq"
+    ],
+    "next": "ippa",
+    "count": 1
+  },
+  {
+    "context": [
+      "angerlariaruma",
+      "nerisassanik"
+    ],
+    "next": "igassaanga",
+    "count": 1
+  },
+  {
+    "context": [
+      "angerlaruit",
+      "nerisassat"
+    ],
+    "next": "piareersimassapput",
+    "count": 1
+  },
+  {
+    "context": [
+      "anigiga",
+      "ullumi"
+    ],
+    "next": "pulaassaaq",
+    "count": 1
+  },
+  {
+    "context": [
+      "aningaasat",
+      "sinneri"
+    ],
+    "next": "tigukkit",
+    "count": 1
+  },
+  {
+    "context": [
+      "anorip",
+      "sakkortussusia"
+    ],
+    "next": "annertuvoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "anorip",
+      "sammivia"
+    ],
+    "next": "allanngorpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "anorlerpat",
+      "umiatsiamik"
+    ],
+    "next": "angalanngissaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "apeqqut",
+      "taanna"
+    ],
+    "next": "akisinnaanngilara",
+    "count": 1
+  },
+  {
+    "context": [
+      "apeqqut",
+      "taanna"
+    ],
+    "next": "akissuteqarfigaara",
+    "count": 1
+  },
+  {
+    "context": [
+      "apeqqut",
+      "taanna"
+    ],
+    "next": "paasinngilara",
+    "count": 1
+  },
+  {
+    "context": [
+      "apeqqut",
+      "taanna"
+    ],
+    "next": "paasivara",
+    "count": 1
+  },
+  {
+    "context": [
+      "aput",
+      "nutaaq"
+    ],
+    "next": "kusanartuuvoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "aput",
+      "suli"
+    ],
+    "next": "aanngilaq",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqagu",
+      "aatsaat"
+    ],
+    "next": "piffissaqassaanga",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqagu",
+      "ataatsimiinnissamut"
+    ],
+    "next": "piareersarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqagu",
+      "naapinnissarput"
+    ],
+    "next": "qilanaaraara",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqagu",
+      "peqqinnerulernissara"
+    ],
+    "next": "neriuutigaara",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqagu",
+      "sila"
+    ],
+    "next": "qanoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqagu",
+      "silap"
+    ],
+    "next": "qanoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqagu",
+      "suleqatiga"
+    ],
+    "next": "naapissavara",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqagu",
+      "suliassavut"
+    ],
+    "next": "eqqartussavagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqagu",
+      "ullaakkut"
+    ],
+    "next": "aallassaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqagu",
+      "ullaakkut"
+    ],
+    "next": "angerlassaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqagu",
+      "ullaakkut"
+    ],
+    "next": "bussimik",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqagu",
+      "ullaakkut"
+    ],
+    "next": "makiaassaanga",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqagu",
+      "ullaakkut"
+    ],
+    "next": "sianissaanga",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqagu",
+      "ullaakkut"
+    ],
+    "next": "suliartussaavugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqagu",
+      "ullaakkut"
+    ],
+    "next": "suliartussaavunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqagu",
+      "unnukkut"
+    ],
+    "next": "ilaquttakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqagu",
+      "unnukkut"
+    ],
+    "next": "nerisassiorniarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqagu",
+      "unnukkut"
+    ],
+    "next": "pulaassavakkit",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqqummik",
+      "allamik"
+    ],
+    "next": "ingerlavugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqqusineq",
+      "taanna"
+    ],
+    "next": "nalunngiliuk",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqqusinermi",
+      "apummik"
+    ],
+    "next": "peqarpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "aqqusinermi",
+      "biilit"
+    ],
+    "next": "amerlapput",
+    "count": 1
+  },
+  {
+    "context": [
+      "arsaattarfimmi",
+      "meeqqat"
+    ],
+    "next": "arsarput",
+    "count": 1
+  },
+  {
+    "context": [
+      "assammik",
+      "arsarneq"
+    ],
+    "next": "nuannaraara",
+    "count": 1
+  },
+  {
+    "context": [
+      "assi",
+      "taanna"
+    ],
+    "next": "kusanartorujussuuvoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "assiliaq",
+      "ilinnut"
+    ],
+    "next": "nassiuppara",
+    "count": 1
+  },
+  {
+    "context": [
+      "assiliaq",
+      "nutaaq"
+    ],
+    "next": "takuiuk",
+    "count": 1
+  },
+  {
+    "context": [
+      "assiliivik",
+      "atorlugu"
+    ],
+    "next": "assiliivunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "assiliivik",
+      "nassarlugu"
+    ],
+    "next": "anivunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "assit",
+      "tamaasa"
+    ],
+    "next": "takusimavakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "assit",
+      "uannut"
+    ],
+    "next": "nassiukkit",
+    "count": 1
+  },
+  {
+    "context": [
+      "ataataga",
+      "peqatigalugu"
+    ],
+    "next": "aalisarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ataatat",
+      "qanoq"
+    ],
+    "next": "ippa",
+    "count": 1
+  },
+  {
+    "context": [
+      "ateq",
+      "taanna"
+    ],
+    "next": "nalunngilara",
+    "count": 1
+  },
+  {
+    "context": [
+      "atisat",
+      "nutaat"
+    ],
+    "next": "pisiakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "atisat",
+      "nutaat"
+    ],
+    "next": "pisiarivakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "atuagaq",
+      "atuarlugu"
+    ],
+    "next": "sinilerpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "atuagaq",
+      "naammassillugu"
+    ],
+    "next": "atuarpara",
+    "count": 1
+  },
+  {
+    "context": [
+      "atuagaq",
+      "nerriviup"
+    ],
+    "next": "qaavaniippoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "atuagaq",
+      "nutaaq"
+    ],
+    "next": "atuarlugu",
+    "count": 1
+  },
+  {
+    "context": [
+      "atuagaq",
+      "nutaaq"
+    ],
+    "next": "atuarpara",
+    "count": 1
+  },
+  {
+    "context": [
+      "atuagaq",
+      "taanna"
+    ],
+    "next": "atuareerpara",
+    "count": 1
+  },
+  {
+    "context": [
+      "atuagaq",
+      "taanna"
+    ],
+    "next": "atuarsimavara",
+    "count": 1
+  },
+  {
+    "context": [
+      "atuagaq",
+      "taanna"
+    ],
+    "next": "soqutiginarpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "atuagassaq",
+      "nutaaq"
+    ],
+    "next": "nassaaraara",
+    "count": 1
+  },
+  {
+    "context": [
+      "atuakkamik",
+      "kalaallisuumik"
+    ],
+    "next": "atuarusuppunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "atuakkamik",
+      "nutaamik"
+    ],
+    "next": "atorniarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "atuakkamik",
+      "nutaamik"
+    ],
+    "next": "pisiarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "atuakkap",
+      "sinnera"
+    ],
+    "next": "atuassavara",
+    "count": 1
+  },
+  {
+    "context": [
+      "atuakkatit",
+      "sumut"
+    ],
+    "next": "ilivigit",
+    "count": 1
+  },
+  {
+    "context": [
+      "atuareeruma",
+      "atuagaq"
+    ],
+    "next": "utertissavara",
+    "count": 1
+  },
+  {
+    "context": [
+      "atuarfimmi",
+      "kalaallisut"
+    ],
+    "next": "ilinniarpugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "atuarfimmi",
+      "nutaamik"
+    ],
+    "next": "ilinniarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "atuartut",
+      "atuarlutik"
+    ],
+    "next": "issiapput",
+    "count": 1
+  },
+  {
+    "context": [
+      "biilima",
+      "matua"
+    ],
+    "next": "ammanngilaq",
+    "count": 1
+  },
+  {
+    "context": [
+      "biilit",
+      "sumi"
+    ],
+    "next": "uninngappat",
+    "count": 1
+  },
+  {
+    "context": [
+      "bilitsit",
+      "sumi"
+    ],
+    "next": "pisiarineqarsinnaappat",
+    "count": 1
+  },
+  {
+    "context": [
+      "bussi",
+      "qaqugu"
+    ],
+    "next": "tikissava",
+    "count": 1
+  },
+  {
+    "context": [
+      "bussi",
+      "suli"
+    ],
+    "next": "agginngilaq",
+    "count": 1
+  },
+  {
+    "context": [
+      "bussi",
+      "taanna"
+    ],
+    "next": "sumunnarpa",
+    "count": 1
+  },
+  {
+    "context": [
+      "bussip",
+      "uninnissaa"
+    ],
+    "next": "utaqqivara",
+    "count": 1
+  },
+  {
+    "context": [
+      "bussip",
+      "unittarfiani"
+    ],
+    "next": "utaqqivunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "bussit",
+      "qanoq"
+    ],
+    "next": "akulikitsigisumik",
+    "count": 1
+  },
+  {
+    "context": [
+      "bussit",
+      "qaqugu"
+    ],
+    "next": "aallassappat",
+    "count": 1
+  },
+  {
+    "context": [
+      "bussit",
+      "ullumi"
+    ],
+    "next": "ingerlapput",
+    "count": 1
+  },
+  {
+    "context": [
+      "eqqortumik",
+      "allassimanerlunga"
+    ],
+    "next": "nalornivunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "erinarsuut",
+      "taanna"
+    ],
+    "next": "ilisaraara",
+    "count": 1
+  },
+  {
+    "context": [
+      "erinarsuut",
+      "taanna"
+    ],
+    "next": "nalunngilara",
+    "count": 1
+  },
+  {
+    "context": [
+      "erinarsuut",
+      "taanna"
+    ],
+    "next": "nuannaraara",
+    "count": 1
+  },
+  {
+    "context": [
+      "erinarsuut",
+      "taanna"
+    ],
+    "next": "tusarnaarpara",
+    "count": 1
+  },
+  {
+    "context": [
+      "erinarsuut",
+      "una"
+    ],
+    "next": "nuannaraara",
+    "count": 1
+  },
+  {
+    "context": [
+      "ernera",
+      "ullumi"
+    ],
+    "next": "inuuissiortuuvoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "erruillunga",
+      "nipilersuutinik"
+    ],
+    "next": "tusarnaarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "filmi",
+      "isiginnaareerlugu"
+    ],
+    "next": "sinippunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "filmi",
+      "isiginnaarlugu"
+    ],
+    "next": "nerivugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "filmi",
+      "taanna"
+    ],
+    "next": "takoreerpiuk",
+    "count": 1
+  },
+  {
+    "context": [
+      "filmit",
+      "marluk"
+    ],
+    "next": "isiginnaarpakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "iffiamik",
+      "pisinissat"
+    ],
+    "next": "eqqaamajuk",
+    "count": 1
+  },
+  {
+    "context": [
+      "iffiaq",
+      "nutaaq"
+    ],
+    "next": "mamartuuvoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "iffiaq",
+      "nutaaq"
+    ],
+    "next": "pisiaraara",
+    "count": 1
+  },
+  {
+    "context": [
+      "igalaakkut",
+      "qaammat"
+    ],
+    "next": "takusinnaavara",
+    "count": 1
+  },
+  {
+    "context": [
+      "igalaaq",
+      "matullugu"
+    ],
+    "next": "puigorniaqinagu",
+    "count": 1
+  },
+  {
+    "context": [
+      "ikinngutiga",
+      "aqagu"
+    ],
+    "next": "aallarpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "ikinngutiga",
+      "aqagu"
+    ],
+    "next": "pulaassavara",
+    "count": 1
+  },
+  {
+    "context": [
+      "ikinngutiga",
+      "ilagalugu"
+    ],
+    "next": "pisuttarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ikinngutiga",
+      "nuummi"
+    ],
+    "next": "najugaqarpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "ikinngutiga",
+      "peqatigalugu"
+    ],
+    "next": "kaffisorpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ikinngutiga",
+      "takugakku"
+    ],
+    "next": "nuannaarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ikinngutiga",
+      "ullumi"
+    ],
+    "next": "tikippoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "ikinngutikka",
+      "ilagalugit"
+    ],
+    "next": "pisuttuarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ikioqatigiikkutta",
+      "sukkanerusumik"
+    ],
+    "next": "naammassissaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "ilaasut",
+      "tamarmik"
+    ],
+    "next": "anipput",
+    "count": 1
+  },
+  {
+    "context": [
+      "ilagalugu",
+      "pisuttuarama"
+    ],
+    "next": "nuannaarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ilaquttakka",
+      "assut"
+    ],
+    "next": "maqaasivakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "ilaquttakka",
+      "ilagalugit"
+    ],
+    "next": "angalavunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ilaquttakka",
+      "ilagalugit"
+    ],
+    "next": "nereqatigiippugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "ilaquttakka",
+      "ilagalugit"
+    ],
+    "next": "nerivunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ilaquttakka",
+      "tamaasa"
+    ],
+    "next": "maqaasivakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "ililluta",
+      "tassunga"
+    ],
+    "next": "pissavugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "ilinnut",
+      "kingusinnerusukkut"
+    ],
+    "next": "allassaanga",
+    "count": 1
+  },
+  {
+    "context": [
+      "illimmi",
+      "qanoq"
+    ],
+    "next": "ippit",
+    "count": 1
+  },
+  {
+    "context": [
+      "illit",
+      "aamma"
+    ],
+    "next": "taamaappit",
+    "count": 1
+  },
+  {
+    "context": [
+      "illit",
+      "nammineq"
+    ],
+    "next": "aalajangissavat",
+    "count": 1
+  },
+  {
+    "context": [
+      "illit",
+      "pillutit"
+    ],
+    "next": "ernumavunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "illit",
+      "qanoq"
+    ],
+    "next": "ippit",
+    "count": 1
+  },
+  {
+    "context": [
+      "illit",
+      "qanoq"
+    ],
+    "next": "isumaqarpit",
+    "count": 1
+  },
+  {
+    "context": [
+      "illoqarfimmi",
+      "allami"
+    ],
+    "next": "najugaqarpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "illoqarfiup",
+      "qeqqanut"
+    ],
+    "next": "pisuttuarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "illup",
+      "iluani"
+    ],
+    "next": "kiappoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "illup",
+      "qaanut"
+    ],
+    "next": "mippoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "illup",
+      "silataani"
+    ],
+    "next": "aputeqarpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "illup",
+      "silataani"
+    ],
+    "next": "meeqqat",
+    "count": 1
+  },
+  {
+    "context": [
+      "illutta",
+      "silataa"
+    ],
+    "next": "qalipapparput",
+    "count": 1
+  },
+  {
+    "context": [
+      "imeq",
+      "kissartoq"
+    ],
+    "next": "piumaviuk",
+    "count": 1
+  },
+  {
+    "context": [
+      "imeq",
+      "nillertoq"
+    ],
+    "next": "imerpara",
+    "count": 1
+  },
+  {
+    "context": [
+      "imeq",
+      "nillertoq"
+    ],
+    "next": "imiguk",
+    "count": 1
+  },
+  {
+    "context": [
+      "imermik",
+      "nillertumik"
+    ],
+    "next": "imerusuppunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "immap",
+      "killingani"
+    ],
+    "next": "pisuppunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "immap",
+      "killingani"
+    ],
+    "next": "pisuttuarpugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "immap",
+      "qaava"
+    ],
+    "next": "qatsungavoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "immap",
+      "sinaani"
+    ],
+    "next": "pisuttuarpugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "immap",
+      "tungaanut"
+    ],
+    "next": "pisuttuarparput",
+    "count": 1
+  },
+  {
+    "context": [
+      "immaqa",
+      "aqagu"
+    ],
+    "next": "pisinnaavunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "interneti",
+      "suli"
+    ],
+    "next": "ajorpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "internetikkut",
+      "paasissutissanik"
+    ],
+    "next": "ujaasivunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ippassaq",
+      "aalisakkanik"
+    ],
+    "next": "pisaqarpugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "ippassaq",
+      "assut"
+    ],
+    "next": "nuannisarpugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "ippassaq",
+      "sianeravit"
+    ],
+    "next": "tusaasinnaanngilakkit",
+    "count": 1
+  },
+  {
+    "context": [
+      "ippassaq",
+      "ullaakkut"
+    ],
+    "next": "siallerujussuarpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "ippassaq",
+      "unnukkut"
+    ],
+    "next": "filmit",
+    "count": 1
+  },
+  {
+    "context": [
+      "ippassaq",
+      "unnukkut"
+    ],
+    "next": "ikinngutiga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ippassaq",
+      "unnukkut"
+    ],
+    "next": "neqitorpugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "iseruit",
+      "matu"
+    ],
+    "next": "matujuk",
+    "count": 1
+  },
+  {
+    "context": [
+      "juullimi",
+      "ilaquttakka"
+    ],
+    "next": "ilagisarpakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "juullimi",
+      "ilaquttakka"
+    ],
+    "next": "ilagissavakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "kaffimik",
+      "kissartumik"
+    ],
+    "next": "imerpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "kaffinnut",
+      "immummik"
+    ],
+    "next": "akulerussivunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallisut",
+      "allallunga"
+    ],
+    "next": "sungiusarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallisut",
+      "allalluni"
+    ],
+    "next": "sungiusarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallisut",
+      "allannerit"
+    ],
+    "next": "pitsanngoriartorpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallisut",
+      "allannissaq"
+    ],
+    "next": "ilinniarpara",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallisut",
+      "allannissaq"
+    ],
+    "next": "pingaaruteqarpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallisut",
+      "atuarluni"
+    ],
+    "next": "sungiusarpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallisut",
+      "oqaaseqatigiinnik"
+    ],
+    "next": "allappunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallisut",
+      "oqalunneq"
+    ],
+    "next": "nuannarivara",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallisut",
+      "oqalunnerput"
+    ],
+    "next": "pingaaruteqarpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallit",
+      "nunaanni"
+    ],
+    "next": "angalasarpugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallit",
+      "nunaanni"
+    ],
+    "next": "aputeqarpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallit",
+      "nunaanni"
+    ],
+    "next": "najugaqarpugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallit",
+      "nunaanni"
+    ],
+    "next": "najugaqarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallit",
+      "nunaanni"
+    ],
+    "next": "silarluppoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallit",
+      "nunaanni"
+    ],
+    "next": "ukiukkut",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallit",
+      "nunaat"
+    ],
+    "next": "kusanartuuvoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallit",
+      "nunaat"
+    ],
+    "next": "nunaqarfigaara",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallit",
+      "nunaat"
+    ],
+    "next": "nunaraara",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallit",
+      "nunaata"
+    ],
+    "next": "silaa",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallit",
+      "oqaasii"
+    ],
+    "next": "ilinniarpakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "kalaallit",
+      "oqaasii"
+    ],
+    "next": "nuannarivakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "kavaajaq",
+      "taanna"
+    ],
+    "next": "angivallaarpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "kingorna",
+      "angerlarluta"
+    ],
+    "next": "sinippugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "kingullermi",
+      "ilinniaqatikka"
+    ],
+    "next": "naapippakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "kingumut",
+      "qiviarlunga"
+    ],
+    "next": "eqqarsarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "kisitsisit",
+      "tamaasa"
+    ],
+    "next": "misissukkit",
+    "count": 1
+  },
+  {
+    "context": [
+      "maanna",
+      "angerlamut"
+    ],
+    "next": "ingerlavunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "maanna",
+      "pitsaanerusumik"
+    ],
+    "next": "misigisimavunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "maanna",
+      "qanoq"
+    ],
+    "next": "ippisi",
+    "count": 1
+  },
+  {
+    "context": [
+      "maanna",
+      "sumut"
+    ],
+    "next": "ingerlavit",
+    "count": 1
+  },
+  {
+    "context": [
+      "makikkama",
+      "sila"
+    ],
+    "next": "nuannerpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "manna",
+      "qanoq"
+    ],
+    "next": "ippit",
+    "count": 1
+  },
+  {
+    "context": [
+      "mannik",
+      "ataaseq"
+    ],
+    "next": "nerivara",
+    "count": 1
+  },
+  {
+    "context": [
+      "massakkut",
+      "qanoq"
+    ],
+    "next": "issavit",
+    "count": 1
+  },
+  {
+    "context": [
+      "matu",
+      "parnaarsimanersoq"
+    ],
+    "next": "misissoriuk",
+    "count": 1
+  },
+  {
+    "context": [
+      "matup",
+      "matuersaatia"
+    ],
+    "next": "nassaarivara",
+    "count": 1
+  },
+  {
+    "context": [
+      "matup",
+      "matunissaa"
+    ],
+    "next": "eqqaamajuk",
+    "count": 1
+  },
+  {
+    "context": [
+      "matup",
+      "matunissaa"
+    ],
+    "next": "puigornagu",
+    "count": 1
+  },
+  {
+    "context": [
+      "matup",
+      "saavani"
+    ],
+    "next": "utaqqivunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "meeqqakka",
+      "atuarfimmut"
+    ],
+    "next": "ingerlatippakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "meeqqat",
+      "angerlarsimappata"
+    ],
+    "next": "nerissaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "meeqqat",
+      "atisatik"
+    ],
+    "next": "atippaat",
+    "count": 1
+  },
+  {
+    "context": [
+      "meeqqat",
+      "atuarfimmi"
+    ],
+    "next": "neripput",
+    "count": 1
+  },
+  {
+    "context": [
+      "meeqqat",
+      "atuarfimmiipput"
+    ],
+    "next": "suli",
+    "count": 1
+  },
+  {
+    "context": [
+      "meeqqat",
+      "atuarfimmit"
+    ],
+    "next": "angerlarput",
+    "count": 1
+  },
+  {
+    "context": [
+      "meeqqat",
+      "atuarfimmut"
+    ],
+    "next": "ingerlapput",
+    "count": 1
+  },
+  {
+    "context": [
+      "meeqqat",
+      "qanoq"
+    ],
+    "next": "ippat",
+    "count": 1
+  },
+  {
+    "context": [
+      "meeqqat",
+      "silami"
+    ],
+    "next": "pinnguarput",
+    "count": 1
+  },
+  {
+    "context": [
+      "meeqqat",
+      "sinilerpata"
+    ],
+    "next": "atuassaanga",
+    "count": 1
+  },
+  {
+    "context": [
+      "meeqqat",
+      "tamarmik"
+    ],
+    "next": "angerlarsimapput",
+    "count": 1
+  },
+  {
+    "context": [
+      "meeqqat",
+      "ullumi"
+    ],
+    "next": "atuariartunngillat",
+    "count": 1
+  },
+  {
+    "context": [
+      "meeraq",
+      "suli"
+    ],
+    "next": "sinippoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "meerara",
+      "sinilermat"
+    ],
+    "next": "nipaaruppugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "misigissutsit",
+      "pillugit"
+    ],
+    "next": "oqaloqatigiippugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "mittarfimmut",
+      "qanoq"
+    ],
+    "next": "ingerlaassaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "mittarfiup",
+      "saavani"
+    ],
+    "next": "utaqqivugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "naamik",
+      "suli"
+    ],
+    "next": "naammassinngilara",
+    "count": 1
+  },
+  {
+    "context": [
+      "naammappat",
+      "suliassara"
+    ],
+    "next": "naammassissavara",
+    "count": 1
+  },
+  {
+    "context": [
+      "naanerani",
+      "ikinngutikka"
+    ],
+    "next": "pulaassavakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "naanerani",
+      "ilaquttakka"
+    ],
+    "next": "pulaassavakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "najaga",
+      "aqagu"
+    ],
+    "next": "tikissaaq",
+    "count": 1
+  },
+  {
+    "context": [
+      "nakorsamut",
+      "piffissamik"
+    ],
+    "next": "inniminniivunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "nakorsap",
+      "akissutaa"
+    ],
+    "next": "utaqqivara",
+    "count": 1
+  },
+  {
+    "context": [
+      "naluara",
+      "qanoq"
+    ],
+    "next": "iliussallunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "naluara",
+      "qanoq"
+    ],
+    "next": "iliussanerlunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "naluara",
+      "qanoq"
+    ],
+    "next": "pisoqarsimanersoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "naluara",
+      "qaqugu"
+    ],
+    "next": "tikissanersoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "nalunaaqutaq",
+      "arfineq-marlunut"
+    ],
+    "next": "makittarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "nalunaaqutaq",
+      "qassinut"
+    ],
+    "next": "naapissavugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "nalunaarut",
+      "nutaaq"
+    ],
+    "next": "tikippoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "napparsimasunga",
+      "suliffimmut"
+    ],
+    "next": "nalunaarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "nerereeruit",
+      "matu"
+    ],
+    "next": "matujuk",
+    "count": 1
+  },
+  {
+    "context": [
+      "nerereerutta",
+      "filmimik"
+    ],
+    "next": "isiginnaassaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "nerisareernitta",
+      "kingorna"
+    ],
+    "next": "pisuttuassaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "nerisassat",
+      "nerrivimmut"
+    ],
+    "next": "ilivakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "nerisassat",
+      "piareerpata"
+    ],
+    "next": "nereqatigiissaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "nerisassat",
+      "piareerpata"
+    ],
+    "next": "nerissaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "nerisassat",
+      "piareerunik"
+    ],
+    "next": "nerissaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "nerisassat",
+      "sinneri"
+    ],
+    "next": "nillataartumut",
+    "count": 1
+  },
+  {
+    "context": [
+      "nerisassat",
+      "sinneri"
+    ],
+    "next": "toqqorpakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "nerisassatut",
+      "suna"
+    ],
+    "next": "pisiarissavarput",
+    "count": 1
+  },
+  {
+    "context": [
+      "neriuppunga",
+      "ajunngitsumik"
+    ],
+    "next": "ingerlasutit",
+    "count": 1
+  },
+  {
+    "context": [
+      "neriuppunga",
+      "ajunngitsumik"
+    ],
+    "next": "pisoqassasoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "neriuppunga",
+      "aqagu"
+    ],
+    "next": "silagissasoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "neriuppunga",
+      "ulloq"
+    ],
+    "next": "nuannersoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "nipilersuut",
+      "taanna"
+    ],
+    "next": "nuannarivara",
+    "count": 1
+  },
+  {
+    "context": [
+      "nipilersuut",
+      "taanna"
+    ],
+    "next": "tusarnaarpara",
+    "count": 1
+  },
+  {
+    "context": [
+      "nittartagaq",
+      "ammarneq"
+    ],
+    "next": "ajorpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "nittartagaq",
+      "suli"
+    ],
+    "next": "ammanngilaq",
+    "count": 1
+  },
+  {
+    "context": [
+      "nittartagaq",
+      "taanna"
+    ],
+    "next": "takusinnaaviuk",
+    "count": 1
+  },
+  {
+    "context": [
+      "niuertarfik",
+      "suli"
+    ],
+    "next": "ammanersoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "niuertarfimmi",
+      "tunissutissanik"
+    ],
+    "next": "ujaasivunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "nuissat",
+      "qernertut"
+    ],
+    "next": "takussaapput",
+    "count": 1
+  },
+  {
+    "context": [
+      "nukara",
+      "suli"
+    ],
+    "next": "sinippoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "nunaanni",
+      "ukiukkut"
+    ],
+    "next": "issittarpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "nunaata",
+      "silaa"
+    ],
+    "next": "nillerpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "nunami",
+      "naasut"
+    ],
+    "next": "naapput",
+    "count": 1
+  },
+  {
+    "context": [
+      "nunatsinni",
+      "angalaneq"
+    ],
+    "next": "nuannerpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "nutaaq",
+      "atuarlugu"
+    ],
+    "next": "aallartippunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "nutaarsiassaq",
+      "taanna"
+    ],
+    "next": "atuarpara",
+    "count": 1
+  },
+  {
+    "context": [
+      "nutaarsiassaq",
+      "taanna"
+    ],
+    "next": "tusarpiuk",
+    "count": 1
+  },
+  {
+    "context": [
+      "nuuk",
+      "kalaallit"
+    ],
+    "next": "nunaanniippoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "oqaaseq",
+      "qanoq"
+    ],
+    "next": "isumaqarpa",
+    "count": 1
+  },
+  {
+    "context": [
+      "oqaaseq",
+      "qanoq"
+    ],
+    "next": "taaneqartarpa",
+    "count": 1
+  },
+  {
+    "context": [
+      "oqaaseq",
+      "taanna"
+    ],
+    "next": "naluara",
+    "count": 1
+  },
+  {
+    "context": [
+      "oqaaseq",
+      "taanna"
+    ],
+    "next": "nalunngilara",
+    "count": 1
+  },
+  {
+    "context": [
+      "oqaaseq",
+      "taanna"
+    ],
+    "next": "nalunngiliuk",
+    "count": 1
+  },
+  {
+    "context": [
+      "oqaaseq",
+      "taanna"
+    ],
+    "next": "qanoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "oqaaseq",
+      "una"
+    ],
+    "next": "paasivara",
+    "count": 1
+  },
+  {
+    "context": [
+      "oqaatsinik",
+      "assigiinngitsunik"
+    ],
+    "next": "ilinniarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "oqaatsit",
+      "nutaat"
+    ],
+    "next": "ilikkarpakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "oqaatsit",
+      "nutaat"
+    ],
+    "next": "ilinniarpakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "oqaatsit",
+      "nutaat"
+    ],
+    "next": "ilinniarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "oqaatsit",
+      "nutaat"
+    ],
+    "next": "ilinniarusuppakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "oqaatsit",
+      "taakku"
+    ],
+    "next": "ilinniarpakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "oqaatsit",
+      "taakku"
+    ],
+    "next": "paasinngilakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "oqaluttuaq",
+      "meeqqat"
+    ],
+    "next": "tusarnaarpaat",
+    "count": 1
+  },
+  {
+    "context": [
+      "oqarasuaatiga",
+      "nassarlugu"
+    ],
+    "next": "anivunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "oqarasuaatiga",
+      "nutaaq"
+    ],
+    "next": "pisiaraara",
+    "count": 1
+  },
+  {
+    "context": [
+      "paasigukku",
+      "ilinnut"
+    ],
+    "next": "nalunaarutigissavara",
+    "count": 1
+  },
+  {
+    "context": [
+      "paasissutissat",
+      "eqqortuunersut"
+    ],
+    "next": "misissukkit",
+    "count": 1
+  },
+  {
+    "context": [
+      "paasissutissat",
+      "nutaat"
+    ],
+    "next": "tiguvakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "paasissutissat",
+      "qarasaasianni"
+    ],
+    "next": "toqqorpakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "paasissutissat",
+      "uannut"
+    ],
+    "next": "nassiukkit",
+    "count": 1
+  },
+  {
+    "context": [
+      "paasivara",
+      "suna"
+    ],
+    "next": "pineqarnersoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "pappiaraq",
+      "taanna"
+    ],
+    "next": "immersorpara",
+    "count": 1
+  },
+  {
+    "context": [
+      "piffissaq",
+      "naammappat"
+    ],
+    "next": "suliassara",
+    "count": 1
+  },
+  {
+    "context": [
+      "piffissaq",
+      "sivisooq"
+    ],
+    "next": "utaqqivunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "piffissaqaleruit",
+      "uannut"
+    ],
+    "next": "sianersinnaavutit",
+    "count": 1
+  },
+  {
+    "context": [
+      "piffissaqanngikkuit",
+      "aqagu"
+    ],
+    "next": "pisinnaavugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "piffissaqanngikkuit",
+      "kingusinnerusukkut"
+    ],
+    "next": "naapissaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "pillugu",
+      "paasissutissat"
+    ],
+    "next": "takukkit",
+    "count": 1
+  },
+  {
+    "context": [
+      "pillugu",
+      "qanoq"
+    ],
+    "next": "isumaqarpit",
+    "count": 1
+  },
+  {
+    "context": [
+      "pillugu",
+      "taama"
+    ],
+    "next": "isumaqarpit",
+    "count": 1
+  },
+  {
+    "context": [
+      "pillugu",
+      "taama"
+    ],
+    "next": "oqarpit",
+    "count": 1
+  },
+  {
+    "context": [
+      "pisiniarfik",
+      "suli"
+    ],
+    "next": "ammasuuvoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "pisiniarfimmi",
+      "inuit"
+    ],
+    "next": "amerlapput",
+    "count": 1
+  },
+  {
+    "context": [
+      "pisiniarfimmi",
+      "naatitat"
+    ],
+    "next": "pisiaraakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "qaammatip",
+      "tulliani"
+    ],
+    "next": "angalassaanga",
+    "count": 1
+  },
+  {
+    "context": [
+      "qajuusat",
+      "sumut"
+    ],
+    "next": "ilivigit",
+    "count": 1
+  },
+  {
+    "context": [
+      "qalerallit",
+      "qanoq"
+    ],
+    "next": "akeqarpat",
+    "count": 1
+  },
+  {
+    "context": [
+      "qamutit",
+      "motoorillit"
+    ],
+    "next": "atorpakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "qanoq",
+      "akeqarnersoq"
+    ],
+    "next": "nalunngilara",
+    "count": 1
+  },
+  {
+    "context": [
+      "qanoq",
+      "akulikitsigisumik"
+    ],
+    "next": "ingerlaartarpat",
+    "count": 1
+  },
+  {
+    "context": [
+      "qanoq",
+      "ilillunga"
+    ],
+    "next": "ikiorneqarsinnaavunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "qanoq",
+      "ilillunga"
+    ],
+    "next": "ikiorsinnaavakkit",
+    "count": 1
+  },
+  {
+    "context": [
+      "qanoq",
+      "ililluta"
+    ],
+    "next": "aallartissaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "qanoq",
+      "ililluta"
+    ],
+    "next": "tassunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "qanoq",
+      "iliorlunga"
+    ],
+    "next": "paasissavara",
+    "count": 1
+  },
+  {
+    "context": [
+      "qanoq",
+      "innera"
+    ],
+    "next": "misissorpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "qanoq",
+      "innera"
+    ],
+    "next": "paasissavarput",
+    "count": 1
+  },
+  {
+    "context": [
+      "qanoq",
+      "innissaa"
+    ],
+    "next": "naluara",
+    "count": 1
+  },
+  {
+    "context": [
+      "qanoq",
+      "ippit"
+    ],
+    "next": "ullumi",
+    "count": 1
+  },
+  {
+    "context": [
+      "qanoq",
+      "isumaqaravit"
+    ],
+    "next": "paasivara",
+    "count": 1
+  },
+  {
+    "context": [
+      "qanoq",
+      "isumaqarnerit"
+    ],
+    "next": "paasinngilara",
+    "count": 1
+  },
+  {
+    "context": [
+      "qanoq",
+      "sivisutigisumik"
+    ],
+    "next": "utaqqissavunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "qanorluunniit",
+      "pisoqarpat"
+    ],
+    "next": "utaqqissavakkit",
+    "count": 1
+  },
+  {
+    "context": [
+      "qanortoq",
+      "ajunngitsumik"
+    ],
+    "next": "pisoqarli",
+    "count": 1
+  },
+  {
+    "context": [
+      "qaqqap",
+      "qaava"
+    ],
+    "next": "aputeqarpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "qaqqat",
+      "apummik"
+    ],
+    "next": "qallerneqarput",
+    "count": 1
+  },
+  {
+    "context": [
+      "qaqqat",
+      "apummik"
+    ],
+    "next": "qallersimapput",
+    "count": 1
+  },
+  {
+    "context": [
+      "qaqqat",
+      "portusuut"
+    ],
+    "next": "nuannerput",
+    "count": 1
+  },
+  {
+    "context": [
+      "qaqugu",
+      "kingullermik"
+    ],
+    "next": "takuakkit",
+    "count": 1
+  },
+  {
+    "context": [
+      "qaqugu",
+      "nuummut"
+    ],
+    "next": "tikipputit",
+    "count": 1
+  },
+  {
+    "context": [
+      "qaqugu",
+      "taanna"
+    ],
+    "next": "aallartissava",
+    "count": 1
+  },
+  {
+    "context": [
+      "qaqugu",
+      "timmisartoq"
+    ],
+    "next": "tikissava",
+    "count": 1
+  },
+  {
+    "context": [
+      "qaqugu",
+      "uterlutit"
+    ],
+    "next": "tikissavit",
+    "count": 1
+  },
+  {
+    "context": [
+      "qarasaasiaq",
+      "atorlugu"
+    ],
+    "next": "sulivunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "qarasaasiaq",
+      "nutaaq"
+    ],
+    "next": "pisiaraara",
+    "count": 1
+  },
+  {
+    "context": [
+      "qarasaasiara",
+      "aallartinneq"
+    ],
+    "next": "ajorpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "qarasaasiara",
+      "atorlugu"
+    ],
+    "next": "allappunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "qarliit",
+      "nutaat"
+    ],
+    "next": "ujartorpakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "qatanngutikka",
+      "tamarmik"
+    ],
+    "next": "maani",
+    "count": 1
+  },
+  {
+    "context": [
+      "qeqqata",
+      "kingorna"
+    ],
+    "next": "sianissaanga",
+    "count": 1
+  },
+  {
+    "context": [
+      "qiasoq",
+      "takugakku"
+    ],
+    "next": "aliasuppunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "qimmeq",
+      "sialummi"
+    ],
+    "next": "pisuppoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "qimmiga",
+      "nerisassaminik"
+    ],
+    "next": "tunivara",
+    "count": 1
+  },
+  {
+    "context": [
+      "qimmit",
+      "nipaatsumik"
+    ],
+    "next": "sinipput",
+    "count": 1
+  },
+  {
+    "context": [
+      "qimmit",
+      "qimuttut"
+    ],
+    "next": "arpapput",
+    "count": 1
+  },
+  {
+    "context": [
+      "qitsuk",
+      "issiavimmi"
+    ],
+    "next": "sinippoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "radiokkut",
+      "nutaarsiassat"
+    ],
+    "next": "tusarnaarpakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "sapaatip",
+      "akunnera"
+    ],
+    "next": "naalluariuk",
+    "count": 1
+  },
+  {
+    "context": [
+      "sapaatip",
+      "akunnerani"
+    ],
+    "next": "aggersumi",
+    "count": 3
+  },
+  {
+    "context": [
+      "sapaatip",
+      "akunnerani"
+    ],
+    "next": "kingullermi",
+    "count": 3
+  },
+  {
+    "context": [
+      "sapaatip",
+      "akunnerani"
+    ],
+    "next": "pingasoriarlunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "sapaatip",
+      "akunnerani"
+    ],
+    "next": "tulliuttumi",
+    "count": 1
+  },
+  {
+    "context": [
+      "sapaatip",
+      "akunnerata"
+    ],
+    "next": "naanerani",
+    "count": 9
+  },
+  {
+    "context": [
+      "sapaatit",
+      "akunneri"
+    ],
+    "next": "pingasut",
+    "count": 1
+  },
+  {
+    "context": [
+      "sermersuup",
+      "qaava"
+    ],
+    "next": "qaqortuuvoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "sermip",
+      "ilaa"
+    ],
+    "next": "nakkarpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "siku",
+      "suli"
+    ],
+    "next": "aanngilaq",
+    "count": 1
+  },
+  {
+    "context": [
+      "siku",
+      "suli"
+    ],
+    "next": "aassimanngilaq",
+    "count": 1
+  },
+  {
+    "context": [
+      "sila",
+      "ajorpat"
+    ],
+    "next": "angerlarsimaannassaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "sila",
+      "ajunngippat"
+    ],
+    "next": "aqagu",
+    "count": 3
+  },
+  {
+    "context": [
+      "sila",
+      "ajunngippat"
+    ],
+    "next": "silami",
+    "count": 1
+  },
+  {
+    "context": [
+      "sila",
+      "pillugu"
+    ],
+    "next": "paasissutissat",
+    "count": 1
+  },
+  {
+    "context": [
+      "sila",
+      "pissutigalugu"
+    ],
+    "next": "angerlarsimaannarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "sila",
+      "pitsaanngippat"
+    ],
+    "next": "angerlarsimassaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "sila",
+      "qanoq"
+    ],
+    "next": "ippa",
+    "count": 2
+  },
+  {
+    "context": [
+      "sila",
+      "qanoq"
+    ],
+    "next": "issava",
+    "count": 1
+  },
+  {
+    "context": [
+      "sila",
+      "ullumi"
+    ],
+    "next": "nuannerpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "sila",
+      "unnugu"
+    ],
+    "next": "allanngussaaq",
+    "count": 1
+  },
+  {
+    "context": [
+      "silaannarmi",
+      "nutaami"
+    ],
+    "next": "pisuttuarusuppunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "silap",
+      "qanoq"
+    ],
+    "next": "innera",
+    "count": 2
+  },
+  {
+    "context": [
+      "silap",
+      "qanoq"
+    ],
+    "next": "innissaa",
+    "count": 1
+  },
+  {
+    "context": [
+      "silassaq",
+      "qanoq"
+    ],
+    "next": "ippa",
+    "count": 1
+  },
+  {
+    "context": [
+      "silataani",
+      "meeqqat"
+    ],
+    "next": "pinnguarput",
+    "count": 1
+  },
+  {
+    "context": [
+      "sineriak",
+      "sinerlugu"
+    ],
+    "next": "angalavugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "sinerissami",
+      "illoqarfiit"
+    ],
+    "next": "amerlapput",
+    "count": 1
+  },
+  {
+    "context": [
+      "sinneri",
+      "nillataartumut"
+    ],
+    "next": "ilivakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "siunissami",
+      "amerlanerusunik"
+    ],
+    "next": "ilinniarusuppunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "sooq",
+      "taama"
+    ],
+    "next": "isumaqarpit",
+    "count": 1
+  },
+  {
+    "context": [
+      "sooq",
+      "taama"
+    ],
+    "next": "oqarpit",
+    "count": 1
+  },
+  {
+    "context": [
+      "sooruna",
+      "taama"
+    ],
+    "next": "oqartutit",
+    "count": 1
+  },
+  {
+    "context": [
+      "suli",
+      "ammanersoq"
+    ],
+    "next": "nalunngiliuk",
+    "count": 1
+  },
+  {
+    "context": [
+      "suliamik",
+      "nutaamik"
+    ],
+    "next": "aallartippunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "suliassap",
+      "ilaa"
+    ],
+    "next": "naammassivara",
+    "count": 1
+  },
+  {
+    "context": [
+      "suliassaq",
+      "ataatsimoorluta"
+    ],
+    "next": "suliarissavarput",
+    "count": 1
+  },
+  {
+    "context": [
+      "suliassaq",
+      "naammassippat"
+    ],
+    "next": "angerlassaanga",
+    "count": 1
+  },
+  {
+    "context": [
+      "suliassaq",
+      "suli"
+    ],
+    "next": "naammassinngilaq",
+    "count": 1
+  },
+  {
+    "context": [
+      "suliassaq",
+      "taanna"
+    ],
+    "next": "naammassinngilara",
+    "count": 1
+  },
+  {
+    "context": [
+      "suliassaq",
+      "taanna"
+    ],
+    "next": "pingaaruteqarpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "suliassara",
+      "suli"
+    ],
+    "next": "naammassinngilara",
+    "count": 1
+  },
+  {
+    "context": [
+      "suliassat",
+      "suli"
+    ],
+    "next": "amerlapput",
+    "count": 1
+  },
+  {
+    "context": [
+      "suliassat",
+      "tamaasa"
+    ],
+    "next": "naammassivakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "suliffimma",
+      "eqqaani"
+    ],
+    "next": "najugaqarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "suliffimmit",
+      "angerlaruma"
+    ],
+    "next": "igassaanga",
+    "count": 1
+  },
+  {
+    "context": [
+      "sulinngiffeqarnerit",
+      "qanoq"
+    ],
+    "next": "ippa",
+    "count": 1
+  },
+  {
+    "context": [
+      "sulisut",
+      "tamarmik"
+    ],
+    "next": "aggerput",
+    "count": 1
+  },
+  {
+    "context": [
+      "sumi",
+      "kingullermik"
+    ],
+    "next": "naapippugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "sumiiffik",
+      "taanna"
+    ],
+    "next": "nalunngilara",
+    "count": 1
+  },
+  {
+    "context": [
+      "suna",
+      "pillugu"
+    ],
+    "next": "aliasuppit",
+    "count": 1
+  },
+  {
+    "context": [
+      "suna",
+      "pillugu"
+    ],
+    "next": "allappit",
+    "count": 1
+  },
+  {
+    "context": [
+      "suna",
+      "pillugu"
+    ],
+    "next": "aperivit",
+    "count": 1
+  },
+  {
+    "context": [
+      "suna",
+      "pillugu"
+    ],
+    "next": "oqaloqatigiippisi",
+    "count": 1
+  },
+  {
+    "context": [
+      "suna",
+      "pillugu"
+    ],
+    "next": "sianerpit",
+    "count": 1
+  },
+  {
+    "context": [
+      "suna",
+      "pillugu"
+    ],
+    "next": "taama",
+    "count": 2
+  },
+  {
+    "context": [
+      "suut",
+      "tamaasa"
+    ],
+    "next": "paasivakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "suut",
+      "tamarmik"
+    ],
+    "next": "piareerpat",
+    "count": 1
+  },
+  {
+    "context": [
+      "taakku",
+      "ilaginissaat"
+    ],
+    "next": "qilanaaraara",
+    "count": 1
+  },
+  {
+    "context": [
+      "taama",
+      "pisoqaqqinnginnissaa"
+    ],
+    "next": "neriuutigaara",
+    "count": 1
+  },
+  {
+    "context": [
+      "taama",
+      "pisoqarnissaa"
+    ],
+    "next": "ilimaginngilara",
+    "count": 1
+  },
+  {
+    "context": [
+      "taamaattumik",
+      "kalaallisut"
+    ],
+    "next": "allannissaq",
+    "count": 1
+  },
+  {
+    "context": [
+      "taanna",
+      "naammassinngilara"
+    ],
+    "next": "suli",
+    "count": 1
+  },
+  {
+    "context": [
+      "taanna",
+      "pillugu"
+    ],
+    "next": "ernumavunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "taanna",
+      "pillugu"
+    ],
+    "next": "oqaluttuarisinnaaviuk",
+    "count": 1
+  },
+  {
+    "context": [
+      "taanna",
+      "qanoq"
+    ],
+    "next": "allanneqarpa",
+    "count": 1
+  },
+  {
+    "context": [
+      "taanna",
+      "qanoq"
+    ],
+    "next": "isumaqarpa",
+    "count": 1
+  },
+  {
+    "context": [
+      "taanna",
+      "uannut"
+    ],
+    "next": "iluaqutaavoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "tamaat",
+      "sulereerlunga"
+    ],
+    "next": "qasuvunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "tamakku",
+      "pillugit"
+    ],
+    "next": "oqaloqatigiissaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "tamakku",
+      "tamarmik"
+    ],
+    "next": "piareerput",
+    "count": 1
+  },
+  {
+    "context": [
+      "tamanna",
+      "pillugu"
+    ],
+    "next": "isumaqatigiinngilagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "tamanna",
+      "pillugu"
+    ],
+    "next": "qanoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "tamanna",
+      "siornatigut"
+    ],
+    "next": "takusimanngilara",
+    "count": 1
+  },
+  {
+    "context": [
+      "tamarmik",
+      "maani"
+    ],
+    "next": "najugaqarput",
+    "count": 1
+  },
+  {
+    "context": [
+      "tamatuma",
+      "kingorna"
+    ],
+    "next": "angerlarpugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "tikikkuit",
+      "matu"
+    ],
+    "next": "ammassavara",
+    "count": 1
+  },
+  {
+    "context": [
+      "tikikkutta",
+      "ilinnut"
+    ],
+    "next": "sianissaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "tikikkutta",
+      "ilissinnut"
+    ],
+    "next": "sianissaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "timmiaq",
+      "illup"
+    ],
+    "next": "qaanut",
+    "count": 1
+  },
+  {
+    "context": [
+      "timmisartoq",
+      "mittoq"
+    ],
+    "next": "takuara",
+    "count": 1
+  },
+  {
+    "context": [
+      "timmisartoq",
+      "qanga"
+    ],
+    "next": "tikippoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "timmisartoq",
+      "qaqugu"
+    ],
+    "next": "aallassava",
+    "count": 1
+  },
+  {
+    "context": [
+      "timmisartoq",
+      "qaqugu"
+    ],
+    "next": "tikissava",
+    "count": 1
+  },
+  {
+    "context": [
+      "timmisartoq",
+      "suli"
+    ],
+    "next": "tikinngilaq",
+    "count": 1
+  },
+  {
+    "context": [
+      "timmisartoq",
+      "tikippat"
+    ],
+    "next": "sianerfigissavakkit",
+    "count": 1
+  },
+  {
+    "context": [
+      "timmisartup",
+      "tikinnissaa"
+    ],
+    "next": "utaqqivara",
+    "count": 1
+  },
+  {
+    "context": [
+      "timmisartup",
+      "tikinnissaa"
+    ],
+    "next": "utaqqivarput",
+    "count": 1
+  },
+  {
+    "context": [
+      "tusagassiaq",
+      "taanna"
+    ],
+    "next": "soqutiginarpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "tv-kkut",
+      "filmimik"
+    ],
+    "next": "isiginnaarpugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "ualikkut",
+      "silami"
+    ],
+    "next": "pisuttuassaanga",
+    "count": 1
+  },
+  {
+    "context": [
+      "uanga",
+      "aamma"
+    ],
+    "next": "maaniippunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "uanga",
+      "aamma"
+    ],
+    "next": "taama",
+    "count": 1
+  },
+  {
+    "context": [
+      "uanga",
+      "nuummi"
+    ],
+    "next": "najugaqarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ukiakkut",
+      "ullut"
+    ],
+    "next": "naannerulersarput",
+    "count": 1
+  },
+  {
+    "context": [
+      "ukioq",
+      "manna"
+    ],
+    "next": "apivoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "ukioq",
+      "nutaaq"
+    ],
+    "next": "pilluarfiugili",
+    "count": 1
+  },
+  {
+    "context": [
+      "ukiortaami",
+      "ikinngutikka"
+    ],
+    "next": "pulaartarpakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "ukiumi",
+      "nutaami"
+    ],
+    "next": "pilluarit",
+    "count": 1
+  },
+  {
+    "context": [
+      "ukiumi",
+      "nutaami"
+    ],
+    "next": "pilluaritsi",
+    "count": 1
+  },
+  {
+    "context": [
+      "ukiut",
+      "marluk"
+    ],
+    "next": "ilinniarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullaakkut",
+      "bussimik"
+    ],
+    "next": "ilaassaanga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullaakkut",
+      "bussimik"
+    ],
+    "next": "ingerlavunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullaakkut",
+      "kaffimik"
+    ],
+    "next": "imerpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullaakkut",
+      "makikkama"
+    ],
+    "next": "sila",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullaakkut",
+      "meeqqakka"
+    ],
+    "next": "atuarfimmut",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullaakkut",
+      "nalunaaqutaq"
+    ],
+    "next": "arfineq-marlunut",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullaakkut",
+      "nerereerlunga"
+    ],
+    "next": "suliartortarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullaakkut",
+      "siusissukkut"
+    ],
+    "next": "iterpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullaap",
+      "tungaani"
+    ],
+    "next": "sulissavunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullaaq",
+      "iterama"
+    ],
+    "next": "silagippoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullaaq",
+      "manna"
+    ],
+    "next": "apivoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullaaq",
+      "manna"
+    ],
+    "next": "kaffisorpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullaaq",
+      "manna"
+    ],
+    "next": "makiaarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullaaq",
+      "manna"
+    ],
+    "next": "makippunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullaaq",
+      "manna"
+    ],
+    "next": "qanoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullaaq",
+      "manna"
+    ],
+    "next": "sinilluarputit",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullaaq",
+      "suli"
+    ],
+    "next": "sinippunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ulloq",
+      "allami"
+    ],
+    "next": "naapissinnaavugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "ulloq",
+      "manna"
+    ],
+    "next": "eqqaamassavara",
+    "count": 1
+  },
+  {
+    "context": [
+      "ulloq",
+      "manna"
+    ],
+    "next": "nuanneqaaq",
+    "count": 1
+  },
+  {
+    "context": [
+      "ulloq",
+      "manna"
+    ],
+    "next": "silagippoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "ulloq",
+      "naallugu"
+    ],
+    "next": "illumiippunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ulloq",
+      "naallugu"
+    ],
+    "next": "ulapissimavunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ulloq",
+      "nuannersoq"
+    ],
+    "next": "atoriuk",
+    "count": 1
+  },
+  {
+    "context": [
+      "ulloq",
+      "nuannersoq"
+    ],
+    "next": "atussagit",
+    "count": 1
+  },
+  {
+    "context": [
+      "ulloq",
+      "taanna"
+    ],
+    "next": "eqqaamavara",
+    "count": 1
+  },
+  {
+    "context": [
+      "ulloq",
+      "taanna"
+    ],
+    "next": "puigorsimanngilara",
+    "count": 1
+  },
+  {
+    "context": [
+      "ulloq",
+      "tamaat"
+    ],
+    "next": "sulereerlunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "aatsaat"
+    ],
+    "next": "tusarpara",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "anaanaga"
+    ],
+    "next": "ilagalugu",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "ilaquttakka"
+    ],
+    "next": "ilagalugit",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "ilinniartitsisora"
+    ],
+    "next": "naapippara",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "nuannaarneq"
+    ],
+    "next": "annertuvoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "nuanninngitsumik"
+    ],
+    "next": "misigisaqarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "pitsaasumik"
+    ],
+    "next": "misigisaqarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "qanoq"
+    ],
+    "next": "ippisi",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "qanoq"
+    ],
+    "next": "ippit",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "qanoq"
+    ],
+    "next": "isumaqarpit",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "sila"
+    ],
+    "next": "nuanneqaaq",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "sila"
+    ],
+    "next": "nuannerpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "sila"
+    ],
+    "next": "qanoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "silagimmat"
+    ],
+    "next": "silamiippugut",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "suli"
+    ],
+    "next": "angerlanngilanga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "suliassat"
+    ],
+    "next": "naammassivakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "ualikkut"
+    ],
+    "next": "silami",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "ualimut"
+    ],
+    "next": "pulaassavakkit",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "ullaakkut"
+    ],
+    "next": "bussimik",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "ullaakkut"
+    ],
+    "next": "kaffimik",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "ullaakkut"
+    ],
+    "next": "pisiniarfimmiippunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "ullaakkut"
+    ],
+    "next": "takuvakkit",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "ulloq"
+    ],
+    "next": "nuanneqaaq",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "umiarsualivimmi"
+    ],
+    "next": "suliassaqarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "unnukkut"
+    ],
+    "next": "aalisagartussaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "unnukkut"
+    ],
+    "next": "angerlarsimassaanga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "unnukkut"
+    ],
+    "next": "filmimik",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "unnukkut"
+    ],
+    "next": "ikinngutiga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "unnukkut"
+    ],
+    "next": "ilaquttakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "unnukkut"
+    ],
+    "next": "nereqatigiissaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullumi",
+      "unnukkut"
+    ],
+    "next": "nerereerutta",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullup",
+      "qeqqani"
+    ],
+    "next": "nerissaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullup",
+      "qeqqata"
+    ],
+    "next": "kingorna",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullut",
+      "tamaasa"
+    ],
+    "next": "ilinniarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "ullut",
+      "tamaasa"
+    ],
+    "next": "pisuttarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "umiarsuaq",
+      "qaqugu"
+    ],
+    "next": "tikissava",
+    "count": 1
+  },
+  {
+    "context": [
+      "umiarsuaq",
+      "suli"
+    ],
+    "next": "aallanngilaq",
+    "count": 1
+  },
+  {
+    "context": [
+      "umiarsuaq",
+      "suli"
+    ],
+    "next": "tikinngilaq",
+    "count": 1
+  },
+  {
+    "context": [
+      "umiarsuup",
+      "tikinnissaa"
+    ],
+    "next": "utaqqivara",
+    "count": 1
+  },
+  {
+    "context": [
+      "umiarsuup",
+      "tikinnissaa"
+    ],
+    "next": "utaqqivarput",
+    "count": 1
+  },
+  {
+    "context": [
+      "una",
+      "akisoorujussuarmik"
+    ],
+    "next": "akeqarpoq",
+    "count": 1
+  },
+  {
+    "context": [
+      "una",
+      "atuarlugu"
+    ],
+    "next": "paasivara",
+    "count": 1
+  },
+  {
+    "context": [
+      "una",
+      "qanoq"
+    ],
+    "next": "akeqarpa",
+    "count": 1
+  },
+  {
+    "context": [
+      "una",
+      "qanoq"
+    ],
+    "next": "isumaqarpa",
+    "count": 1
+  },
+  {
+    "context": [
+      "una",
+      "qanoq"
+    ],
+    "next": "taaguuteqarpa",
+    "count": 1
+  },
+  {
+    "context": [
+      "unnuaq",
+      "sinilluarama"
+    ],
+    "next": "nukissaqarluarneruvunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "unnuaq",
+      "sinilluarnerlunga"
+    ],
+    "next": "nalornivunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "unnugu",
+      "nereqatigiinnissatsinnut"
+    ],
+    "next": "qilanaarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "unnugu",
+      "qanoq"
+    ],
+    "next": "iliussaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "unnugu",
+      "qanoq"
+    ],
+    "next": "pilersaaruteqarpit",
+    "count": 1
+  },
+  {
+    "context": [
+      "unnuk",
+      "manna"
+    ],
+    "next": "qasuvunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "unnukkut",
+      "atuakkamik"
+    ],
+    "next": "atuarpunga",
+    "count": 1
+  },
+  {
+    "context": [
+      "unnukkut",
+      "filmimik"
+    ],
+    "next": "isiginnaassaagut",
+    "count": 1
+  },
+  {
+    "context": [
+      "unnukkut",
+      "filmit"
+    ],
+    "next": "marluk",
+    "count": 1
+  },
+  {
+    "context": [
+      "unnukkut",
+      "ikinngutiga"
+    ],
+    "next": "pulaaraara",
+    "count": 1
+  },
+  {
+    "context": [
+      "unnukkut",
+      "ikinngutiga"
+    ],
+    "next": "sianerfigissavara",
+    "count": 1
+  },
+  {
+    "context": [
+      "unnukkut",
+      "ilaquttakka"
+    ],
+    "next": "ilagalugit",
+    "count": 1
+  },
+  {
+    "context": [
+      "unnukkut",
+      "ilaquttakka"
+    ],
+    "next": "ilagissavakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "unnukkut",
+      "ilaquttakka"
+    ],
+    "next": "pulaassavakka",
+    "count": 1
+  },
+  {
+    "context": [
+      "unnukkut",
+      "nerereerutta"
+    ],
+    "next": "filmimik",
+    "count": 1
+  },
+  {
+    "context": [
+      "unnukkut",
+      "qaammat"
+    ],
+    "next": "takusinnaavarput",
+    "count": 1
+  },
+  {
+    "context": [
+      "utaqqillunga",
+      "atuakkamik"
+    ],
+    "next": "atuarpunga",
+    "count": 1
+  }
+]

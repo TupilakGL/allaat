@@ -1,0 +1,188 @@
+ALLAAT — ALL TEXT SHOWN TO USERS (app + keyboard)
+=================================================
+
+How to use with ChatGPT:
+Paste everything below the line "--- START ---" and ask:
+  "Translate the English text after each '=' into Kalaallisut (West Greenlandic).
+   Keep the ID before '=' unchanged. Keep {…} placeholders, emoji (🌐), arrows (→),
+   'Allaat', 'Oqaasileriffik', 'Kukkuniiaat', 'iOS', 'iPhone', 'Full Access' names
+   of Apple settings as they appear in Apple's own Greenlandic/English UI.
+   Answer in exactly the same format, one line per ID."
+Then send the answer back to me and I will put it into the app.
+
+Lines marked [already Greenlandic] are already Greenlandic — check them too.
+Section 9 (For testers) is only seen by testers; translating it is optional.
+
+--- START ---
+
+# 1. Home screen
+home.subtitle = Kalaallisut oqaasilerissutit   [already Greenlandic]
+home.intro = A Greenlandic keyboard with word prediction, built on Oqaasileriffik's Kukkuniiaat morphological analyser.
+home.section.setup = Setup   [now shown as "Atulersinneqarnissaa · Setup"]
+home.ready = Allaat is ready
+home.ready.detail = Switch to it with 🌐 in any app.
+home.fullaccess = Turn on Full Access
+home.fullaccess.detail = Needed for vibration and key sounds. Nothing you type is sent anywhere.
+home.section.try = Try it   [now shown as "Misiliffik · Try it"]
+home.try.title = Misiliffik   [already Greenlandic]
+home.try = Try the keyboard
+home.try.detail = Type here without setting anything up
+home.section.settings = Settings
+home.typing = Typing
+home.typing.detail = Swipe typing, slips, place names
+home.look = Look & sound
+home.look.detail = Theme, key sound, vibration
+home.learning = Learning   [now shown as "Ilinniarneq · Learning"]
+home.learning.detail = Words you use come first
+home.privacy = Privacy   [now shown as "Illersorneqarneq · Privacy"]
+home.privacy.detail = Nothing you type leaves this iPhone
+home.unlocked.family = Unlocked — shared by your family
+home.unlocked = Unlocked — thank you!
+home.howto = How to set up
+home.about = About & credits
+home.testers = For testers
+home.testers.detail = AI ranking test, test fields, diagnostics
+
+# 2. Setup steps
+setup.title = Setup
+setup.step1 = Open Settings → General → Keyboard → Keyboards
+setup.step2 = Add New Keyboard… → Allaat
+setup.step3 = Tap Allaat → turn on Allow Full Access (for vibration and key sounds)
+setup.step4 = In any app, switch to it with the 🌐 key
+setup.open = Open Settings
+
+# 3. Typing page
+typing.title = Typing
+typing.applies = Changes apply the next time the keyboard appears.
+typing.swipe = Swipe to type
+typing.swipe.detail = Slide your finger across the letters of a word instead of tapping them.
+typing.slips = Forgive slips
+typing.slips.detail = Still suggests the right word when you hit a key next to the one you meant.
+typing.places = Place names
+typing.places.detail = Suggests Greenlandic towns, settlements and street names.
+typing.numberrow = Number row
+typing.numberrow.detail = A row of numbers 1–0 above the letters. The keyboard gets a row taller.
+typing.ai = AI word ranking
+typing.ai.detail = Orders suggestions using a word list and a small model made with ChatGPT (OpenAI). It runs on the phone: nothing you type is sent anywhere. Not yet checked by native speakers. Only words Oqaasileriffik's analyser accepts are suggested.
+about.credits.ai = Word ranking: a word list and a small model made with ChatGPT (OpenAI) for Allaat, released under GPL-3.0.
+
+# 4. Look & sound page
+look.title = Look & sound
+look.theme = Theme
+look.theme.note = See-through themes can make typing feel slightly slower.
+look.theme.ios = iOS 27
+look.theme.ios.detail = Like Apple's keyboard. The fastest.
+look.theme.iosglass = iOS 27 Glass
+look.theme.iosglass.detail = See-through, like Apple's keyboard.
+look.theme.glass = Glass
+look.theme.flat = Flat
+look.theme.keycaps = Keycaps
+look.theme.deepkeycaps = Deep Keycaps
+look.theme.glow = Glow
+look.theme.glow.detail = Keys light up in colour as you type.
+look.theme.erfalasorput = Erfalasorput
+look.theme.erfalasorput.detail = Greenland's flag behind the keys.
+look.nationalday = Flag on National Day
+look.nationalday.detail = On 21 June the keyboard shows Erfalasorput for the day, then goes back to your own theme.
+look.sound = Key sound
+look.sound.note = Tap one to hear it. Key sounds need Full Access and are silent when the iPhone is on silent.
+look.sound.system = iOS
+look.sound.system.detail = The classic iPhone click
+look.sound.new = New
+look.sound.new.detail = The fuller iOS 27 click
+look.sound.soft = Soft
+look.sound.soft.detail = Allaat's own deep, quiet click
+look.sound.off = Off
+look.sound.off.detail = No sound
+look.vibration = Vibration
+look.vibration.detail = A light tap you can feel on each key. Needs Full Access.
+
+# 5. Learning page
+learning.title = Learning
+learning.toggle = Learn from my typing
+learning.toggle.detail = Words you use often are suggested first.
+learning.note = Only single words are remembered — never sentences — and only on this iPhone. Nothing is sent anywhere.
+learning.forget = Forget learned words
+learning.forgotten = Learned words will be forgotten
+learning.forget.confirm = Forget every word the keyboard has learned?
+learning.forget.note = Takes effect the next time the keyboard appears.
+learning.never = Where it never learns
+learning.never.detail = Search and address bars, email, number, code and card fields, and anywhere an app turns text suggestions off. iOS does not tell keyboards about private browsing, so these rules are what protect it.
+
+# 6. Privacy page
+privacy.title = Privacy
+privacy.1 = Nothing you type is sent anywhere. The keyboard contains no network code.
+privacy.2 = Words it learns stay on this iPhone, and you can forget them at any time.
+privacy.3 = Full Access is only for vibration and key sounds — iOS requires it for those. Allaat works without it.
+
+# 7. About page
+about.title = About
+about.intro = A Greenlandic keyboard with word prediction, built on Oqaasileriffik's Kukkuniiaat morphological analyser.
+about.version = Version
+about.purchase = Purchase
+about.purchase.detail = One-time purchase, no subscription. Shared with up to five others in your Apple family group through Family Sharing.
+about.credits = Credits   [now shown as "Pissarsiaq · Credits"]
+about.credits.morphology = Morphology: Kukkuniiaat / lang-kal by Oqaasileriffik, the Greenland Language Secretariat (GPL-3.0+), used with permission.
+about.credits.streets = Street names © OpenStreetMap contributors, available under the Open Database License (ODbL).
+
+# 8. Purchase screen and purchase messages
+buy.intro = A Greenlandic keyboard with real word prediction — inflected forms included, not just a word list.
+buy.feature1 = Suggestions from Oqaasileriffik's Kukkuniiaat analyser — every one a valid Greenlandic word
+buy.feature2 = Full inflection via morphological analysis — not a fixed dictionary
+buy.feature3 = Works entirely on-device — no network code, nothing you type is sent anywhere
+buy.feature4 = Pay once. No subscription, no ads, no tracking.
+buy.feature5 = Family Sharing: one purchase covers up to six people in your Apple family group
+buy.unlock = Unlock — {price}
+buy.loading = Loading…
+buy.restore = Restore Purchase
+buy.credits = Morphology: Kukkuniiaat / lang-kal by Oqaasileriffik, the Greenland Language Secretariat (GPL-3.0+), used with permission.
+buy.error.load = Could not load product: {error}
+buy.error.pending = Purchase is pending approval.
+buy.error.failed = Purchase failed: {error}
+buy.error.notfound = No purchase found for this Apple ID or your family group.
+buy.error.restore = Restore failed: {error}
+
+# 9. Inside the keyboard
+keyboard.space = allaannarit   [already Greenlandic — the word on the space bar]
+keyboard.locked.title = Allaat
+keyboard.locked = Open the Allaat app to unlock the keyboard — a one-time purchase, no subscription.
+keyboard.locked.trialEnded = Your 7-day free trial has ended. Open the Allaat app to unlock the keyboard — a one-time purchase, no subscription.
+buy.trial.start = Start 7-day free trial
+buy.trial.terms = Free for 7 days. When the trial ends, the keyboard stops typing until you unlock it for {price} — a one-time payment. No subscription: you are never charged automatically.
+buy.trial.ended = Your 7-day free trial has ended. Unlock Allaat to keep typing in Greenlandic.
+home.trial = Free trial — {days} days left
+home.trial.last = Free trial — last day
+home.trial.detail = Unlock Allaat for good
+
+# 10. For testers (optional — only testers see this)
+testers.title = For testers
+testers.ai = AI word ranking (test)
+testers.ai.detail = Orders suggestions using AI-generated example data and a small AI model that runs on the phone (not checked by native speakers). Only words Oqaasileriffik's analyser accepts are suggested. Turn off to compare.
+testers.fields = Test fields   [now shown as "Misiliut · Test fields"]
+testers.field.text = Text
+testers.field.whole = Whole number (number pad)
+testers.field.amount = Amount (decimal pad)
+testers.field.phone = Phone number
+testers.fields.note = Real text fields of each kind, to see which keyboard iOS shows: switch to Allaat with 🌐 in the Text field, then tap the others. On iOS 27 the number and phone fields always get Apple's keyboard — iOS does not allow other keyboards there. For numbers inside text, hold 123 for Allaat's number pad.
+testers.status = Status
+testers.keyresponse = Key response
+testers.keyresponse.value = avg {ms} ms · worst {ms} ms · {count} keys
+testers.notused = Keyboard not used yet
+testers.fullaccess = Full Access
+testers.on = On
+testers.off = Off
+testers.fieldcheck = Field check
+testers.fieldcheck.none = No fields recorded yet.
+testers.fieldcheck.note = The settings of the last text fields the keyboard appeared in — never what was typed. "learns" shows whether learning is on there.
+testers.touchcheck = Touch check
+testers.touchcheck.none = No touches recorded yet.
+testers.touchcheck.gestures = System gestures ({count})
+testers.touchcheck.note = The keyboard's last session: when keys went down and up and when a letter was committed — never which letters. "same-key" marks a repeated key, as in aa or ii.
+testers.refresh = Refresh
+testers.clear = Clear
+testers.newcustomer = Test as a new customer
+testers.newcustomer.start = Start testing as a new customer
+testers.newcustomer.stop = Stop testing as a new customer
+testers.newcustomer.endtrial = End the free trial now
+testers.newcustomer.on = Testing as a new customer
+testers.newcustomer.note = Locks the keyboard and shows the purchase screen as a new customer sees it. You can start the free trial and buy the unlock: in TestFlight nothing is charged. Earlier test purchases are ignored. Stop to get the tester unlock back.

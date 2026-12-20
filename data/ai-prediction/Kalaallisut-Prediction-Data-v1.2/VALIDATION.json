@@ -1,0 +1,100 @@
+{
+  "checks": {
+    "SQLite integrity": "PASS",
+    "schema compatible": "PASS",
+    "dictionary JSON matches": "PASS",
+    "word list matches": "PASS",
+    "frequency TSV matches": "PASS",
+    "bigrams JSON matches": "PASS",
+    "trigrams JSON matches": "PASS",
+    "model TSV matches": "PASS",
+    "legacy words retained": "PASS",
+    "legacy bigrams retained": "PASS",
+    "legacy trigrams retained": "PASS",
+    "all ngram tokens present": "PASS",
+    "new examples distinct": "PASS",
+    "training flags": "PASS",
+    "word provenance coverage": "PASS",
+    "normalization": "PASS",
+    "positive weights": "PASS",
+    "empty research tables": "PASS",
+    "morphology unchanged": "PASS",
+    "prefix regression": "PASS",
+    "context regression": "PASS",
+    "new ngram counts correct": "PASS",
+    "new words delta matches": "PASS",
+    "SQLite user_version preserved": "PASS"
+  },
+  "prefix_examples": {
+    "qujan": [
+      "qujanaq",
+      "qujanarsuaq",
+      "qujanarujussuaq"
+    ],
+    "ateqarpung": [
+      "ateqarpunga"
+    ],
+    "naapissav": [
+      "naapissavugut"
+    ],
+    "piffissaqal": [
+      "piffissaqaleruit",
+      "piffissaqalerpunga",
+      "piffissaqaleruma"
+    ],
+    "timmisart": [
+      "timmisartoq",
+      "timmisartukkut",
+      "timmisartumiippunga"
+    ],
+    "suliart": [
+      "suliartornialerpunga",
+      "suliartulerpunga",
+      "suliartussaavunga"
+    ]
+  },
+  "context_examples": {
+    "takuss": [
+      "aqagu"
+    ],
+    "qanoq": [
+      "ippit",
+      "ippa",
+      "isumaqarpa"
+    ],
+    "sumi": [
+      "najugaqarpit",
+      "naapissaagut",
+      "naapissavugut"
+    ],
+    "qujanaq": [
+      "aggeravit",
+      "akissuteqarninnut",
+      "allakkavit"
+    ],
+    "piffissaqaleruit": [
+      "allagit",
+      "allanniarina"
+    ]
+  },
+  "trigram_examples": {
+    "aqagu ullaakkut": [
+      "aallassaagut",
+      "sianissaanga",
+      "suliartussaavunga"
+    ],
+    "suna pillugu": [
+      "aliasuppit",
+      "aperivit",
+      "oqaloqatigiippisi"
+    ],
+    "meeqqat silami": [
+      "pinnguarput"
+    ],
+    "ullumi unnukkut": [
+      "filmimik",
+      "nereqatigiissaagut"
+    ]
+  },
+  "note": "Consistency only; no linguistic or keyboard-app validation."
+}

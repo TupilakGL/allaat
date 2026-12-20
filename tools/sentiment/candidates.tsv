@@ -1,0 +1,43 @@
+# lemma	pos	polarity	emoji	negated_emoji	gloss	confidence	prefix_override
+# pos: V (verb) or Interj. polarity: + / - / 0 (neutral, e.g. greetings).
+# negated_emoji: shown when the word carries -nngit- ("not"); empty = no emoji.
+# confidence: how sure the drafter is of the gloss — REVIEW every "low".
+# prefix_override: comma-separated prefixes replacing the generated ones, for
+#   stems too short to match safely (asa- also starts asap- "wash"). "=word" matches that
+#   whole word only; Interj always match whole words.
+# pos W: a whole word the analyser does not know (slang, a name) — matched as typed.
+nuannaar	V	+	😊	😞	be happy, glad	high	
+nuanner	V	+	😄	😕	be nice, pleasant, fun	high	
+nuannisaar	V	+	🥳		have fun, enjoy oneself	medium	
+quja	V	+	🙏		be grateful, thank	high	
+qujanaq	Interj	+	🙏		thank you	high	
+asa	V	+	❤️		love (someone)	high	asav,asasa,asanni
+kusanar	V	+	😍		be beautiful	high	
+iluar	V	+	👌		be right, good	medium	
+pitsak	N	+	👍		good (pitsaavoq: is good)	medium	
+illar	V	+	😂		laugh	high	illarp,illarto,illass,illarn
+quianar	V	+	😂		be funny	high	
+pilluar	V	+	🎉		be lucky (pilluarit: congratulations)	high	
+tupinnar	V	0	😮		be surprising, amazing	medium	
+peqqip	V	+	💪		be healthy	medium	peqqip,peqqitt
+nakuu	V	+	💪		be strong	medium	
+aluu	Interj	0	👋		hello	high	
+torrak	Interj	+	👍		great, fine	low	
+ajor	V	-	👎	👍	be bad (negated ajunngilaq: fine, good)	high	ajor,=ajussoq
+aliasup	V	-	😢	🙂	be sad	high	
+alianar	V	-	😢		be sad, regrettable	low	
+qia	V	-	😭		cry	high	qiav,qias,qianer
+kamap	V	-	😠	🙂	be angry	high	kamap,kamatt
+napparsima	V	-	🤒		be ill	high	
+qasup	V	-	😴		be tired	high	qasup,qasuss,qasutt
+ersi	V	-	😨		be afraid	high	ersiv,ersinar
+anniar	V	-	🤕		be in pain, hurt	high	
+nikallor	V	-	😞		be sad, disappointed	medium	nikallor
+ernuma	V	-	😟		be worried	medium	
+issi	V	-	🥶		be cold (of a person)	medium	issiv,issis,issinar
+kaa	V	0	🍽️		be hungry	high	=kaavunga,=kaavoq,=kaavugut,=kaavutit,=kaaqaanga
+sapernar	V	-	😣		be difficult	medium	
+utoqqatser	V	0	🙏		apologise, say sorry	high	
+aningaasaq	N	0	🪙		money	high	aningaas
+illu	N	0	🏠		house	high	=illorput,=illorsi,=illortik,=illu,=illua,=illuagut,=illuani,=illuaniit,=illuanik,=illuanit,=illuanni,=illuanniit,=illuannik,=illuannit,=illuannut,=illuanut,=illuat,=illuata,=illuatigut,=illuattut,=illuatut,=illuga,=illui,=illuini,=illuiniit,=illuinik,=illuinit,=illuinut,=illuisa,=illuisigut,=illuisut,=illuit,=illuitut,=illukka,=illukkut,=illuma,=illumi,=illumigut,=illumiit,=illumik,=illumikkut,=illumini,=illuminiit,=illuminik,=illuminit,=illuminni,=illuminniit,=illuminnik,=illuminnit,=illuminnut,=illuminut,=illumissut,=illumisut,=illumit,=illumittut,=illumut,=illuni,=illuniit,=illunik,=illunit,=illunni,=illunniit,=illunnik,=illunnit,=illunnut,=illunut,=illup,=illusi,=illussi,=illussigut,=illussinni,=illussinniit,=illussinnik,=illussinnit,=illussinnut,=illussitut,=illusut,=illut,=illutigut,=illutik,=illutit,=illutsigut,=illutsinni,=illutsinniit,=illutsinnik,=illutsinnit,=illutsinnut,=illutsitut,=illutta,=illuttut,=illutut,=illuvut
+oori	N	0	💰		money (oorimik: with money)	high	=oorerput,=oorersi,=oorertik,=oori,=ooria,=ooriagut,=ooriani,=oorianiit,=oorianik,=oorianit,=oorianni,=oorianniit,=ooriannik,=ooriannit,=ooriannut,=oorianut,=ooriat,=ooriata,=ooriatigut,=ooriattut,=ooriatut,=ooriga,=oorii,=ooriini,=ooriiniit,=ooriinik,=ooriinit,=ooriinut,=ooriisa,=ooriisigut,=ooriisut,=ooriitut,=oorikka,=oorikkut,=oorima,=oorimi,=oorimigut,=oorimiit,=oorimik,=oorimikkut,=oorimini,=ooriminiit,=ooriminik,=ooriminit,=ooriminni,=ooriminniit,=ooriminnik,=ooriminnit,=ooriminnut,=ooriminut,=oorimissut,=oorimisut,=oorimit,=oorimittut,=oorimut,=oorini,=ooriniit,=oorinik,=oorinit,=oorinni,=oorinniit,=oorinnik,=oorinnit,=oorinnut,=oorinut,=oorip,=oorisi,=oorissi,=oorissigut,=oorissinni,=oorissinniit,=oorissinnik,=oorissinnit,=oorissinnut,=oorissitut,=oorisut,=oorit,=ooritigut,=ooritik,=ooritit,=ooritsigut,=ooritsinni,=ooritsinniit,=ooritsinnik,=ooritsinnit,=ooritsinnut,=ooritsitut,=ooritta,=oorittut,=ooritut,=oorivit,=oorivut

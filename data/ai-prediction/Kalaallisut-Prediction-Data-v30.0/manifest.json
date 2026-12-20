@@ -1,0 +1,50 @@
+{
+  "version": "30.0",
+  "stage": "RC2",
+  "locale": "kl-GL",
+  "default_profile": "baseline",
+  "automatic_correction": false,
+  "personal_learning_default": false,
+  "live_neural_inference_default": false,
+  "native_speaker_validated": false,
+  "modules": {
+    "base": {
+      "path": "runtime/prediction_v30.db",
+      "bytes": 5595136,
+      "sha256": "4a19d3f0f3f9cf2404c0ccd6a388e77b92511cde5942e2c5403c052e423d2682",
+      "optional": false,
+      "sqlite_alias": "main"
+    },
+    "spelling": {
+      "path": "spelling/spelling_v30.db",
+      "bytes": 48889856,
+      "sha256": "fe53b8f4e2424984a92423f5aa31f6423389ee066577bf124ae2364efd6656de",
+      "optional": true,
+      "sqlite_alias": "spelling"
+    },
+    "personal": {
+      "path": "runtime/personal_learning/personal_learning_v26.db",
+      "bytes": 40960,
+      "sha256": "d0198413c20b476072961e9991a6f99660ee441f905adfc8671111ee8279d13f",
+      "optional": true,
+      "sqlite_alias": "personal"
+    },
+    "transformer_fp16": {
+      "path": "neural_v28/transformer_fp16.npz",
+      "bytes": 119883,
+      "sha256": "1dc3d21048d5c83ebb123493355ad0454c977a80ef5e9dab2734406ca06aabd0",
+      "optional": true,
+      "sqlite_alias": null
+    }
+  },
+  "default_queries": [
+    "runtime/queries/baseline_completion_indexed_v29.sql",
+    "runtime/queries/baseline_next_word.sql"
+  ],
+  "cached_transformer_source": "inherited v19 ranking cache; not v28 model",
+  "source_archives": {
+    "Kalaallisut-Prediction-Data-v29.0.zip": 51,
+    "Kalaallisut-Neural-Model-v28.0.zip": 21,
+    "Kalaallisut-Personal-Learning-v26.0.zip": 15
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "source_manifest_checks": 68,
+  "historical_comparisons": 1076,
+  "functional_checks": 36,
+  "functional_passed": 36,
+  "before_example": [
+    "qujanaq",
+    "qujanarsuaq",
+    "qujanarujussuaq"
+  ],
+  "after_example": [
+    "qujanaq",
+    "qujanarsuaq",
+    "qujanarlu"
+  ],
+  "after_rejection_example": [
+    "qujanaq",
+    "qujanarsuaq",
+    "qujanarujussuaq"
+  ],
+  "personal_db_bytes": 40960,
+  "shared_db_bytes": 62373888,
+  "actual_user_data": 0,
+  "new_language_data": 0
+}

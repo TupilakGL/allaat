@@ -1,0 +1,35 @@
+version	theme	words	sentences	bigrams	trigrams	fourgrams	new_words	new_sentences	new_bigrams	new_trigrams	new_fourgrams	drafts_omitted	character_ngrams	prefix_transitions
+1.4	Everyday messages	5998	1366	1236	261	26	16	19	14	3	0	16		
+1.5	Family and home	6023	1394	1275	273	27	25	28	39	12	1	7		
+1.6	Food and shopping	6046	1421	1302	278	27	23	27	27	5	0	8		
+1.7	Travel and transport	6072	1454	1343	288	29	26	33	41	10	2	2		
+1.8	Weather and nature	6092	1479	1368	291	29	20	25	25	3	0	10		
+1.9	Work and learning	6104	1503	1391	293	29	12	24	23	2	0	11		
+2.0	Digital communication	6124	1532	1425	298	29	20	29	34	5	0	6		
+2.1	Health and feelings	6152	1562	1440	298	29	28	30	15	0	0	5		
+2.2	Culture and community	6178	1591	1471	305	29	26	29	31	7	0	6		
+2.3	Plans and longer contexts	6209	1620	1524	338	43	31	29	53	33	14	6		
+2.4	Messaging and invitations	6228	1640	1540	338	43	19	20	16	0	0	4		
+2.5	Home and daily routines	6236	1656	1557	342	44	8	16	17	4	1	8		
+2.6	Food and meals	6246	1672	1571	342	44	10	16	14	0	0	8		
+2.7	Town and transport	6254	1691	1591	345	44	8	19	20	3	0	5		
+2.8	Outdoors and seasons	6265	1706	1604	348	44	11	15	13	3	0	9		
+2.9	Work and learning	6272	1723	1621	349	44	7	17	17	1	0	7		
+3.0	Devices and media	6282	1737	1637	355	44	10	14	16	6	0	10		
+3.1	Feelings and social support	6294	1755	1656	358	44	12	18	19	3	0	6		
+3.2	Community and activities	6307	1773	1676	364	44	13	18	20	6	0	6		
+3.3	Longer conversational contexts	6320	1794	1703	387	53	13	21	27	23	9	3		
+3.4	Messages and questions	6324	1802	1709	388	53	4	8	6	1	0	7	29221	32963
+3.5	Family and relationships	6328	1811	1719	389	53	4	9	10	1	0	3	29239	32986
+3.6	Food and cooking	6335	1819	1728	391	53	7	8	9	2	0	5	29280	33023
+3.7	Travel and transport	6342	1829	1738	393	53	7	10	10	2	0	4	29312	33074
+3.8	Weather and animals	6349	1838	1746	393	53	7	9	8	0	0	5	29340	33122
+3.9	School and work	6353	1846	1753	393	53	4	8	7	0	0	5	29341	33152
+4.0	Technology	6356	1857	1765	394	53	3	11	12	1	0	3	29353	33166
+4.1	Feelings and daily wellbeing	6360	1865	1770	395	53	4	8	5	1	0	6	29359	33193
+4.2	Culture and activities	6371	1878	1782	397	53	11	13	12	2	0	2	29396	33253
+4.3	Plans and longer contexts	6376	1888	1798	410	60	5	10	16	13	7	0	29399	33277
+5.0	Stage 1 benchmark and corpus counts	6473	2039	1953	439	60	97	151	155	29	0	42	29719	33903
+5.1	Everyday conversations and contextual prediction	6591	2215	2133	500	69	118	176	180	61	9	72	30043	34674
+5.2	Context and character-aware ranking	6622	2265	2188	514	69	31	50	55	14	0	0	30126	34860
+5.3	Conversational corpus expansion	6722	2406	2354	572	74	100	141	166	58	5	33	30354	35491

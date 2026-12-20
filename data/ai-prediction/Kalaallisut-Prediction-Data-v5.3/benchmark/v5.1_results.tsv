@@ -1,0 +1,142 @@
+sentence_id	test	input	expected	top3	hit
+1	half_prefix	aqa	aqagu	aqagu|aqagukkut|aqagumut	1
+1	half_prefix	ullaa	ullaakkut	ullaakkut|ullaaq|ullaap	1
+1	next_word	aqagu	ullaakkut	ullaakkut|unnukkut|takussaagut	1
+1	half_prefix	pisiniarfi	pisiniarfiliassaanga	pisiniarfik|pisiniarfimmut|pisiniarfimmi	0
+1	next_word	aqagu ullaakkut	pisiniarfiliassaanga	sianissaanga|aallassaagut|angerlassaagut	0
+2	half_prefix	ull	ullumi	ullumi|ullaakkut|ullaaq	1
+2	half_prefix	kaff	kaffimik	kaffimik|kaffi|kaffisorpunga	1
+2	next_word	ullumi	kaffimik	unnukkut|qanoq|sila	0
+2	half_prefix	imerp	imerpunga	imerpunga|imerpara|imerpoq	1
+2	next_word	ullumi kaffimik	imerpunga	imerusuppunga|imerpunga|imerusuppit	1
+3	half_prefix	oqarasu	oqarasuaatiga	oqarasuaatiga|oqarasuaatikkut|oqarasuaat	1
+3	half_prefix	nerrivim	nerrivimmiippoq	nerrivimmi|nerrivimmit|nerrivimmut	0
+3	next_word	oqarasuaatiga	nerrivimmiippoq	nutaaq|ikippara|sianerpoq	0
+4	half_prefix	ikinng	ikinngutiga	ikinngutiga|ikinngutikka|ikinngutigiippugut	1
+4	half_prefix	ippa	ippassaq	ippassaq|ippa|ippassaani	1
+4	next_word	ikinngutiga	ippassaq	aqagu|ullumi|tikippoq	0
+4	half_prefix	pulaa	pulaarpara	pulaassavara|pulaassavakka|pulaarpara	1
+4	next_word	ikinngutiga ippassaq	pulaarpara	unnukkut|ullaakkut|sulivunga	0
+5	half_prefix	unnu	unnukkut	unnugu|unnukkut|unnuaq	1
+5	half_prefix	ilaqut	ilaquttakka	ilaquttakka|ilaqutariit|ilaqutaq	1
+5	next_word	unnukkut	ilaquttakka	ilaquttakka|ikinngutiga|atuakkamik	1
+5	half_prefix	ilagi	ilagivakka	ilagisarpakka|ilagissavakka|ilagiviuk	0
+5	next_word	unnukkut ilaquttakka	ilagivakka	pulaassavakka|ilagalugit|ilagissavakka	0
+6	half_prefix	si	sila	sila|sianissaanga|sinippoq	1
+6	half_prefix	ajunng	ajunngippat	ajunngitsumik|ajunngilanga|ajunngilaq	0
+6	next_word	sila	ajunngippat	ajunngippat|qanoq|ullumi	1
+6	half_prefix	pisuttuar	pisuttuarniarpunga	pisuttuarusuppunga|pisuttuarluta|pisuttuarniarpugut	0
+6	next_word	sila ajunngippat	pisuttuarniarpunga	aqagu|silami	0
+7	half_prefix	ataatsim	ataatsimiinnerup	ataatsimiinneq|ataatsimiinnermi|ataatsimiipput	0
+7	half_prefix	king	kingorna	kingusinnerusukkut|kingorna|kinguartinneqarpoq	1
+7	next_word	ataatsimiinnerup	kingorna		0
+7	half_prefix	angerla	angerlassaanga	angerlarpunga|angerlarsimassaanga|angerlarsimapput	0
+7	next_word	ataatsimiinnerup kingorna	angerlassaanga	sianissaanga|takussaagut|oqaloqatigiissaagut	0
+8	half_prefix	sapa	sapaatip	sapaatip|sapaatip-akunnera|sapaatit	1
+8	half_prefix	akunn	akunnerani	akunnerata|akunnerani|akunnera	1
+8	next_word	sapaatip	akunnerani	akunnerata|akunnerani|akunnera	1
+8	half_prefix	agger	aggersumi	aggersumi|aggeravit|aggerit	1
+8	next_word	sapaatip akunnerani	aggersumi	aggersumi|kingullermi|pingasoriarlunga	1
+8	half_prefix	angalas	angalassaagut	angalassaanga|angalassaagut|angalasarpugut	1
+8	next_word	sapaatip akunnerani aggersumi	angalassaagut	sulissaanga|sulinngiffeqassaanga|sulissaagut	0
+9	half_prefix	umiar	umiarsuaq	umiarsuaq|umiarsualivimmut|umiarsualivimmi	1
+9	half_prefix	ull	ullumi	ullumi|ullaakkut|ullaaq	1
+9	next_word	umiarsuaq	ullumi	suli|qaqugu|tikippoq	0
+9	half_prefix	tiki	tikippoq	tikippoq|tikinnissaa|tikissava	1
+9	next_word	umiarsuaq ullumi	tikippoq	unnukkut|qanoq|sila	0
+10	half_prefix	aqa	aqagu	aqagu|aqagukkut|aqagumut	1
+10	half_prefix	sulinngiff	sulinngiffeqarpunga	sulinngiffeqarneq|sulinngiffeqarlunga|sulinngiffeqarnissara	0
+10	next_word	aqagu	sulinngiffeqarpunga	ullaakkut|unnukkut|takussaagut	0
+11	half_prefix	taa	taanna	taanna|taama|taakku	1
+11	half_prefix	sum	sumut	sumi|sumiippa|sumut	1
+11	next_word	taanna	sumut	nalunngilara|qanoq|pillugu	0
+11	half_prefix	iliv	iliviuk	ilivigit|ilivakka|iliveqarfik	0
+11	next_word	taanna sumut	iliviuk	ilivigit|ingerlaarpit|ingerlavit	0
+12	half_prefix	piffissa	piffissaqaleruit	piffissaq|piffissaqanngilanga|piffissaqaleruit	1
+12	half_prefix	sian	sianerit	sianissaanga|sianerit|sianerpoq	1
+12	next_word	piffissaqaleruit	sianerit	uannut|allagit|allanniarina	0
+13	half_prefix	kaf	kaffi	kaffimik|kaffi|kaffisorpunga	1
+13	half_prefix	su	suli	suli|suna|sumi	1
+13	next_word	kaffi	suli	nillataarpoq|kissarpoq|kissarpallaarpoq	0
+13	half_prefix	kissa	kissarpoq	kissarpoq|kissarpallaarpoq|kissaappakkit	1
+13	next_word	kaffi suli	kissarpoq	sinippoq|aanngilaq|naammassinngilaq	0
+14	half_prefix	ull	ullumi	ullumi|ullaakkut|ullaaq	1
+14	half_prefix	apingaat	apingaatsiarpoq		0
+14	next_word	ullumi	apingaatsiarpoq	unnukkut|qanoq|sila	0
+15	half_prefix	anaa	anaanaga	anaanaga|anaana|anaanannut	1
+15	half_prefix	sianerfig	sianerfigissavara	sianerfiginnga|sianerfigisinnaavakkit|sianerfigissavakkit	0
+15	next_word	anaanaga	sianerfigissavara	ullumi|pulaassavara|ajunngilaq	0
+16	half_prefix	atua	atuagaq	atuagaq|atuarpara|atuakkamik	1
+16	half_prefix	taa	taanna	taanna|taama|taakku	1
+16	next_word	atuagaq	taanna	taanna|nutaaq|utertissavara	1
+16	half_prefix	nuanna	nuannarivara	nuannaarpunga|nuannaraara|nuannarivara	1
+16	next_word	atuagaq taanna	nuannarivara	soqutiginarpoq|atuareerpara|atuarsimavara	0
+17	half_prefix	ass	assit	assit|assi|assiliivunga	1
+17	half_prefix	nut	nutaat	nutaaq|nutaat|nutaarsiassat	1
+17	next_word	assit	nutaat	toqqorpakka|uannut|tamaasa	0
+17	half_prefix	takusinn	takusinnaavakka	takusinnaaviuk|takusinnaavakka|takusinnaavara	1
+17	next_word	assit nutaat	takusinnaavakka	ilinniarpunga|ilinniarpakka|pisiaraakka	0
+18	half_prefix	sulia	suliassat	suliassaq|suliassat|suliassara	1
+18	half_prefix	aqa	aqagu	aqagu|aqagukkut|aqagumut	1
+18	next_word	suliassat	aqagu	suli|amerlapput|tamaasa	0
+18	half_prefix	naammassi	naammassissavakka	naammassivakka|naammassinngilara|naammassivoq	0
+18	next_word	suliassat aqagu	naammassissavakka	ullaakkut|unnukkut|takussaagut	0
+19	half_prefix	ull	ullup	ullumi|ullaakkut|ullaaq	0
+19	half_prefix	qeqq	qeqqani	qeqqata|qeqqani|qeqqussanik	1
+19	next_word	ullup	qeqqani	qeqqata|qeqqani	1
+19	half_prefix	naapis	naapissaagut	naapissaagut|naapissinnaavugut|naapissavugut	1
+19	next_word	ullup qeqqani	naapissaagut	nerissaagut	0
+20	half_prefix	si	sila	sila|sianissaanga|sinippoq	1
+20	half_prefix	nille	nillerpoq	nillerpoq|nillertuuvoq|nillertoq	1
+20	next_word	sila	nillerpoq	ajunngippat|qanoq|ullumi	0
+20	half_prefix	anorler	anorlerlunilu	anorlerpoq|anorlerujussuarpoq|anorlerujussuuvoq	0
+20	next_word	sila nillerpoq	anorlerlunilu		0
+21	half_prefix	timmis	timmisartoq	timmisartoq|timmisartumut|timmissat	1
+21	half_prefix	aqa	aqagu	aqagu|aqagukkut|aqagumut	1
+21	next_word	timmisartoq	aqagu	qaqugu|suli|tikissava	0
+21	half_prefix	tikis	tikissaaq	tikissava|tikissaanga|tikissaaq	1
+21	next_word	timmisartoq aqagu	tikissaaq	ullaakkut|unnukkut|takussaagut	0
+22	half_prefix	ull	ullumi	ullumi|ullaakkut|ullaaq	1
+22	half_prefix	sinilluan	sinilluanngilanga	sinilluanngilanga	1
+22	next_word	ullumi	sinilluanngilanga	unnukkut|qanoq|sila	0
+23	half_prefix	taa	taakku	taanna|taama|taakku	1
+23	half_prefix	tama	tamarmik	tamanna|tamaasa|tamarmik	1
+23	next_word	taakku	tamarmik	ilinniarpakka|paasinngilakka|ilaginissaat	0
+23	half_prefix	tikere	tikereerput	tikereerpoq|tikereerpit|tikereerpugut	0
+23	next_word	taakku tamarmik	tikereerput	piareerput|maani|angerlarsimapput	0
+24	half_prefix	niuerta	niuertarfimmi	niuertarfik|niuertarfimmi|niuertarfiit	1
+24	half_prefix	immu	immummik	immummik|immuk|immulerivik	1
+24	next_word	niuertarfimmi	immummik	tunissutissanik|naapippakkit	0
+24	half_prefix	pisiv	pisivunga	pisivunga	1
+24	next_word	niuertarfimmi immummik	pisivunga	pisiarpunga|pisissaanga|akulerussivunga	0
+25	half_prefix	iff	iffiaq	iffiaq|iffiamik|iffiorpunga	1
+25	half_prefix	nerere	nerereerpara	nerereerpunga|nerereerput|nerereerlunga	0
+25	next_word	iffiaq	nerereerpara	nutaaq|pisiaraara|aggortarpara	0
+26	half_prefix	ull	ullumi	ullumi|ullaakkut|ullaaq	1
+26	half_prefix	su	suli	suli|suna|sumi	1
+26	next_word	ullumi	suli	unnukkut|qanoq|sila	0
+26	half_prefix	piffissaqa	piffissaqarluarputit	piffissaqanngilanga|piffissaqaleruit|piffissaqarpunga	0
+26	next_word	ullumi suli	piffissaqarluarputit	sinippoq|aanngilaq|naammassinngilaq	0
+27	half_prefix	igal	igalaap	igalaaq|igalaat|igalaami	0
+27	half_prefix	silat	silataani	silataani|silataa	1
+27	next_word	igalaap	silataani		0
+27	half_prefix	aputeq	aputeqarpoq	aputeqarpoq|aputeqanngilaq|aputeqanngitsoq	1
+27	next_word	igalaap silataani	aputeqarpoq	meeqqat|utaqqivunga|aputeqarpoq	1
+28	half_prefix	neriup	neriuppunga	neriuppunga|neriuppoq|neriuppugut	1
+28	half_prefix	aqa	aqagu	aqagu|aqagukkut|aqagumut	1
+28	next_word	neriuppunga	aqagu	ajunngitsumik|aqagu|ulloq	1
+28	half_prefix	takuss	takussalluta	takussaagut|takuss|takussavatsigit	0
+28	next_word	neriuppunga aqagu	takussalluta	silagissasoq	0
+29	half_prefix	aqqus	aqqusineq	aqqusinermi|aqqusineq|aqqusinikkut	1
+29	half_prefix	ull	ullumi	ullumi|ullaakkut|ullaaq	1
+29	next_word	aqqusineq	ullumi	taanna|takusinnaaviuk|quasappoq	0
+29	half_prefix	quasa	quasappoq	quasappoq|quasapput	1
+29	next_word	aqqusineq ullumi	quasappoq	unnukkut|qanoq|sila	0
+30	half_prefix	aalis	aalisakkat	aalisakkat|aalisagaq|aalisakkanik	1
+30	half_prefix	igaffim	igaffimmiipput	igaffimmi|igaffimmiippoq|igaffimmiippunga	0
+30	next_word	aalisakkat	igaffimmiipput	nutaat|mamaraakka|igappakka	0
+31	half_prefix	ull	ullaaq	ullumi|ullaakkut|ullaaq	1
+31	half_prefix	siusis	siusissukkut	siusissukkut	1
+31	next_word	ullaaq	siusissukkut	manna|suli|apivoq	0
+31	half_prefix	aniv	anivunga	anivunga|anivugut|anivoq	1
+31	next_word	ullaaq siusissukkut	anivunga	iterpunga	0

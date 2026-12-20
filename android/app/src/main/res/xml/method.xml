@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<input-method xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity="com.allaat.app.MainActivity"
+    android:supportsSwitchingToNextInputMethod="true">
+    <subtype
+        android:label="@string/subtype_kl"
+        android:languageTag="kl-GL"
+        android:imeSubtypeLocale="kl_GL"
+        android:imeSubtypeMode="keyboard" />
+</input-method>
