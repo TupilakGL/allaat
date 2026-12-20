@@ -3,7 +3,7 @@
   "nonRenewingSubscriptions": [],
   "products": [
     {
-      "displayPrice": "29.99",
+      "displayPrice": "80.00",
       "familyShareable": true,
       "internalID": "6A0D9E1A-0000-4000-8000-000000000002",
       "localizations": [
@@ -38,8 +38,8 @@
     "_billingIssuesEnabled": false,
     "_disableDialogView": false,
     "_failTransactionsEnabled": false,
-    "_locale": "en_US",
-    "_storefront": "USA",
+    "_locale": "da_DK",
+    "_storefront": "DNK",
     "_storeKitErrors": []
   },
   "subscriptionGroups": [],
