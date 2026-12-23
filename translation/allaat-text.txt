@@ -193,10 +193,13 @@ home.manage = Manage or cancel your subscription
 
 # Copy and paste key
 typing.clipboard = Copy and paste key
-typing.clipboard.detail = A key beside the emoji key. Tap it to copy the selected text, or to paste. Hold it to see texts you used in the last day. They stay on this iPhone. Needs Full Access.
+typing.clipboard.detail = A key beside the emoji key. Tap it to copy the selected text, or to paste. Hold it to see the texts you just copied or pasted. They stay on this iPhone and are cleared after a few minutes. Needs Full Access.
+typing.clipboard.after = Clear clipboard history after
+typing.clipboard.1min = 1 minute
+typing.clipboard.3min = 3 minutes
 clipboard.title = Clipboard
 clipboard.empty = Nothing here yet. Texts you copy or paste with this key show up here.
 clipboard.fullaccess = To copy and paste here, turn on Full Access for Allaat in Settings.
 clipboard.denied = iOS did not let Allaat paste. You can allow it in Settings → Apps → Allaat → Paste from Other Apps.
 clipboard.clear = Tap again to delete all
-privacy.4 = Texts you copy or paste with the clipboard key stay on this iPhone and are deleted after a day. Allaat looks at the clipboard only when you use that key.
+privacy.4 = Texts you copy or paste with the clipboard key stay on this iPhone and are cleared after 1 or 3 minutes. Allaat looks at the clipboard only when you use that key.

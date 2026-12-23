@@ -8,8 +8,9 @@ import Foundation
 ///     clipboard;
 ///   - it lives in the keyboard's own storage, is left out of backups and is
 ///     never transmitted (the extension has no network code at all);
-///   - a text is forgotten a day after it was last used, and the user can
-///     remove one or all of them there, or switch the key off.
+///   - a text is forgotten a few minutes after it was copied or pasted
+///     (`keepFor`), and the user can remove one or all of them there, or
+///     switch the key off.
 public final class ClipboardHistory {
     public struct Item: Codable, Equatable, Sendable {
         public let text: String
@@ -17,7 +18,8 @@ public final class ClipboardHistory {
     }
 
     public static let capacity = 20
-    public static let keepFor: TimeInterval = 24 * 3600
+    /// How long a text is kept: 1 or 3 minutes, the user's choice.
+    public var keepFor: TimeInterval = 3 * 60
     /// Longer texts can still be pasted, they are just not kept: the
     /// keyboard's memory budget is small.
     public static let maxLength = 20_000
@@ -42,7 +44,8 @@ public final class ClipboardHistory {
     /// What is still kept at `now`, newest first. Expired texts are erased
     /// from storage too, not just hidden.
     public func items(now: Date = Date()) -> [Item] {
-        let fresh = stored.filter { now.timeIntervalSince($0.date) < Self.keepFor }
+        // abs: a clock set back must not keep a text longer
+        let fresh = stored.filter { abs(now.timeIntervalSince($0.date)) < keepFor }
         if fresh.count != stored.count { stored = fresh; save() }
         return fresh
     }
@@ -55,6 +58,9 @@ public final class ClipboardHistory {
         stored = Array(([Item(text: text, date: now)] + rest).prefix(Self.capacity))
         save()
     }
+
+    /// When the next text runs out; nil when nothing is kept.
+    public var nextExpiry: Date? { stored.map(\.date).min()?.addingTimeInterval(keepFor) }
 
     public func remove(_ text: String) {
         stored.removeAll { $0.text == text }

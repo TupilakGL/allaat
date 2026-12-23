@@ -30,6 +30,7 @@ struct TypingSettings: View {
     @State private var places = KeyboardSettings.placeNames
     @State private var numberRow = KeyboardSettings.numberRow
     @State private var clipboard = KeyboardSettings.clipboardKeyEnabled
+    @State private var clipboardMinutes = KeyboardSettings.clipboardMinutes
     @State private var aiRanking = KeyboardSettings.aiRanking
 
     var body: some View {
@@ -53,8 +54,17 @@ struct TypingSettings: View {
                     .onChange(of: numberRow) { _, on in KeyboardSettings.numberRow = on }
                 SettingToggle(title: T("typing.clipboard"),
                               detail: T("typing.clipboard.detail"),
-                              icon: "doc.on.clipboard", isOn: $clipboard)
+                              icon: "clipboard", isOn: $clipboard)
                     .onChange(of: clipboard) { _, on in KeyboardSettings.clipboardKeyEnabled = on }
+                if clipboard {
+                    Picker(selection: $clipboardMinutes) {
+                        Text(T("typing.clipboard.1min")).tag(1)
+                        Text(T("typing.clipboard.3min")).tag(3)
+                    } label: {
+                        Label(T("typing.clipboard.after"), systemImage: "timer")
+                    }
+                    .onChange(of: clipboardMinutes) { _, m in KeyboardSettings.clipboardMinutes = m }
+                }
                 SettingToggle(title: T("typing.ai"),
                               detail: T("typing.ai.detail"),
                               icon: "sparkles", isOn: $aiRanking)
@@ -204,7 +214,7 @@ struct PrivacyPage: View {
                 Label(T("privacy.3"),
                       systemImage: "hand.tap")
                 Label(T("privacy.4"),
-                      systemImage: "doc.on.clipboard")
+                      systemImage: "clipboard")
             }
         }
         .navigationTitle(T("privacy.title"))

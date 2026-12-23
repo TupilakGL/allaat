@@ -16,6 +16,7 @@ public enum KeyboardSettings {
     private static let aiRankingKey = "kukkuniiaat.aiRanking"
     private static let numberRowKey = "kukkuniiaat.numberRow"
     private static let clipboardKey = "kukkuniiaat.clipboard"
+    private static let clipboardMinutesKey = "kukkuniiaat.clipboardMinutes"
     private static let nationalDayKey = "kukkuniiaat.nationalDayFlag"
 
     /// Haptic tap on each key press. On by default. Third-party keyboards
@@ -74,6 +75,12 @@ public enum KeyboardSettings {
     public static var clipboardKeyEnabled: Bool {
         get { defaults?.object(forKey: clipboardKey) as? Bool ?? true }
         set { defaults?.set(newValue, forKey: clipboardKey) }
+    }
+
+    /// Minutes a text stays in the clipboard history: 1 or 3 (the default).
+    public static var clipboardMinutes: Int {
+        get { defaults?.integer(forKey: clipboardMinutesKey) == 1 ? 1 : 3 }
+        set { defaults?.set(newValue, forKey: clipboardMinutesKey) }
     }
 
     /// Swipe to type: draw a word across the letters instead of tapping

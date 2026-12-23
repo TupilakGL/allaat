@@ -21,10 +21,23 @@ final class ClipboardHistoryTests: XCTestCase {
         XCTAssertEqual(h.items(now: t0).first?.text, "29")
     }
 
-    func testForgottenAfterADay() {
+    func testForgottenAfterTheChosenTime() {
         let h = ClipboardHistory(url: nil)
-        h.add("old", now: t0); h.add("new", now: t0 + 3600)
-        XCTAssertEqual(texts(h, t0 + ClipboardHistory.keepFor), ["new"])
+        XCTAssertNil(h.nextExpiry)
+        h.add("old", now: t0); h.add("new", now: t0 + 30)
+        XCTAssertEqual(h.nextExpiry, t0 + 180)
+        XCTAssertEqual(texts(h, t0 + 179), ["new", "old"])
+        XCTAssertEqual(texts(h, t0 + 180), ["new"])
+        XCTAssertEqual(h.nextExpiry, t0 + 210)
+        // a shorter choice applies to texts already kept
+        h.keepFor = 60
+        XCTAssertEqual(texts(h, t0 + 90), [])
+    }
+
+    func testClockSetBackDoesNotKeepLonger() {
+        let h = ClipboardHistory(url: nil)
+        h.add("a", now: t0)
+        XCTAssertEqual(texts(h, t0 - 3600), [])
     }
 
     func testStoredRemovedAndErased() {
@@ -36,7 +49,7 @@ final class ClipboardHistoryTests: XCTestCase {
         h.remove("b")
         XCTAssertEqual(texts(ClipboardHistory(url: url), t0), ["a"])
         // an expired text leaves the file too
-        XCTAssertEqual(texts(ClipboardHistory(url: url), t0 + ClipboardHistory.keepFor), [])
+        XCTAssertEqual(texts(ClipboardHistory(url: url), t0 + h.keepFor), [])
         XCTAssertFalse(FileManager.default.fileExists(atPath: url.path))
         h.add("c", now: t0); h.clear()
         XCTAssertFalse(FileManager.default.fileExists(atPath: url.path))

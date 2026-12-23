@@ -387,6 +387,7 @@ public final class KeyboardPanel: UIView {
     /// switch).
     public var clipboard: ClipboardHistory? {
         didSet {
+            clipboardChanged()
             guard (clipboard == nil) != (oldValue == nil) else { return }
             rebuildKeys()
         }
@@ -397,7 +398,12 @@ public final class KeyboardPanel: UIView {
     private var clipboardView: ClipboardView?
     /// The clipboard as last read (its change count): opening the history again
     /// does not read — and iOS does not ask about — the same text twice.
-    private var clipboardSeen: Int?
+    /// Kept between uses, so a text that ran out does not come back the next
+    /// time the keyboard starts.
+    private var clipboardSeen: Int? {
+        get { UserDefaults.standard.object(forKey: "allaat.clipboardSeen") as? Int }
+        set { UserDefaults.standard.set(newValue, forKey: "allaat.clipboardSeen") }
+    }
     /// There was text on the clipboard, but reading it was refused.
     private var clipboardDenied = false
 
@@ -409,7 +415,7 @@ public final class KeyboardPanel: UIView {
         if let s = target?.selectedText, !s.isEmpty {
             board.string = s
             clipboardSeen = board.changeCount
-            if target?.keepsClipboard == true { clipboard?.add(s) }
+            if target?.keepsClipboard == true { clipboard?.add(s); clipboardChanged() }
             b.flash(symbol: "checkmark")
             log("clipboard: copied")
             return
@@ -431,7 +437,7 @@ public final class KeyboardPanel: UIView {
         let text = board.string ?? board.url?.absoluteString
         clipboardSeen = board.changeCount
         guard let text, !text.isEmpty else { clipboardDenied = text == nil; return nil }
-        if !concealed, target?.keepsClipboard == true { clipboard?.add(text) }
+        if !concealed, target?.keepsClipboard == true { clipboard?.add(text); clipboardChanged() }
         return text
     }
 
@@ -504,6 +510,23 @@ public final class KeyboardPanel: UIView {
                            animations: slide) { _ in if !self.clipboardShown { v.isHidden = true } }
         } else {
             slide(); v.isHidden = true
+        }
+    }
+
+    /// Erases each text when its time is up, also while the history is open.
+    private var clipboardTimer: Timer?
+    private func clipboardChanged() {
+        clipboardTimer?.invalidate(); clipboardTimer = nil
+        _ = clipboard?.items()                         // erase what has already run out
+        guard let next = clipboard?.nextExpiry else { return }
+        clipboardTimer = Timer.scheduledTimer(withTimeInterval: max(next.timeIntervalSinceNow, 0) + 0.1,
+                                              repeats: false) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.clipboardChanged()
+                self.clipboardDenied = false       // an old refusal is not why it is empty now
+                if self.clipboardShown { self.reloadClipboard() }
+            }
         }
     }
 

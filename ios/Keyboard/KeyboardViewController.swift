@@ -64,7 +64,8 @@ final class KeyboardViewController: UIInputViewController {
         panel?.numberRow = KeyboardSettings.numberRow
         panel?.clipboardAccess = hasFullAccess
         if KeyboardSettings.clipboardKeyEnabled {
-            panel?.clipboard = clipboard
+            clipboard.keepFor = Double(KeyboardSettings.clipboardMinutes) * 60
+            panel?.clipboard = clipboard      // also erases what has run out
         } else {
             if panel?.clipboard != nil || !clipboard.items().isEmpty { clipboard.clear() }
             panel?.clipboard = nil
