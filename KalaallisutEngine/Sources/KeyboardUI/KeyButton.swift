@@ -220,6 +220,17 @@ public final class KeyButton: UIControl {
         }
     }
 
+    /// Shows another symbol for a moment (the clipboard key's check mark).
+    private var flashedSymbol: String?
+    func flash(symbol: String) {
+        flashedSymbol = symbol
+        updateTitle()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { [weak self] in
+            self?.flashedSymbol = nil
+            self?.updateTitle()
+        }
+    }
+
     private func updateTitle() {
         label.numberOfLines = key.shifted == nil ? 1 : 2
         // "!" over "1": both characters, as on the large iPad keyboard
@@ -232,14 +243,14 @@ public final class KeyButton: UIControl {
                 .foregroundColor: labelTint, .paragraphStyle: p])
             return
         }
-        if isIOS, let name = iosSymbol ?? key.symbol,
+        if isIOS, let name = flashedSymbol ?? iosSymbol ?? key.symbol,
            let img = UIImage(systemName: name, withConfiguration:
                                 UIImage.SymbolConfiguration(pointSize: 21, weight: .regular)) {
             let a = NSTextAttachment(image: img.withTintColor(labelTint, renderingMode: .alwaysOriginal))
             label.attributedText = NSAttributedString(attachment: a)
             return
         }
-        if let name = key.symbol ?? (key.action == .capsLock ? (isShifted ? "capslock.fill" : "capslock") : nil),
+        if let name = flashedSymbol ?? key.symbol ?? (key.action == .capsLock ? (isShifted ? "capslock.fill" : "capslock") : nil),
            let img = UIImage(systemName: name, withConfiguration:
                                 UIImage.SymbolConfiguration(pointSize: 20, weight: .regular)) {
             let a = NSTextAttachment(image: img.withTintColor(labelTint, renderingMode: .alwaysOriginal))

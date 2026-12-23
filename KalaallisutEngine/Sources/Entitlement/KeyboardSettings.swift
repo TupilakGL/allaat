@@ -15,6 +15,7 @@ public enum KeyboardSettings {
     private static let resetKey = "kukkuniiaat.learning.reset"
     private static let aiRankingKey = "kukkuniiaat.aiRanking"
     private static let numberRowKey = "kukkuniiaat.numberRow"
+    private static let clipboardKey = "kukkuniiaat.clipboard"
     private static let nationalDayKey = "kukkuniiaat.nationalDayFlag"
 
     /// Haptic tap on each key press. On by default. Third-party keyboards
@@ -66,6 +67,13 @@ public enum KeyboardSettings {
     public static var numberRow: Bool {
         get { defaults?.bool(forKey: numberRowKey) ?? false }
         set { defaults?.set(newValue, forKey: numberRowKey) }
+    }
+
+    /// The clipboard key beside the emoji key: tap to copy or paste, hold for
+    /// the texts used lately. On by default; off also erases them.
+    public static var clipboardKeyEnabled: Bool {
+        get { defaults?.object(forKey: clipboardKey) as? Bool ?? true }
+        set { defaults?.set(newValue, forKey: clipboardKey) }
     }
 
     /// Swipe to type: draw a word across the letters instead of tapping

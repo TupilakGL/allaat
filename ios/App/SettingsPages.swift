@@ -29,6 +29,7 @@ struct TypingSettings: View {
     @State private var slips = KeyboardSettings.forgiveSlips
     @State private var places = KeyboardSettings.placeNames
     @State private var numberRow = KeyboardSettings.numberRow
+    @State private var clipboard = KeyboardSettings.clipboardKeyEnabled
     @State private var aiRanking = KeyboardSettings.aiRanking
 
     var body: some View {
@@ -50,6 +51,10 @@ struct TypingSettings: View {
                               detail: T("typing.numberrow.detail"),
                               icon: "textformat.123", isOn: $numberRow)
                     .onChange(of: numberRow) { _, on in KeyboardSettings.numberRow = on }
+                SettingToggle(title: T("typing.clipboard"),
+                              detail: T("typing.clipboard.detail"),
+                              icon: "doc.on.clipboard", isOn: $clipboard)
+                    .onChange(of: clipboard) { _, on in KeyboardSettings.clipboardKeyEnabled = on }
                 SettingToggle(title: T("typing.ai"),
                               detail: T("typing.ai.detail"),
                               icon: "sparkles", isOn: $aiRanking)
@@ -198,6 +203,8 @@ struct PrivacyPage: View {
                       systemImage: "iphone")
                 Label(T("privacy.3"),
                       systemImage: "hand.tap")
+                Label(T("privacy.4"),
+                      systemImage: "doc.on.clipboard")
             }
         }
         .navigationTitle(T("privacy.title"))

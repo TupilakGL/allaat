@@ -14,10 +14,11 @@ public enum KeyAction: Equatable, Sendable {
     case closeNumpad         // slide the number pad away (see KeyboardPanel)
     case tab                 // the large iPad layout's tab key
     case capsLock            // the large iPad layout's caps lock key
+    case clipboard           // tap: copy or paste; hold: the clipboard page
     case gap                 // empty space that indents a row; never a key
 }
 
-public enum KeyPlane: Sendable { case letters, numbers, symbols, emoji, numberPad }
+public enum KeyPlane: Sendable { case letters, numbers, symbols, emoji, numberPad, clipboard }
 
 /// Which key arrangement to use: the iPhone one, or the iPad's full-width
 /// one (the iPad's small floating keyboard uses the iPhone arrangement, as the
@@ -57,6 +58,7 @@ public struct Key: Sendable {
         case .plane(.letters):    return "ABC"
         case .plane(.emoji):      return "☺\u{FE0E}"      // fallback; drawn as the face.smiling symbol
         case .plane(.numberPad):  return "123"
+        case .plane(.clipboard), .clipboard: return "⎘"     // fallback; drawn as a symbol
         case .dismissKeyboard:    return "⌄"                // fallback; drawn as a symbol
         case .closeNumpad:        return "›"                // fallback; drawn as a symbol
         case .tab:                return "⇥"
@@ -91,7 +93,7 @@ public enum Layout {
             return [chars("1234567890")] + rows(for: plane, style: style, globe: globe)
         }
         switch (plane, style) {
-        case (.emoji, _):          return []     // drawn by EmojiView, not keys
+        case (.emoji, _), (.clipboard, _): return []     // drawn by EmojiView / ClipboardView, not keys
         case (.numberPad, _):      return numberPad(decimal: decimal, calculatorOrder: calculatorOrder)
         case (.letters, .phone):   return letters
         case (.numbers, .phone):   return numbers
@@ -102,6 +104,20 @@ public enum Layout {
         case (.letters, .padLarge): return largeLetters(globe: globe)
         case (.numbers, .padLarge), (.symbols, .padLarge): return largeNumbers(globe: globe)
         }
+    }
+
+    /// Adds the clipboard key beside the emoji key. On iPad, where the rows
+    /// line up, the space bar gives it its width; on iPhone the bottom row
+    /// simply spreads out.
+    static func addingClipboard(to rows: [[Key]], style: LayoutStyle) -> [[Key]] {
+        guard var row = rows.last,
+              let emoji = row.firstIndex(where: { $0.action == .plane(.emoji) }) else { return rows }
+        let width = row[emoji].width
+        row.insert(Key(action: .clipboard, width: width, symbol: "clipboard"), at: emoji + 1)
+        if style != .phone, let space = row.firstIndex(where: { $0.action == .space }) {
+            row[space].width -= width
+        }
+        return rows.dropLast() + [row]
     }
 
     /// Long-press letters, keyed by the lowercase base letter: the ones

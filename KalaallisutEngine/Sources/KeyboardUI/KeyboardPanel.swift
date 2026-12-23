@@ -215,13 +215,17 @@ public final class KeyboardPanel: UIView {
         hideAlternates()
         hideNumpad(animated: false)
         rowsStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
-        if plane == .emoji { return showEmoji() }
+        if plane == .emoji { clipboardView?.isHidden = true; return showEmoji() }
+        if plane == .clipboard { emojiView?.isHidden = true; return showClipboard() }
         rowsStack.isHidden = false
         emojiView?.isHidden = true
+        clipboardView?.isHidden = true
         style = Self.style(for: traitCollection)
-        for fullRow in Layout.rows(for: plane, style: style, globe: showsNextKeyboardKey,
-                                   decimal: numberPadDecimal, calculatorOrder: calculatorOrder,
-                                   numberRow: numberRow) {
+        var rows = Layout.rows(for: plane, style: style, globe: showsNextKeyboardKey,
+                               decimal: numberPadDecimal, calculatorOrder: calculatorOrder,
+                               numberRow: numberRow)
+        if clipboard != nil { rows = Layout.addingClipboard(to: rows, style: style) }
+        for fullRow in rows {
             let row = fullRow.filter { showsNextKeyboardKey || $0.action != .nextKeyboard }
             let h = UIStackView()
             h.axis = .horizontal
@@ -264,6 +268,10 @@ public final class KeyboardPanel: UIView {
             h.isUserInteractionEnabled = false
             rowsStack.addArrangedSubview(h)
         }
+        // Place the new keys now, not on the next frame: a tap straight after
+        // "ABC" otherwise found every key without a position and typed the
+        // first one, "q".
+        if window != nil { layoutIfNeeded() }
     }
 
     /// Caps lock's own key shows only caps lock; every other key shows shift.
@@ -372,6 +380,136 @@ public final class KeyboardPanel: UIView {
             v.bottomAnchor.constraint(equalTo: bottomAnchor),
         ])
         emojiView = v
+    }
+
+    // MARK: - clipboard
+
+    /// The clipboard key and its history; nil leaves the key out (the app's
+    /// switch).
+    public var clipboard: ClipboardHistory? {
+        didSet {
+            guard (clipboard == nil) != (oldValue == nil) else { return }
+            if plane == .clipboard { plane = .letters }
+            rebuildKeys()
+        }
+    }
+    /// iOS lets a keyboard use the clipboard only with Full Access.
+    public var clipboardAccess = true
+    public var clipboardTexts = ClipboardTexts(title: "", empty: "", needsFullAccess: "", denied: "", clear: "")
+    private var clipboardView: ClipboardView?
+    /// The clipboard as last read (its change count): opening the page again
+    /// does not read — and iOS does not ask about — the same text twice.
+    private var clipboardSeen: Int?
+    /// There was text on the clipboard, but reading it was refused.
+    private var clipboardDenied = false
+
+    /// Back to the letters if the clipboard page was left open.
+    public func closeClipboard() {
+        guard plane == .clipboard else { return }
+        plane = .letters
+        rebuildKeys()
+    }
+
+    /// Tap: copies the selected text, or pastes when nothing is selected.
+    private func copyOrPaste(_ b: KeyButton) {
+        guard clipboardAccess else { return openClipboard() }
+        let board = UIPasteboard.general
+        if let s = target?.selectedText, !s.isEmpty {
+            board.string = s
+            clipboardSeen = board.changeCount
+            if target?.keepsClipboard == true { clipboard?.add(s) }
+            b.flash(symbol: "checkmark")
+            log("clipboard: copied")
+            return
+        }
+        guard let s = readClipboard() else { return openClipboard() }
+        paste(s)
+        log("clipboard: pasted")
+    }
+
+    /// The clipboard's text, also put in the history unless the field or the
+    /// app it was copied in (a password manager) says it is sensitive. iOS
+    /// may ask the user first; nil if they decline or there is no text.
+    private func readClipboard() -> String? {
+        let board = UIPasteboard.general
+        clipboardDenied = false
+        guard board.hasStrings || board.hasURLs else { return nil }
+        let concealed = !Set(board.types).isDisjoint(with: [
+            "org.nspasteboard.ConcealedType", "org.nspasteboard.TransientType"])
+        let text = board.string ?? board.url?.absoluteString
+        clipboardSeen = board.changeCount
+        guard let text, !text.isEmpty else { clipboardDenied = text == nil; return nil }
+        if !concealed, target?.keepsClipboard == true { clipboard?.add(text) }
+        return text
+    }
+
+    private func paste(_ s: String) {
+        target?.insert(s)
+        lastKeyWasSpace = false
+        refresh(context: target?.contextBefore ?? "", applyAutoCap: true)
+    }
+
+    private func openClipboard() {
+        plane = .clipboard
+        rebuildKeys()
+    }
+
+    private func armClipboard(_ k: HeldKey) {
+        k.longPress = Timer.scheduledTimer(withTimeInterval: 0.4, repeats: false) { [weak self, weak k] _ in
+            MainActor.assumeIsolated {
+                guard let self, let k, !k.committed else { return }
+                k.committed = true                   // the hold opens the page: no copy or paste
+                k.button.isHighlighted = false
+                if self.hapticsEnabled { self.haptics.impactOccurred(); self.haptics.prepare() }
+                self.openClipboard()
+            }
+        }
+    }
+
+    private func showClipboard() {
+        rowsStack.isHidden = true
+        hidePreview(animated: false)
+        let v = clipboardView ?? makeClipboardView()
+        clipboardView = v
+        v.isHidden = false
+        reloadClipboard()
+        // What is on the clipboard now, if it is new. Afterwards, so the page
+        // is already there if iOS asks for permission.
+        guard clipboardAccess, target?.keepsClipboard == true,
+              UIPasteboard.general.changeCount != clipboardSeen else { return }
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.plane == .clipboard else { return }
+            _ = self.readClipboard()
+            self.reloadClipboard()
+        }
+    }
+
+    private func reloadClipboard() {
+        clipboardView?.show(clipboard?.items().map(\.text) ?? [], fullAccess: clipboardAccess,
+                            denied: clipboardDenied)
+    }
+
+    private func makeClipboardView() -> ClipboardView {
+        let v = ClipboardView(texts: clipboardTexts, theme: theme)
+        v.onInsert = { [weak self] s in self?.paste(s) }
+        v.onRemove = { [weak self] s in self?.clipboard?.remove(s); self?.reloadClipboard() }
+        v.onClear = { [weak self] in self?.clipboard?.clear(); self?.reloadClipboard() }
+        v.onBackspace = { [weak self] in self?.deleteBackward() }
+        v.onLetters = { [weak self] in self?.closeClipboard() }
+        v.onFeedback = { [weak self] in
+            guard let self else { return }
+            if self.hapticsEnabled { self.haptics.impactOccurred(); self.haptics.prepare() }
+            self.clickSound.play(.key)
+        }
+        v.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(v)
+        NSLayoutConstraint.activate([
+            v.topAnchor.constraint(equalTo: rowsStack.topAnchor),
+            v.leadingAnchor.constraint(equalTo: leadingAnchor),
+            v.trailingAnchor.constraint(equalTo: trailingAnchor),
+            v.bottomAnchor.constraint(equalTo: bottomAnchor),
+        ])
+        return v
     }
 
     // MARK: - space bar caption
@@ -1054,6 +1192,7 @@ public final class KeyboardPanel: UIView {
 
     private func armLongPress(_ k: HeldKey) {
         if k.button.key.action == .space { return armTrackpad(k) }
+        if k.button.key.action == .clipboard { return armClipboard(k) }
         if k.button.key.action == .plane(.numbers), plane == .letters, !numpadShown { return armNumpad(k) }
         if plane == .numberPad, case .character(let c) = k.button.key.action,
            c == numberPadDecimal || c == "0" { return armNumberOrder(k) }
@@ -1245,6 +1384,7 @@ public final class KeyboardPanel: UIView {
             target?.insert("\n")
         case .nextKeyboard: target?.switchKeyboard?(); return
         case .closeNumpad: hideNumpad(animated: true); return
+        case .clipboard: copyOrPaste(b); return
         case .dismissKeyboard: target?.dismissKeyboard?(); return
         case .plane(let p):
             plane = p

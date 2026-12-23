@@ -54,9 +54,15 @@ public protocol TextTarget: AnyObject {
     /// A field the app marks as an address or location, where a street name
     /// is likely even as the first word.
     var isAddressField: Bool { get }
+    /// The text selected in the field, if any (for copying).
+    var selectedText: String? { get }
+    /// Whether texts copied or pasted here may go in the clipboard history.
+    /// False in fields for passwords, codes and card details.
+    var keepsClipboard: Bool { get }
 }
 
 extension TextTarget {
+    public var keepsClipboard: Bool { true }
     public var isAddressField: Bool { false }
 }
 
@@ -98,6 +104,15 @@ public final class ProxyTarget: TextTarget {
         guard let c = proxy.textContentType ?? nil else { return false }
         return [.fullStreetAddress, .streetAddressLine1, .streetAddressLine2,
                 .location, .addressCity].contains(c)
+    }
+
+    public var selectedText: String? { proxy.selectedText }
+
+    public var keepsClipboard: Bool {
+        if proxy.isSecureTextEntry == true { return false }
+        guard let c = proxy.textContentType ?? nil else { return true }
+        return ![.password, .newPassword, .oneTimeCode, .creditCardNumber,
+                 .creditCardSecurityCode, .creditCardExpiration].contains(c)
     }
 
     public var allowsLearning: Bool {
@@ -183,6 +198,10 @@ public final class TextViewTarget: TextTarget {
         tv.selectedTextRange = tv.textRange(from: p, to: p)
     }
     public var allowsLearning: Bool { true }
+    public var selectedText: String? {
+        guard let tv = textView, let r = tv.selectedTextRange else { return nil }
+        return tv.text(in: r)
+    }
     public var isLoginField: Bool { false }
     public var fieldInput: FieldInput { FieldInput(textView?.keyboardType ?? .default) }
     public var contextBefore: String {

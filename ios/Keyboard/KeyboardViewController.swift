@@ -8,12 +8,12 @@ import Entitlement
 /// Two things ship together here on purpose, and neither compromises the
 /// other. Full prediction runs entirely on-device — there is no network code,
 /// so nothing typed is ever sent anywhere. The extension does request Full
-/// Access, but only because iOS silently drops haptic feedback in keyboards
-/// without it; everything else works identically when it is off. And the
-/// keyboard itself is a paid, one-time unlock: this
-/// controller checks a boolean the container app already wrote into a shared
-/// App Group after a StoreKit purchase, and shows the real keyboard only once
-/// that flag is set. The check is local and instant; no network call, no
+/// Access, but only because iOS withholds haptics, key sounds and the
+/// clipboard from keyboards without it; everything else works identically
+/// when it is off. And the keyboard itself needs a subscription: this
+/// controller checks what the container app wrote into a shared App Group
+/// after a StoreKit purchase, and shows the real keyboard only while that is
+/// valid. The check is local and instant; no network call, no
 /// StoreKit code, and no Full Access needed for it.
 final class KeyboardViewController: UIInputViewController {
     private var panel: KeyboardPanel?
@@ -28,6 +28,8 @@ final class KeyboardViewController: UIInputViewController {
     /// Words this user types, in the extension's own storage (no Full Access
     /// needed, never shared or sent). See PersonalLexicon.
     private lazy var lexicon = PersonalLexicon()
+    /// Texts used with the clipboard key, in the extension's own storage.
+    private lazy var clipboard = ClipboardHistory(url: ClipboardHistory.defaultURL())
     private static let appliedResetKey = "kukkuniiaat.learning.appliedReset"
 
     override func viewDidLoad() {
@@ -60,6 +62,14 @@ final class KeyboardViewController: UIInputViewController {
         panel?.placeNamesEnabled = KeyboardSettings.placeNames
         panel?.forgiveSlips = KeyboardSettings.forgiveSlips
         panel?.numberRow = KeyboardSettings.numberRow
+        panel?.clipboardAccess = hasFullAccess
+        if KeyboardSettings.clipboardKeyEnabled {
+            panel?.clipboard = clipboard
+        } else {
+            if panel?.clipboard != nil || !clipboard.items().isEmpty { clipboard.clear() }
+            panel?.clipboard = nil
+        }
+        panel?.closeClipboard()               // start on the letters, not on old texts
         panel?.fieldChanged()                 // possibly a different field than last time
         // iOS plays a keyboard's sounds only with Full Access; without it,
         // the system click (unless clicks are off).
@@ -177,6 +187,10 @@ final class KeyboardViewController: UIInputViewController {
         let panel = KeyboardPanel(predictor: predictor, target: target,
                                   showsNextKeyboardKey: needsInputModeSwitchKey,
                                   theme: Self.wantedTheme)
+        panel.clipboardTexts = ClipboardTexts(
+            title: AppText.t("clipboard.title"), empty: AppText.t("clipboard.empty"),
+            needsFullAccess: AppText.t("clipboard.fullaccess"),
+            denied: AppText.t("clipboard.denied"), clear: AppText.t("clipboard.clear"))
         pin(panel)
         self.panel = panel
     }

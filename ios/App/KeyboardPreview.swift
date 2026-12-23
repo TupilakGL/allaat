@@ -64,6 +64,17 @@ final class PreviewController: UIViewController, UITextViewDelegate {
         p.forgiveSlips = KeyboardSettings.forgiveSlips
         p.numberRow = KeyboardSettings.numberRow
         p.clickSound = KeyClick.from(KeyboardSettings.clickSound)
+        // The preview's clipboard history is kept in memory only: the real
+        // one is in the keyboard's storage.
+        p.clipboardTexts = ClipboardTexts(
+            title: AppText.t("clipboard.title"), empty: AppText.t("clipboard.empty"),
+            needsFullAccess: AppText.t("clipboard.fullaccess"),
+            denied: AppText.t("clipboard.denied"), clear: AppText.t("clipboard.clear"))
+        if KeyboardSettings.clipboardKeyEnabled { p.clipboard = ClipboardHistory(url: nil) }
+        // `-previewClipboard "a|b|c"` fills it, to see the clipboard page.
+        if let i = CommandLine.arguments.firstIndex(of: "-previewClipboard"), i + 1 < CommandLine.arguments.count {
+            for t in CommandLine.arguments[i + 1].split(separator: "|").reversed() { p.clipboard?.add(String(t)) }
+        }
         // The preview does not learn: its words would live in the app's
         // storage, not the keyboard's, and never reach the real keyboard.
         // `-previewLearning` gives it a throwaway store, for testing the
