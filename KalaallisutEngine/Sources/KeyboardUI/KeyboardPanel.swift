@@ -214,12 +214,11 @@ public final class KeyboardPanel: UIView {
         held.removeAll()
         hideAlternates()
         hideNumpad(animated: false)
+        hideClipboard(animated: false)
         rowsStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
-        if plane == .emoji { clipboardView?.isHidden = true; return showEmoji() }
-        if plane == .clipboard { emojiView?.isHidden = true; return showClipboard() }
+        if plane == .emoji { return showEmoji() }
         rowsStack.isHidden = false
         emojiView?.isHidden = true
-        clipboardView?.isHidden = true
         style = Self.style(for: traitCollection)
         var rows = Layout.rows(for: plane, style: style, globe: showsNextKeyboardKey,
                                decimal: numberPadDecimal, calculatorOrder: calculatorOrder,
@@ -389,7 +388,6 @@ public final class KeyboardPanel: UIView {
     public var clipboard: ClipboardHistory? {
         didSet {
             guard (clipboard == nil) != (oldValue == nil) else { return }
-            if plane == .clipboard { plane = .letters }
             rebuildKeys()
         }
     }
@@ -397,22 +395,16 @@ public final class KeyboardPanel: UIView {
     public var clipboardAccess = true
     public var clipboardTexts = ClipboardTexts(title: "", empty: "", needsFullAccess: "", denied: "", clear: "")
     private var clipboardView: ClipboardView?
-    /// The clipboard as last read (its change count): opening the page again
+    /// The clipboard as last read (its change count): opening the history again
     /// does not read — and iOS does not ask about — the same text twice.
     private var clipboardSeen: Int?
     /// There was text on the clipboard, but reading it was refused.
     private var clipboardDenied = false
 
-    /// Back to the letters if the clipboard page was left open.
-    public func closeClipboard() {
-        guard plane == .clipboard else { return }
-        plane = .letters
-        rebuildKeys()
-    }
-
     /// Tap: copies the selected text, or pastes when nothing is selected.
     private func copyOrPaste(_ b: KeyButton) {
-        guard clipboardAccess else { return openClipboard() }
+        if clipboardShown { return hideClipboard(animated: true) }
+        guard clipboardAccess else { return showClipboard() }
         let board = UIPasteboard.general
         if let s = target?.selectedText, !s.isEmpty {
             board.string = s
@@ -422,7 +414,7 @@ public final class KeyboardPanel: UIView {
             log("clipboard: copied")
             return
         }
-        guard let s = readClipboard() else { return openClipboard() }
+        guard let s = readClipboard() else { return showClipboard() }
         paste(s)
         log("clipboard: pasted")
     }
@@ -449,38 +441,69 @@ public final class KeyboardPanel: UIView {
         refresh(context: target?.contextBefore ?? "", applyAutoCap: true)
     }
 
-    private func openClipboard() {
-        plane = .clipboard
-        rebuildKeys()
-    }
-
     private func armClipboard(_ k: HeldKey) {
         k.longPress = Timer.scheduledTimer(withTimeInterval: 0.4, repeats: false) { [weak self, weak k] _ in
             MainActor.assumeIsolated {
                 guard let self, let k, !k.committed else { return }
-                k.committed = true                   // the hold opens the page: no copy or paste
+                k.committed = true                   // the hold opens the history: no copy or paste
                 k.button.isHighlighted = false
                 if self.hapticsEnabled { self.haptics.impactOccurred(); self.haptics.prepare() }
-                self.openClipboard()
+                self.showClipboard()
             }
         }
     }
 
+    private var clipboardShown = false
+
+    /// Room for a few words, while the keys left of the middle stay in view.
+    private var clipboardWidth: CGFloat { min(bounds.width * 0.55, 380) }
+
+    /// Beside the keys, or waiting just off the left edge.
+    private func placeClipboard() {
+        guard let v = clipboardView else { return }
+        let w = clipboardWidth, f = rowsStack.bounds
+        v.bounds = CGRect(x: 0, y: 0, width: w, height: f.height)
+        v.center = CGPoint(x: clipboardShown ? w / 2 : -w / 2, y: rowsStack.center.y)
+        placeKeys()
+    }
+
+    /// Slides the clipboard history in from the left; the keys move right to
+    /// make room, as they move left for the number pad.
     private func showClipboard() {
-        rowsStack.isHidden = true
-        hidePreview(animated: false)
+        guard !clipboardShown else { return }
+        hideNumpad(animated: false)
         let v = clipboardView ?? makeClipboardView()
         clipboardView = v
         v.isHidden = false
         reloadClipboard()
-        // What is on the clipboard now, if it is new. Afterwards, so the page
-        // is already there if iOS asks for permission.
+        placeClipboard()                               // start just off the left edge
+        v.layoutIfNeeded()
+        clipboardShown = true
+        log("clipboard open")
+        UIView.animate(withDuration: 0.28, delay: 0, usingSpringWithDamping: 0.9,
+                       initialSpringVelocity: 0, options: [.allowUserInteraction]) {
+            self.placeClipboard()
+        }
+        // What is on the clipboard now, if it is new. After the slide, so the
+        // history is already there if iOS asks for permission.
         guard clipboardAccess, target?.keepsClipboard == true,
               UIPasteboard.general.changeCount != clipboardSeen else { return }
-        DispatchQueue.main.async { [weak self] in
-            guard let self, self.plane == .clipboard else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in
+            guard let self, self.clipboardShown else { return }
             _ = self.readClipboard()
             self.reloadClipboard()
+        }
+    }
+
+    public func hideClipboard(animated: Bool) {
+        guard clipboardShown, let v = clipboardView else { return }
+        clipboardShown = false
+        let slide = { self.placeClipboard() }
+        if animated {
+            UIView.animate(withDuration: 0.22, delay: 0, options: [.curveEaseIn, .allowUserInteraction],
+                           animations: slide) { _ in if !self.clipboardShown { v.isHidden = true } }
+        } else {
+            slide(); v.isHidden = true
         }
     }
 
@@ -491,24 +514,16 @@ public final class KeyboardPanel: UIView {
 
     private func makeClipboardView() -> ClipboardView {
         let v = ClipboardView(texts: clipboardTexts, theme: theme)
-        v.onInsert = { [weak self] s in self?.paste(s) }
+        v.onInsert = { [weak self] s in self?.paste(s); self?.hideClipboard(animated: true) }
         v.onRemove = { [weak self] s in self?.clipboard?.remove(s); self?.reloadClipboard() }
         v.onClear = { [weak self] in self?.clipboard?.clear(); self?.reloadClipboard() }
-        v.onBackspace = { [weak self] in self?.deleteBackward() }
-        v.onLetters = { [weak self] in self?.closeClipboard() }
+        v.onClose = { [weak self] in self?.hideClipboard(animated: true) }
         v.onFeedback = { [weak self] in
             guard let self else { return }
             if self.hapticsEnabled { self.haptics.impactOccurred(); self.haptics.prepare() }
             self.clickSound.play(.key)
         }
-        v.translatesAutoresizingMaskIntoConstraints = false
         addSubview(v)
-        NSLayoutConstraint.activate([
-            v.topAnchor.constraint(equalTo: rowsStack.topAnchor),
-            v.leadingAnchor.constraint(equalTo: leadingAnchor),
-            v.trailingAnchor.constraint(equalTo: trailingAnchor),
-            v.bottomAnchor.constraint(equalTo: bottomAnchor),
-        ])
         return v
     }
 
@@ -934,11 +949,18 @@ public final class KeyboardPanel: UIView {
         let w = numpadWidth, f = rowsStack.frame
         pad.bounds = CGRect(x: 0, y: 0, width: w, height: f.height)
         pad.center = CGPoint(x: bounds.width + (numpadShown ? -w / 2 : w / 2), y: f.midY)
-        rowsStack.transform = numpadShown ? CGAffineTransform(translationX: -w, y: 0) : .identity
+        placeKeys()
+    }
+
+    /// The keys, moved aside for the number pad or the clipboard history.
+    private func placeKeys() {
+        let x = numpadShown ? -numpadWidth : clipboardShown ? clipboardWidth : 0
+        rowsStack.transform = CGAffineTransform(translationX: x, y: 0)
     }
 
     private func showNumpad() {
         guard !numpadShown, plane == .letters else { return }
+        hideClipboard(animated: false)
         let pad = numpad ?? makeNumpad()
         numpad = pad
         pad.isHidden = false
@@ -968,6 +990,7 @@ public final class KeyboardPanel: UIView {
         super.layoutSubviews()
         // Keep the pad (and the shifted letters) in place on rotation.
         if numpad != nil { placeNumpad() }
+        if clipboardView != nil { placeClipboard() }
     }
 
     // MARK: - space-bar trackpad

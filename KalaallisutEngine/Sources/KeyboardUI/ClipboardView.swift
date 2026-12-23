@@ -1,7 +1,7 @@
 #if canImport(UIKit)
 import UIKit
 
-/// The words on the clipboard page, in the app's language.
+/// The words in the clipboard history, in the app's language.
 public struct ClipboardTexts: Sendable {
     var title, empty, needsFullAccess, denied, clear: String
     public init(title: String, empty: String, needsFullAccess: String, denied: String, clear: String) {
@@ -10,15 +10,15 @@ public struct ClipboardTexts: Sendable {
     }
 }
 
-/// The clipboard page, shown in place of the keys as the emoji page is: the
-/// kept texts as cards, two to a row. A tap types one; its × removes it.
+/// The clipboard history, which slides in from the left beside the keys as
+/// the number pad does from the right: the kept texts as cards. A tap types
+/// one; its × removes it.
 @MainActor
 final class ClipboardView: UIView, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
     var onInsert: ((String) -> Void)?
     var onRemove: ((String) -> Void)?
     var onClear: (() -> Void)?
-    var onBackspace: (() -> Void)?
-    var onLetters: (() -> Void)?
+    var onClose: (() -> Void)?
     /// Haptic + click, supplied by the panel so settings apply here too.
     var onFeedback: (() -> Void)?
 
@@ -30,7 +30,6 @@ final class ClipboardView: UIView, UICollectionViewDataSource, UICollectionViewD
     private let title = UILabel()
     private let message = UILabel()
     private let trash = UIButton(type: .system)
-    private var backspaceTimer: Timer?
     private var disarmTimer: Timer?
     private static let gap: CGFloat = 6
     /// Erfalasorput: the bar lies on the flag's red half, so it is white.
@@ -56,7 +55,7 @@ final class ClipboardView: UIView, UICollectionViewDataSource, UICollectionViewD
             grid.bottomEdgeEffect.isHidden = true
         }
 
-        message.font = .systemFont(ofSize: 15)
+        message.font = .systemFont(ofSize: 14)
         message.textColor = .secondaryLabel
         message.textAlignment = .center
         message.numberOfLines = 0
@@ -67,29 +66,20 @@ final class ClipboardView: UIView, UICollectionViewDataSource, UICollectionViewD
             message.clipsToBounds = true
         }
 
-        let abc = UIButton(type: .system)
-        abc.setTitle("ABC", for: .normal)
-        abc.titleLabel?.font = .systemFont(ofSize: 15, weight: .medium)
-        abc.tintColor = barTint
-        abc.addAction(UIAction { [weak self] _ in self?.onFeedback?(); self?.onLetters?() }, for: .touchUpInside)
+        let close = UIButton(type: .system)
+        close.setImage(Self.symbol("chevron.left", 17), for: .normal)
+        close.tintColor = barTint
+        close.addAction(UIAction { [weak self] _ in self?.onFeedback?(); self?.onClose?() }, for: .touchUpInside)
 
         title.textAlignment = .center
         title.adjustsFontSizeToFitWidth = true
-        title.minimumScaleFactor = 0.7
+        title.minimumScaleFactor = 0.6
 
         trash.setImage(Self.symbol("trash", 16), for: .normal)
         trash.accessibilityLabel = texts.clear
         trash.addAction(UIAction { [weak self] _ in self?.trashTapped() }, for: .touchUpInside)
 
-        let del = UIButton(type: .system)
-        del.setImage(Self.symbol("delete.left", 17), for: .normal)
-        del.tintColor = barTint
-        del.addAction(UIAction { [weak self] _ in self?.backspaceDown() }, for: .touchDown)
-        for e in [UIControl.Event.touchUpInside, .touchUpOutside, .touchCancel] {
-            del.addAction(UIAction { [weak self] _ in self?.backspaceUp() }, for: e)
-        }
-
-        for v in [abc, title, trash, del] { bar.addArrangedSubview(v) }
+        for v in [close, title, trash] { bar.addArrangedSubview(v) }
         for v in [grid, message, bar] {
             v.translatesAutoresizingMaskIntoConstraints = false
             addSubview(v)
@@ -97,18 +87,17 @@ final class ClipboardView: UIView, UICollectionViewDataSource, UICollectionViewD
         NSLayoutConstraint.activate([
             grid.topAnchor.constraint(equalTo: topAnchor, constant: 4),
             grid.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 6),
-            grid.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -6),
+            grid.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -4),
             grid.bottomAnchor.constraint(equalTo: bar.topAnchor),
             message.centerYAnchor.constraint(equalTo: grid.centerYAnchor),
-            message.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 32),
-            message.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -32),
+            message.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 14),
+            message.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -14),
             bar.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 4),
             bar.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -4),
             bar.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -2),
             bar.heightAnchor.constraint(equalToConstant: 40),
-            abc.widthAnchor.constraint(equalToConstant: 96),
-            trash.widthAnchor.constraint(equalToConstant: 48),
-            del.widthAnchor.constraint(equalToConstant: 48),
+            close.widthAnchor.constraint(equalToConstant: 44),
+            trash.widthAnchor.constraint(equalToConstant: 44),
         ])
         disarm()
     }
@@ -153,22 +142,6 @@ final class ClipboardView: UIView, UICollectionViewDataSource, UICollectionViewD
         trash.tintColor = barTint
     }
 
-    // MARK: - backspace
-
-    private func backspaceDown() {
-        onFeedback?()
-        onBackspace?()
-        backspaceTimer?.invalidate()
-        backspaceTimer = Timer.scheduledTimer(withTimeInterval: 0.35, repeats: false) { [weak self] _ in
-            MainActor.assumeIsolated {
-                self?.backspaceTimer = Timer.scheduledTimer(withTimeInterval: 0.09, repeats: true) { [weak self] _ in
-                    MainActor.assumeIsolated { self?.onBackspace?() }
-                }
-            }
-        }
-    }
-    private func backspaceUp() { backspaceTimer?.invalidate(); backspaceTimer = nil }
-
     // MARK: - cards
 
     private var cardColor: UIColor {
@@ -199,8 +172,7 @@ final class ClipboardView: UIView, UICollectionViewDataSource, UICollectionViewD
 
     func collectionView(_ cv: UICollectionView, layout: UICollectionViewLayout,
                         sizeForItemAt ip: IndexPath) -> CGSize {
-        let columns: CGFloat = cv.bounds.width > 600 ? 3 : 2
-        return CGSize(width: max(floor((cv.bounds.width - Self.gap * (columns - 1)) / columns), 1), height: 62)
+        CGSize(width: max(cv.bounds.width, 1), height: 50)
     }
 
     func collectionView(_ cv: UICollectionView, didSelectItemAt ip: IndexPath) {
@@ -208,6 +180,13 @@ final class ClipboardView: UIView, UICollectionViewDataSource, UICollectionViewD
         onFeedback?()
         onInsert?(items[ip.item])
     }
+
+    // A touch between the cards stops here: passed on to the panel, it would
+    // press the nearest key.
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {}
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {}
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {}
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {}
 
     override func layoutSubviews() {
         let before = grid.bounds.width
@@ -226,7 +205,7 @@ final class ClipboardView: UIView, UICollectionViewDataSource, UICollectionViewD
             contentView.layer.cornerCurve = .continuous
             label.font = .systemFont(ofSize: 14)
             label.textColor = .label
-            label.numberOfLines = 3
+            label.numberOfLines = 2
             let x = UIButton(type: .system)
             x.setImage(ClipboardView.symbol("xmark", 11), for: .normal)
             x.tintColor = .secondaryLabel

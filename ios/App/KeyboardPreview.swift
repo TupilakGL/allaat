@@ -71,7 +71,7 @@ final class PreviewController: UIViewController, UITextViewDelegate {
             needsFullAccess: AppText.t("clipboard.fullaccess"),
             denied: AppText.t("clipboard.denied"), clear: AppText.t("clipboard.clear"))
         if KeyboardSettings.clipboardKeyEnabled { p.clipboard = ClipboardHistory(url: nil) }
-        // `-previewClipboard "a|b|c"` fills it, to see the clipboard page.
+        // `-previewClipboard "a|b|c"` fills it, to see the clipboard history.
         if let i = CommandLine.arguments.firstIndex(of: "-previewClipboard"), i + 1 < CommandLine.arguments.count {
             for t in CommandLine.arguments[i + 1].split(separator: "|").reversed() { p.clipboard?.add(String(t)) }
         }

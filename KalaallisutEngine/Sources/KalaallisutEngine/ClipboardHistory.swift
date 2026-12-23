@@ -4,12 +4,12 @@ import Foundation
 ///
 /// Privacy, by construction:
 ///   - a text gets here only when the user acts: copies or pastes with the
-///     key, or opens the clipboard page. The keyboard never watches the
+///     key, or opens the history. The keyboard never watches the
 ///     clipboard;
 ///   - it lives in the keyboard's own storage, is left out of backups and is
 ///     never transmitted (the extension has no network code at all);
 ///   - a text is forgotten a day after it was last used, and the user can
-///     remove one or all of them on the page, or switch the key off.
+///     remove one or all of them there, or switch the key off.
 public final class ClipboardHistory {
     public struct Item: Codable, Equatable, Sendable {
         public let text: String

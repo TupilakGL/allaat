@@ -14,11 +14,11 @@ public enum KeyAction: Equatable, Sendable {
     case closeNumpad         // slide the number pad away (see KeyboardPanel)
     case tab                 // the large iPad layout's tab key
     case capsLock            // the large iPad layout's caps lock key
-    case clipboard           // tap: copy or paste; hold: the clipboard page
+    case clipboard           // tap: copy or paste; hold: the texts used lately
     case gap                 // empty space that indents a row; never a key
 }
 
-public enum KeyPlane: Sendable { case letters, numbers, symbols, emoji, numberPad, clipboard }
+public enum KeyPlane: Sendable { case letters, numbers, symbols, emoji, numberPad }
 
 /// Which key arrangement to use: the iPhone one, or the iPad's full-width
 /// one (the iPad's small floating keyboard uses the iPhone arrangement, as the
@@ -58,7 +58,7 @@ public struct Key: Sendable {
         case .plane(.letters):    return "ABC"
         case .plane(.emoji):      return "☺\u{FE0E}"      // fallback; drawn as the face.smiling symbol
         case .plane(.numberPad):  return "123"
-        case .plane(.clipboard), .clipboard: return "⎘"     // fallback; drawn as a symbol
+        case .clipboard: return "⎘"     // fallback; drawn as a symbol
         case .dismissKeyboard:    return "⌄"                // fallback; drawn as a symbol
         case .closeNumpad:        return "›"                // fallback; drawn as a symbol
         case .tab:                return "⇥"
@@ -93,7 +93,7 @@ public enum Layout {
             return [chars("1234567890")] + rows(for: plane, style: style, globe: globe)
         }
         switch (plane, style) {
-        case (.emoji, _), (.clipboard, _): return []     // drawn by EmojiView / ClipboardView, not keys
+        case (.emoji, _):          return []     // drawn by EmojiView, not keys
         case (.numberPad, _):      return numberPad(decimal: decimal, calculatorOrder: calculatorOrder)
         case (.letters, .phone):   return letters
         case (.numbers, .phone):   return numbers
