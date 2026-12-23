@@ -128,19 +128,6 @@ public final class KeyButton: UIControl {
         return isKeycaps && key.action == .return ? .white : .label
     }
 
-    /// Blank key faces while the space bar works as a trackpad, as on the
-    /// system keyboard: the keys stay, their letters go.
-    public var isBlanked = false {
-        didSet {
-            guard isBlanked != oldValue else { return }
-            if isBlanked { endHint() }
-            UIView.animate(withDuration: 0.15, delay: 0, options: [.beginFromCurrentState, .allowUserInteraction]) {
-                self.label.alpha = self.isBlanked ? 0 : 1
-                self.cornerLabel?.alpha = self.isBlanked ? 0 : 1
-            }
-        }
-    }
-
     /// The language code in the space bar's bottom-right corner ("KL"), as
     /// the system keyboard shows "DA EN" or "IU".
     private var cornerLabel: UILabel?

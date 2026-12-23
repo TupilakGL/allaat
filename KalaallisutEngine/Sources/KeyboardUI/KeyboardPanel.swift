@@ -216,6 +216,7 @@ public final class KeyboardPanel: UIView {
         hideNumpad(animated: false)
         hideClipboard(animated: false)
         hideEmojiDrawer(animated: false)
+        hideTouchpad(animated: false)
         rowsStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
         if plane == .emoji { return showEmoji() }
         rowsStack.isHidden = false
@@ -399,7 +400,7 @@ public final class KeyboardPanel: UIView {
         }
     }
 
-    public func hideEmojiDrawer(animated: Bool) {
+    private func hideEmojiDrawer(animated: Bool) {
         guard emojiDrawerShown, let v = emojiView else { return }
         emojiDrawerShown = false
         guard animated else {
@@ -575,7 +576,7 @@ public final class KeyboardPanel: UIView {
         }
     }
 
-    public func hideClipboard(animated: Bool) {
+    private func hideClipboard(animated: Bool) {
         guard clipboardShown, let v = clipboardView else { return }
         clipboardShown = false
         let slide = { self.placeClipboard() }
@@ -858,6 +859,10 @@ public final class KeyboardPanel: UIView {
                 clickSound.play(.key)
                 continue
             }
+            if touchpadShown {                       // a new stroke; the keys are under it
+                if trackpad == nil { startTrackpad(t) }
+                continue
+            }
             guard let b = nearestKey(to: p) else { log("down → no key"); continue }
             log("down" + (b === lastDownKey ? " same-key" : "") + (b.key.isCharacter ? "" : " (function key)"))
             lastDownKey = b
@@ -938,7 +943,12 @@ public final class KeyboardPanel: UIView {
                 swipe = nil
                 if s.active { endSwipe(s.points) }   // its key is marked committed: no letter
             }
-            if trackpad?.touch === t { endTrackpad() }  // its space is marked committed: no space
+            if trackpad?.touch === t {
+                endTrackpad()
+                // A later stroke on the open touchpad holds no key. (The
+                // first one's space is marked committed: no space.)
+                if !held.contains(where: { $0.touch === t }) { continue }
+            }
             if let s = suggestionTouch, s.touch === t {
                 suggestionTouch = nil
                 suggestionBar.setHighlighted(s.slot, false)
@@ -1088,12 +1098,15 @@ public final class KeyboardPanel: UIView {
         // Keep the pad (and the shifted letters) in place on rotation.
         if numpad != nil { placeNumpad() }
         if clipboardView != nil { placeClipboard() }
+        if touchpad != nil { placeTouchpad() }
     }
 
     // MARK: - space-bar trackpad
 
-    /// Holding the space bar turns the keyboard into a trackpad, as on the
-    /// system keyboard: the letters blank out and sliding moves the cursor.
+    /// Holding the space bar slides a touchpad down over the keys, and the
+    /// same finger moves the cursor, as on the system keyboard; lifting it
+    /// after that brings the keys back. Lifted without moving, the touchpad
+    /// stays, for as many strokes as it takes, until its arrow is tapped.
     /// Sliding sideways moves it a character at a time; sliding up or down
     /// moves it a line (see CursorLines — third-party keyboards can move it
     /// only by characters, so lines are worked out from the text).
@@ -1104,23 +1117,99 @@ public final class KeyboardPanel: UIView {
                       let t = self.held.first(where: { $0.key === k })?.touch else { return }
                 k.committed = true                   // the hold moves the cursor: no space
                 k.button.isHighlighted = false
-                let p = t.location(in: self)
-                self.trackpad = (t, p.x, p.y)
-                // read the text now, before any move makes the app's copy stale
-                let before = Array(self.target?.contextBefore ?? "")
-                self.trackText = (before + Array(self.target?.contextAfter ?? ""), before.count, nil)
-                for b in self.allKeyButtons { b.isBlanked = true }
                 if self.hapticsEnabled { self.haptics.impactOccurred(); self.haptics.prepare() }
-                self.log("trackpad start")
+                self.showTouchpad()
+                self.startTrackpad(t)
             }
         }
+    }
+
+    private var touchpad: TouchpadView?
+    private var touchpadShown = false
+    /// Whether the finger that opened the touchpad has moved the cursor.
+    private var trackpadMoved = false
+
+    private func placeTouchpad() {
+        touchpad?.frame = CGRect(x: 0, y: rowsStack.center.y - rowsStack.bounds.height / 2,
+                                 width: bounds.width, height: rowsStack.bounds.height)
+    }
+
+    private func showTouchpad() {
+        guard !touchpadShown else { return }
+        hideNumpad(animated: false)
+        hideClipboard(animated: false)
+        hidePreview(animated: false)
+        let v = touchpad ?? {
+            let v = TouchpadView(theme: theme)
+            v.onClose = { [weak self] in
+                guard let self else { return }
+                if self.hapticsEnabled { self.haptics.impactOccurred(); self.haptics.prepare() }
+                self.clickSound.play(.key)
+                self.hideTouchpad(animated: true)
+            }
+            addSubview(v)
+            touchpad = v
+            return v
+        }()
+        v.isHidden = false
+        bringSubviewToFront(v)
+        placeTouchpad()
+        v.layoutIfNeeded()
+        v.place(down: false)
+        touchpadShown = true
+        log("touchpad open")
+        UIView.animate(withDuration: 0.3, delay: 0, usingSpringWithDamping: 0.9,
+                       initialSpringVelocity: 0, options: [.allowUserInteraction]) {
+            v.place(down: true)
+        }
+        UIView.animate(withDuration: 0.16, delay: 0, options: [.allowUserInteraction]) {
+            self.rowsStack.alpha = 0
+        }
+    }
+
+    private func hideTouchpad(animated: Bool) {
+        guard touchpadShown, let v = touchpad else { return }
+        touchpadShown = false
+        v.showFinger(at: nil)
+        guard animated else {
+            rowsStack.layer.removeAllAnimations()
+            v.place(down: false); v.isHidden = true
+            rowsStack.alpha = 1
+            return
+        }
+        UIView.animate(withDuration: 0.22, delay: 0, options: [.curveEaseIn, .allowUserInteraction]) {
+            v.place(down: false)
+        } completion: { _ in if !self.touchpadShown { v.isHidden = true } }
+        UIView.animate(withDuration: 0.16, delay: 0.06, options: [.allowUserInteraction]) {
+            self.rowsStack.alpha = 1
+        }
+    }
+
+    /// Puts away what a hold slid in, before the keyboard is used again.
+    public func closeSlideIns() {
+        hideClipboard(animated: false)
+        hideEmojiDrawer(animated: false)
+        hideTouchpad(animated: false)
+    }
+
+    private func startTrackpad(_ t: UITouch) {
+        let p = t.location(in: self)
+        trackpad = (t, p.x, p.y)
+        trackpadMoved = false
+        // read the text now, before any move makes the app's copy stale
+        let before = Array(target?.contextBefore ?? "")
+        trackText = (before + Array(target?.contextAfter ?? ""), before.count, nil)
+        touchpad?.showFinger(at: convert(p, to: touchpad))
+        log("trackpad start")
     }
 
     private func trackCursor(_ t: UITouch) {
         guard var tp = trackpad else { return }
         let p = t.location(in: self)
+        touchpad?.showFinger(at: convert(p, to: touchpad))
         let steps = Int((p.x - tp.anchorX) / Self.trackpadStep)
         if steps != 0 {
+            trackpadMoved = true
             target?.moveCursor(by: steps)
             tp.anchorX += CGFloat(steps) * Self.trackpadStep
             if var tt = trackText {
@@ -1130,6 +1219,7 @@ public final class KeyboardPanel: UIView {
         }
         let lines = Int((p.y - tp.anchorY) / Self.trackpadLineStep)
         if lines != 0 {
+            trackpadMoved = true
             tp.anchorY += CGFloat(lines) * Self.trackpadLineStep
             for _ in 0..<abs(lines) { moveLine(lines < 0 ? -1 : 1) }
         }
@@ -1168,9 +1258,12 @@ public final class KeyboardPanel: UIView {
     }
 
     private func endTrackpad() {
+        let touch = trackpad?.touch
         trackpad = nil
         trackText = nil
-        for b in allKeyButtons { b.isBlanked = false }
+        touchpad?.showFinger(at: nil)
+        // The hold that opened it and moved the cursor in one go is done.
+        if trackpadMoved, held.contains(where: { $0.touch === touch }) { hideTouchpad(animated: true) }
         swipedWord = nil
         log("trackpad end")
         // The cursor is somewhere new: suggest for the word it is in now.
