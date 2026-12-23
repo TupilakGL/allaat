@@ -215,6 +215,7 @@ public final class KeyboardPanel: UIView {
         hideAlternates()
         hideNumpad(animated: false)
         hideClipboard(animated: false)
+        hideEmojiDrawer(animated: false)
         rowsStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
         if plane == .emoji { return showEmoji() }
         rowsStack.isHidden = false
@@ -350,10 +351,81 @@ public final class KeyboardPanel: UIView {
     private func showEmoji() {
         rowsStack.isHidden = true
         hidePreview(animated: false)
-        if let v = emojiView { v.isHidden = false; v.reload(); return }
+        let v = emojiView ?? makeEmojiView()
+        v.isDrawer = false
+        v.layer.removeAllAnimations()                  // a drawer still sliding away
+        v.transform = .identity
+        v.isHidden = false
+        v.reload()
+    }
+
+    /// Holding the emoji key slides the emoji up from the bottom for one
+    /// pick, which types it and slides back down to the same keys. A tap
+    /// still opens the page that stays open.
+    private var emojiDrawerShown = false
+
+    private func armEmoji(_ k: HeldKey) {
+        k.longPress = Timer.scheduledTimer(withTimeInterval: 0.4, repeats: false) { [weak self, weak k] _ in
+            MainActor.assumeIsolated {
+                guard let self, let k, !k.committed else { return }
+                k.committed = true                   // the hold opens the drawer: no plane switch
+                k.button.isHighlighted = false
+                if self.hapticsEnabled { self.haptics.impactOccurred(); self.haptics.prepare() }
+                self.showEmojiDrawer()
+            }
+        }
+    }
+
+    private func showEmojiDrawer() {
+        guard !emojiDrawerShown, plane != .emoji else { return }
+        hideNumpad(animated: false)
+        hideClipboard(animated: false)
+        hidePreview(animated: false)
+        let v = emojiView ?? makeEmojiView()
+        v.isDrawer = true
+        v.isHidden = false
+        bringSubviewToFront(v)
+        layoutIfNeeded()
+        v.reload()
+        v.transform = CGAffineTransform(translationX: 0, y: v.bounds.height)   // start just below the keyboard
+        emojiDrawerShown = true
+        log("emoji drawer open")
+        UIView.animate(withDuration: 0.32, delay: 0, usingSpringWithDamping: 0.9,
+                       initialSpringVelocity: 0, options: [.allowUserInteraction]) {
+            v.transform = .identity
+        }
+        UIView.animate(withDuration: 0.16, delay: 0, options: [.allowUserInteraction]) {
+            self.rowsStack.alpha = 0
+        }
+    }
+
+    public func hideEmojiDrawer(animated: Bool) {
+        guard emojiDrawerShown, let v = emojiView else { return }
+        emojiDrawerShown = false
+        guard animated else {
+            v.layer.removeAllAnimations(); rowsStack.layer.removeAllAnimations()
+            v.transform = .identity; v.isHidden = true
+            rowsStack.alpha = 1
+            return
+        }
+        UIView.animate(withDuration: 0.22, delay: 0, options: [.curveEaseIn, .allowUserInteraction]) {
+            v.transform = CGAffineTransform(translationX: 0, y: v.bounds.height)
+        } completion: { _ in
+            // The page may have been opened meanwhile.
+            guard !self.emojiDrawerShown, self.plane != .emoji else { return }
+            v.isHidden = true
+            v.transform = .identity
+        }
+        UIView.animate(withDuration: 0.16, delay: 0.06, options: [.allowUserInteraction]) {
+            self.rowsStack.alpha = 1
+        }
+    }
+
+    private func makeEmojiView() -> EmojiView {
         let v = EmojiView()
         v.onInsert = { [weak self] e in
             guard let self else { return }
+            self.hideEmojiDrawer(animated: true)     // nothing when it is the page
             self.target?.insert(e)
             self.lastKeyWasSpace = false
             self.refresh(context: self.target?.contextBefore ?? "", applyAutoCap: true)
@@ -362,6 +434,7 @@ public final class KeyboardPanel: UIView {
         v.onLog = { [weak self] e in self?.log(e) }
         v.onLetters = { [weak self] in
             guard let self else { return }
+            if self.emojiDrawerShown { return self.hideEmojiDrawer(animated: true) }
             self.plane = .letters
             self.rebuildKeys()
         }
@@ -379,6 +452,7 @@ public final class KeyboardPanel: UIView {
             v.bottomAnchor.constraint(equalTo: bottomAnchor),
         ])
         emojiView = v
+        return v
     }
 
     // MARK: - clipboard
@@ -1239,6 +1313,7 @@ public final class KeyboardPanel: UIView {
     private func armLongPress(_ k: HeldKey) {
         if k.button.key.action == .space { return armTrackpad(k) }
         if k.button.key.action == .clipboard { return armClipboard(k) }
+        if k.button.key.action == .plane(.emoji) { return armEmoji(k) }
         if k.button.key.action == .plane(.numbers), plane == .letters, !numpadShown { return armNumpad(k) }
         if plane == .numberPad, case .character(let c) = k.button.key.action,
            c == numberPadDecimal || c == "0" { return armNumberOrder(k) }

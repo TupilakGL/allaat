@@ -71,6 +71,7 @@ final class KeyboardViewController: UIInputViewController {
             panel?.clipboard = nil
         }
         panel?.hideClipboard(animated: false) // start on the letters, not on old texts
+        panel?.hideEmojiDrawer(animated: false)
         panel?.fieldChanged()                 // possibly a different field than last time
         // iOS plays a keyboard's sounds only with Full Access; without it,
         // the system click (unless clicks are off).

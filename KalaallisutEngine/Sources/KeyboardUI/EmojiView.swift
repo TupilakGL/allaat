@@ -1,7 +1,8 @@
 #if canImport(UIKit)
 import UIKit
 
-/// The emoji panel, shown in place of the keys.
+/// The emoji panel, shown in place of the keys: as a page (a tap on the
+/// emoji key) or as a drawer for one pick (a hold).
 ///
 /// A third-party keyboard cannot open the system emoji keyboard — there is no
 /// API for it — so, like other keyboards, this one carries its own: a
@@ -51,6 +52,16 @@ final class EmojiView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
 
     private let grid: UICollectionView
     private let tabBar = UIStackView()
+    /// "ABC" on the page; an arrow down on the drawer, which returns to
+    /// whichever keys were there.
+    private let abc = UIButton(type: .system)
+    var isDrawer = false { didSet { if isDrawer != oldValue { updateFirstButton() } } }
+    private func updateFirstButton() {
+        abc.setTitle(isDrawer ? nil : "ABC", for: .normal)
+        abc.setImage(isDrawer ? UIImage(systemName: "chevron.down",
+                                        withConfiguration: UIImage.SymbolConfiguration(pointSize: 17, weight: .medium)) : nil,
+                     for: .normal)
+    }
     private var tabButtons: [UIButton] = []
     private var backspaceTimer: Timer?
 
@@ -88,8 +99,7 @@ final class EmojiView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         tabBar.translatesAutoresizingMaskIntoConstraints = false
         addSubview(tabBar)
 
-        let abc = UIButton(type: .system)
-        abc.setTitle("ABC", for: .normal)
+        updateFirstButton()
         abc.titleLabel?.font = .systemFont(ofSize: 15, weight: .medium)
         abc.tintColor = .label
         abc.addAction(UIAction { [weak self] _ in self?.onFeedback?(); self?.onLetters?() }, for: .touchUpInside)
@@ -220,6 +230,13 @@ final class EmojiView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         r.insert(e, at: 0)
         Self.recents = Array(r.prefix(Self.recentsMax))
     }
+
+    // Touches between the emoji end here: under the drawer the keys are still
+    // in place, and would type.
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {}
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {}
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {}
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {}
 
     // MARK: - skin tones
 
