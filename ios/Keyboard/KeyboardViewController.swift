@@ -22,9 +22,13 @@ final class KeyboardViewController: UIInputViewController {
     /// in landscape there (see KeyboardPanel.preferredHeight).
     private var heightConstraint: NSLayoutConstraint?
     private var proxyTarget: ProxyTarget?
-    private var predictor: Predictor?
+    /// The word data, loaded once and shared by all controllers: iOS makes a
+    /// new one each time the keyboard opens.
+    private static var predictor: Predictor?
     /// The AI ranking switch as it was when the predictor was loaded.
-    private var loadedAIRanking: Bool?
+    private static var loadedAIRanking: Bool?
+    /// The AI ranking switch as it was when this panel was built.
+    private var panelAIRanking: Bool?
     /// Words this user types, in the extension's own storage (no Full Access
     /// needed, never shared or sent). See PersonalLexicon.
     private lazy var lexicon = PersonalLexicon()
@@ -57,6 +61,15 @@ final class KeyboardViewController: UIInputViewController {
         (textDocumentProxy as? NSObject)?.value(forKey: "documentIdentifier") as? UUID
     }
 
+    /// iOS holds on to the outer view of a keyboard it has closed, with
+    /// everything in it. Left there, a whole keyboard piled up for each
+    /// opening until iOS ended the process for using too much memory.
+    deinit {
+        let left = [panel as UIView?, lockedView].compactMap { $0 }
+        let remove: @MainActor @Sendable () -> Void = { left.forEach { $0.removeFromSuperview() } }
+        if Thread.isMainThread { MainActor.assumeIsolated(remove) } else { DispatchQueue.main.async(execute: remove) }
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         _ = Self.watchBackground
@@ -78,8 +91,7 @@ final class KeyboardViewController: UIInputViewController {
             panel.removeFromSuperview(); self.panel = nil
         }
         // the AI ranking switch (test) picks other ranking files: reload
-        if let loaded = loadedAIRanking, loaded != KeyboardSettings.aiRanking {
-            predictor = nil
+        if let built = panelAIRanking, built != KeyboardSettings.aiRanking {
             panel?.removeFromSuperview(); panel = nil
         }
         refreshForEntitlement()
@@ -204,17 +216,19 @@ final class KeyboardViewController: UIInputViewController {
     }
 
     private func showKeyboard() {
-        if predictor == nil {
-            loadedAIRanking = KeyboardSettings.aiRanking
-            predictor = Self.loadPredictor()
+        let aiRanking = KeyboardSettings.aiRanking
+        if Self.predictor == nil || Self.loadedAIRanking != aiRanking {
+            Self.loadedAIRanking = aiRanking
+            Self.predictor = Self.loadPredictor()
         }
+        panelAIRanking = aiRanking
         let target = ProxyTarget(proxy: textDocumentProxy) { [weak self] in
             self?.advanceToNextInputMode()
         }
         target.dismissKeyboard = { [weak self] in self?.dismissKeyboard() }
         proxyTarget = target
 
-        let panel = KeyboardPanel(predictor: predictor, target: target,
+        let panel = KeyboardPanel(predictor: Self.predictor, target: target,
                                   showsNextKeyboardKey: needsInputModeSwitchKey,
                                   theme: Self.wantedTheme)
         panel.clipboardTexts = ClipboardTexts(
