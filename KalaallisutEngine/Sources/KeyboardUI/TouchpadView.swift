@@ -27,6 +27,7 @@ final class TouchpadView: UIView {
         switch theme {
         case .ios:           pad.backgroundColor = KeyboardColors.iosKey
         case .iosGlass:      pad.backgroundColor = KeyboardColors.iosGlassKey
+        case .classic:       pad.backgroundColor = KeyboardColors.classicKey
         case .glow:          pad.backgroundColor = KeyboardColors.glowKey
         case .erfalasorput:  pad.backgroundColor = KeyboardColors.flagKey
         default:             pad.backgroundColor = KeyboardColors.key

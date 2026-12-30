@@ -54,7 +54,7 @@ final class PreviewController: UIViewController, UITextViewDelegate {
         let predictor = Self.loadPredictor()
         let t = TextViewTarget(textView: textView)
         target = t
-        // `-theme ios|iosglass|glass|flat|keycaps|deepkeycaps|glow|erfalasorput` overrides the setting, for comparing.
+        // `-theme ios|iosglass|glass|flat|keycaps|deepkeycaps|classic|glow|erfalasorput` overrides the setting, for comparing.
         var themeName = KeyboardSettings.activeTheme()
         if let i = CommandLine.arguments.firstIndex(of: "-theme"), i + 1 < CommandLine.arguments.count {
             themeName = CommandLine.arguments[i + 1]

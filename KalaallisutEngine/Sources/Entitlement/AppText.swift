@@ -221,6 +221,7 @@ public enum AppText {
         "look.theme.flat": "Flat",
         "look.theme.keycaps": "Keycaps",
         "look.theme.deepkeycaps": "Deep Keycaps",
+        "look.theme.classic": "Classic",
         "look.theme.glow": "Glow",
         "look.theme.erfalasorput": "Erfalasorput",
         "look.theme.erfalasorput.detail": "Greenland's flag behind the keys.",

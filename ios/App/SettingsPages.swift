@@ -88,7 +88,7 @@ struct LookAndSoundSettings: View {
     // texts: look.theme.<tag>(.detail), look.sound.<tag>(.detail)
     private let themes: [(tag: String, hasNote: Bool)] = [
         ("ios", true), ("iosglass", true), ("glass", false), ("flat", false),
-        ("keycaps", false), ("deepkeycaps", false), ("glow", true), ("erfalasorput", true),
+        ("keycaps", false), ("deepkeycaps", false), ("classic", false), ("glow", true), ("erfalasorput", true),
     ]
     private let sounds = ["system", "new", "soft", "off"]
 

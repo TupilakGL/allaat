@@ -30,8 +30,8 @@ public final class KeyButton: UIControl {
 
     private var isSpecial: Bool { !key.isCharacter && key.action != .space }
     private let theme: KeyTheme
-    /// Either iOS 27 theme: system symbols, solid-looking keys, no shrink.
-    private var isIOS: Bool { theme == .ios || theme == .iosGlass || theme == .glow || theme == .erfalasorput }
+    /// The iOS 27 themes and those built on them: system symbols, solid-looking keys, no shrink.
+    private var isIOS: Bool { theme == .ios || theme == .iosGlass || theme == .glow || theme == .erfalasorput || theme == .classic }
     /// Solid iOS 27 keys (the iOS 27 and Glow themes).
     private var isSolidIOS: Bool { theme == .ios || theme == .glow }
     /// The Glow theme's light: a coloured rim and halo over the key face.
@@ -53,6 +53,8 @@ public final class KeyButton: UIControl {
             v.layer.cornerCurve = .continuous
             if self.theme == .erfalasorput { v.layer.borderWidth = 1.5 }
             bg = v
+        } else if self.theme == .classic {
+            bg = ClassicFace()
         } else if self.theme == .keycaps || self.theme == .deepKeycaps {
             let face = KeycapFace(depth: self.theme == .deepKeycaps ? KeycapFace.deepDepth : KeycapFace.depth)
             face.accent = key.action == .return
@@ -258,6 +260,12 @@ public final class KeyButton: UIControl {
             return
         }
         if theme == .glow { bg.backgroundColor = KeyboardColors.glowKey; return }
+        if theme == .classic {
+            bg.backgroundColor = isSpecial ? KeyboardColors.classicSpecialKey : KeyboardColors.classicKey
+            bg.layer.shadowColor = (isSpecial ? KeyboardColors.classicSpecialEdge : KeyboardColors.classicEdge)
+                .resolvedColor(with: traitCollection).cgColor
+            return
+        }
         if theme == .erfalasorput {
             bg.backgroundColor = isSpecial ? KeyboardColors.flagSpecialKey : KeyboardColors.flagKey
             bg.layer.borderColor = (isSpecial ? UIColor.white : KeyboardColors.flagDarkRed).cgColor
@@ -344,6 +352,10 @@ public final class KeyButton: UIControl {
                         ? CGAffineTransform(translationX: 0, y: face.depth) : .identity
                 } else if self.theme == .glow {
                     // the key keeps its colour: the glow is the press
+                } else if self.theme == .classic {
+                    self.bg.backgroundColor = self.isSpecial
+                        ? (self.isHighlighted ? KeyboardColors.classicPressedSpecialKey : KeyboardColors.classicSpecialKey)
+                        : (self.isHighlighted ? KeyboardColors.classicPressedKey : KeyboardColors.classicKey)
                 } else if self.theme == .erfalasorput {
                     self.bg.backgroundColor = self.isSpecial
                         ? (self.isHighlighted ? KeyboardColors.flagPressedSpecialKey : KeyboardColors.flagSpecialKey)
@@ -361,6 +373,27 @@ public final class KeyButton: UIControl {
                 }
             }
         }
+    }
+}
+
+/// The Classic key face: one solid colour standing on a crisp 2-point edge.
+final class ClassicFace: UIView {
+    private static let radius: CGFloat = 7
+
+    init() {
+        super.init(frame: .zero)
+        layer.cornerRadius = Self.radius
+        layer.cornerCurve = .continuous
+        layer.shadowOpacity = 1
+        layer.shadowRadius = 0
+        layer.shadowOffset = CGSize(width: 0, height: 2)
+    }
+    required init?(coder: NSCoder) { fatalError("not used") }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        // spares Core Animation deriving the shape offscreen each frame
+        layer.shadowPath = UIBezierPath(roundedRect: bounds, cornerRadius: Self.radius).cgPath
     }
 }
 

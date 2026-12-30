@@ -77,6 +77,7 @@ look.theme.glass = Glass
 look.theme.flat = Flat
 look.theme.keycaps = Keycaps
 look.theme.deepkeycaps = Deep Keycaps
+look.theme.classic = Classic
 look.theme.glow = Glow
 look.theme.glow.detail = Keys light up in colour as you type.
 look.theme.erfalasorput = Erfalasorput

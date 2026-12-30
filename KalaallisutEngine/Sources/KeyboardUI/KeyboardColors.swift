@@ -26,6 +26,9 @@ public enum KeyTheme: String, CaseIterable, Sendable {
     /// FlagBackground). Every key has an outline so it stands out on both
     /// the white and the red half. Also worn on 21 June (National Day).
     case erfalasorput
+    /// Cool grey with white keys on a crisp edge, function keys a darker
+    /// grey: the classic phone keyboard (see ClassicFace).
+    case classic
 }
 
 /// The keyboard's colours, in one place.
@@ -77,6 +80,21 @@ enum KeyboardColors {
     static let flagPressedKey = rgb(247, 193, 201)
     static let flagSpecialKey = rgb(122, 10, 28).withAlphaComponent(0.85)
     static let flagPressedSpecialKey = rgb(79, 6, 18)
+
+    // Classic: measured from the user's pictures (light); the dark side keeps
+    // the same steps between background, keys and function keys.
+    static let classicTop = dynamic(light: rgb(225, 230, 234), dark: rgb(38, 40, 44))
+    static let classicBottom = dynamic(light: rgb(207, 212, 214), dark: rgb(28, 30, 33))
+    static let classicKey = dynamic(light: rgb(254, 254, 254), dark: rgb(92, 95, 101))
+    static let classicSpecialKey = dynamic(light: rgb(190, 195, 202), dark: rgb(60, 63, 69))
+    static let classicPressedKey = dynamic(light: rgb(210, 215, 220), dark: rgb(122, 126, 133))
+    static let classicPressedSpecialKey = dynamic(light: rgb(164, 170, 178), dark: rgb(84, 88, 95))
+    static let classicEdge = dynamic(light: rgb(163, 168, 172), dark: rgb(14, 15, 17))
+    static let classicSpecialEdge = dynamic(light: rgb(137, 142, 147), dark: rgb(14, 15, 17))
+    // its delete slider
+    static let classicBlue = rgb(18, 102, 249)
+    static let classicTrack = dynamic(light: rgb(191, 200, 204), dark: rgb(60, 63, 69))
+    static let classicTrail = dynamic(light: rgb(188, 215, 250), dark: rgb(38, 66, 112))
 
     /// The Glow theme's colours: one is picked for each press.
     static let glowColors: [UIColor] = [

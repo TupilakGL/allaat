@@ -95,8 +95,13 @@ public final class KeyboardPanel: UIView {
             flag.autoresizingMask = [.flexibleWidth, .flexibleHeight]
             addSubview(flag)
         } else if theme != .iosGlass {
-            let bg = FadedBackground(color: theme == .glow ? KeyboardColors.glowBackground
-                                     : theme == .ios ? KeyboardColors.iosBackground : KeyboardColors.background)
+            let bg: FadedBackground
+            switch theme {
+            case .glow:    bg = FadedBackground(color: KeyboardColors.glowBackground)
+            case .ios:     bg = FadedBackground(color: KeyboardColors.iosBackground)
+            case .classic: bg = FadedBackground(color: KeyboardColors.classicTop, bottom: KeyboardColors.classicBottom)
+            default:       bg = FadedBackground(color: KeyboardColors.background)
+            }
             bg.isUserInteractionEnabled = false
             bg.frame = bounds
             bg.autoresizingMask = [.flexibleWidth, .flexibleHeight]
@@ -147,6 +152,12 @@ public final class KeyboardPanel: UIView {
         }
     }
 
+    /// The themes whose keys stay a little further from the edges, as the
+    /// system keyboard's do.
+    private var insetsKeys: Bool {
+        [.ios, .iosGlass, .glow, .erfalasorput, .classic].contains(theme)
+    }
+
     private func build() {
         suggestionBar.onPick = { [weak self] s in self?.accept(s) }
         suggestionBar.isUserInteractionEnabled = false   // the panel handles its touches too
@@ -178,8 +189,8 @@ public final class KeyboardPanel: UIView {
 
             rowsStack.topAnchor.constraint(equalTo: suggestionBar.bottomAnchor),
             // the system keyboard keeps its keys a little further from the edges
-            rowsStack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: theme == .ios || theme == .iosGlass || theme == .glow || theme == .erfalasorput ? 3 : 0),
-            rowsStack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: theme == .ios || theme == .iosGlass || theme == .glow || theme == .erfalasorput ? -3 : 0),
+            rowsStack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: insetsKeys ? 3 : 0),
+            rowsStack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: insetsKeys ? -3 : 0),
             rowsStack.bottomAnchor.constraint(equalTo: bottomAnchor),
         ])
     }
@@ -210,6 +221,7 @@ public final class KeyboardPanel: UIView {
     }
 
     private func rebuildKeys() {
+        endDeleteSlide()
         for h in held { h.key.longPress?.invalidate() }
         held.removeAll()
         hideAlternates()
@@ -816,6 +828,7 @@ public final class KeyboardPanel: UIView {
     }
 
     private func handleBegan(_ touches: Set<UITouch>) {
+        guard deleteSlide?.sliding != true else { return }   // one finger is deleting
         for t in touches {
             let p = t.location(in: self)
             // Rollover: a new touch going down commits any character key still
@@ -891,6 +904,7 @@ public final class KeyboardPanel: UIView {
                 if swipe?.active == true { continue }
             }
             if trackpad?.touch === t { trackCursor(t); continue }
+            if deleteSlide?.touch === t { trackDelete(t); continue }
             guard let i = held.firstIndex(where: { $0.touch === t }), !held[i].key.committed else { continue }
             let p = t.location(in: self)
             if held[i].key.alternate != nil { trackAlternates(held[i].key, at: p); continue }
@@ -966,6 +980,7 @@ public final class KeyboardPanel: UIView {
             let k = held.remove(at: i).key
             if k.button.key.action == .backspace {
                 backspaceTimer?.invalidate(); backspaceTimer = nil
+                endDeleteSlide()
             }
             settle(k)
         }
@@ -1099,6 +1114,162 @@ public final class KeyboardPanel: UIView {
         if numpad != nil { placeNumpad() }
         if clipboardView != nil { placeClipboard() }
         if touchpad != nil { placeTouchpad() }
+    }
+
+    // MARK: - delete slider
+
+    /// Holding delete turns its row into a slider (see DeleteSlider). Held
+    /// still, it goes on deleting letter by letter; slid to the left it
+    /// deletes a word at a time, and slid back it puts them back, up to the
+    /// text as it was when the key went down. A keyboard cannot cross words
+    /// out in the app's own text, so the strip shows them crossed out.
+    private struct DeleteSlide {
+        let touch: UITouch
+        /// The text before the cursor at the start, and how much of its end
+        /// is deleted now. Kept here: apps report changes only a moment later.
+        let text: [Character]
+        var deleted: Int
+        let stops: [Int]
+        var sliding = false
+        /// Where the finger was at the start, and the words gone when the
+        /// slide began.
+        let anchorX: CGFloat
+        var base = 0, step = 0
+        /// The furthest stop the finger can reach, and its travel per word.
+        let last: Int
+        let stepWidth: CGFloat
+        /// The delete key's centre, where the knob starts.
+        let keyX: CGFloat
+        let row: UIView
+    }
+    private var deleteSlide: DeleteSlide?
+    private var deleteSlider: DeleteSlider?
+    /// The end of the text while sliding, what is deleted crossed out.
+    private let deletedLabel = UILabel()
+
+    private func beginDeleteSlide(textAtPress: String) {
+        guard let h = held.first(where: { $0.key.button.key.action == .backspace }),
+              let row = h.key.button.superview else { return }
+        let now = target?.contextBefore ?? ""
+        // The press has deleted a letter, or a selection, or a swiped word.
+        let text = Array(textAtPress.hasPrefix(now) ? textAtPress : now)
+        let stops = DeleteSteps.stops(in: text)
+        guard !now.isEmpty, stops.count > 1 else { return }
+
+        // The key's row; not across what else is in it on the slide-in pad.
+        let frame = row.convert(row.bounds, to: self)
+        let key = h.key.button.convert(h.key.button.bounds, to: self)
+        let room = key.midX - frame.minX - key.width / 2
+        let step = min(max(room / CGFloat(stops.count - 1), 16), 72)
+        let last = min(stops.count - 1, Int(room / step + 0.01))
+        guard last > 0 else { return }
+        let s = DeleteSlide(touch: h.touch, text: text, deleted: text.count - now.count, stops: stops,
+                            anchorX: h.touch.location(in: self).x, last: last, stepWidth: step,
+                            keyX: key.midX - frame.minX, row: row)
+        deleteSlide = s
+
+        let v = deleteSlider ?? {
+            let v = DeleteSlider(theme: theme)
+            v.alpha = 0
+            addSubview(v)
+            deleteSlider = v
+            deletedLabel.alpha = 0
+            deletedLabel.textAlignment = .center
+            deletedLabel.lineBreakMode = .byTruncatingHead
+            addSubview(deletedLabel)
+            return v
+        }()
+        v.frame = frame
+        bringSubviewToFront(v)
+        v.prepare(key: key.offsetBy(dx: -frame.minX, dy: -frame.minY), step: step, words: last,
+                  sentences: Set((1...last).filter { DeleteSteps.endsSentence(text, deleting: stops[$0]) }))
+        deletedLabel.frame = suggestionBar.frame.insetBy(dx: 12, dy: 0)
+        showDeleted(s)
+        UIView.animate(withDuration: 0.15, delay: 0, options: [.allowUserInteraction, .beginFromCurrentState]) {
+            v.alpha = 1
+            row.alpha = 0
+            self.deletedLabel.alpha = 1
+            self.suggestionBar.alpha = 0
+        }
+        if hapticsEnabled { haptics.impactOccurred(); haptics.prepare() }
+        log("delete slider")
+    }
+
+    /// Held still: letter by letter, as before.
+    private func repeatDelete() {
+        guard deleteSlide?.sliding != true else { return }
+        deleteBackward()
+        guard var s = deleteSlide else { return }
+        guard s.deleted < s.text.count else { return endDeleteSlide() }   // past the text it knows
+        s.deleted += 1
+        deleteSlide = s
+        showDeleted(s)
+    }
+
+    private func trackDelete(_ t: UITouch) {
+        guard var s = deleteSlide else { return }
+        let dx = s.anchorX - t.location(in: self).x
+        if !s.sliding {
+            guard abs(dx) > 8 else { return }
+            s.sliding = true
+            // Go on from the word the deleting has reached; the letters gone
+            // from the next one come back.
+            s.base = min(s.stops.lastIndex { $0 <= s.deleted } ?? 0, s.last)
+            s.step = -1
+        }
+        deleteSlider?.moveKnob(to: s.keyX - min(dx, CGFloat(s.last - s.base) * s.stepWidth))
+        // To the right there is little room beside the key: the words
+        // already gone share it.
+        let width = dx >= 0 ? s.stepWidth
+            : min(s.stepWidth, max(bounds.width - 6 - s.anchorX, 12) / CGFloat(max(s.base, 1)))
+        let step = min(max(s.base + Int((dx / width).rounded()), 0), s.last)
+        guard step != s.step else { deleteSlide = s; return }
+        s.step = step
+        let want = s.stops[step]
+        if want > s.deleted {
+            for _ in 0..<(want - s.deleted) { target?.deleteBackward() }
+        } else if want < s.deleted {
+            let n = s.text.count
+            target?.insert(String(s.text[(n - s.deleted)..<(n - want)]))
+        }
+        s.deleted = want
+        deleteSlide = s
+        // Known already: the app's own report of it needs no new suggestions.
+        lastContext = String(s.text.dropLast(want))
+        showDeleted(s)
+        if hapticsEnabled {
+            haptics.impactOccurred(intensity: DeleteSteps.endsSentence(s.text, deleting: want) ? 1 : 0.5)
+            haptics.prepare()
+        }
+    }
+
+    private func showDeleted(_ s: DeleteSlide) {
+        func line(_ c: some Sequence<Character>) -> String { String(c.map { $0.isNewline ? " " : $0 }) }
+        let font = UIFont.systemFont(ofSize: 17)
+        let out = NSMutableAttributedString(string: line(s.text.dropLast(s.deleted).suffix(60)),
+                                            attributes: [.font: font, .foregroundColor: UIColor.label])
+        out.append(NSAttributedString(string: line(s.text.suffix(s.deleted)), attributes: [
+            .font: font, .foregroundColor: UIColor.secondaryLabel,
+            .strikethroughStyle: NSUnderlineStyle.single.rawValue, .strikethroughColor: UIColor.systemRed]))
+        deletedLabel.attributedText = out
+        deletedLabel.lineBreakMode = .byTruncatingHead
+        deletedLabel.textAlignment = .center
+    }
+
+    private func endDeleteSlide() {
+        guard let s = deleteSlide else { return }
+        deleteSlide = nil
+        UIView.animate(withDuration: 0.15, delay: 0, options: [.allowUserInteraction, .beginFromCurrentState]) {
+            self.deleteSlider?.alpha = 0
+            s.row.alpha = 1
+            self.deletedLabel.alpha = 0
+            self.suggestionBar.alpha = 1
+        }
+        guard s.sliding else { return }
+        log("delete slider end")
+        lastKeyWasSpace = false
+        lastContext = nil
+        refresh(context: String(s.text.dropLast(s.deleted)), applyAutoCap: true)
     }
 
     // MARK: - space-bar trackpad
@@ -1519,6 +1690,7 @@ public final class KeyboardPanel: UIView {
         b.isHighlighted = true
         showPreview(for: b)
         if b.key.action == .backspace {
+            let before = lastContext ?? target?.contextBefore ?? ""
             if let w = swiped, let ctx = target?.contextBefore, ctx.hasSuffix(w) {
                 for _ in 0..<w.count { target?.deleteBackward() }
                 refresh(context: target?.contextBefore ?? "", applyAutoCap: true)
@@ -1528,8 +1700,9 @@ public final class KeyboardPanel: UIView {
             // Hold to repeat, as the system keyboard does.
             backspaceTimer?.invalidate()
             backspaceTimer = Timer.scheduledTimer(withTimeInterval: 0.35, repeats: false) { [weak self] _ in
+                self?.beginDeleteSlide(textAtPress: before)
                 self?.backspaceTimer = Timer.scheduledTimer(withTimeInterval: 0.09, repeats: true) { [weak self] _ in
-                    self?.deleteBackward()
+                    self?.repeatDelete()
                 }
             }
         }
@@ -1868,10 +2041,12 @@ private final class FadedBackground: UIView {
     static let fade: CGFloat = 24
     override class var layerClass: AnyClass { CAGradientLayer.self }
     private var gradient: CAGradientLayer { layer as! CAGradientLayer }
-    private let color: UIColor
+    private let color: UIColor, bottom: UIColor
 
-    init(color: UIColor) {
+    /// `bottom`: the colour it shades into, if not the same all over.
+    init(color: UIColor, bottom: UIColor? = nil) {
         self.color = color
+        self.bottom = bottom ?? color
         super.init(frame: .zero)
         applyColors()
         registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (self: FadedBackground, _: UITraitCollection) in
@@ -1882,7 +2057,8 @@ private final class FadedBackground: UIView {
 
     private func applyColors() {
         let c = color.resolvedColor(with: traitCollection)
-        gradient.colors = [c.withAlphaComponent(0).cgColor, c.cgColor, c.cgColor]
+        gradient.colors = [c.withAlphaComponent(0).cgColor, c.cgColor,
+                           bottom.resolvedColor(with: traitCollection).cgColor]
     }
 
     override func layoutSubviews() {

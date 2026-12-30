@@ -147,6 +147,7 @@ final class ClipboardView: UIView, UICollectionViewDataSource, UICollectionViewD
     private var cardColor: UIColor {
         switch theme {
         case .glow: return KeyboardColors.glowKey
+        case .classic: return KeyboardColors.classicKey
         case .erfalasorput: return KeyboardColors.flagKey
         case .iosGlass: return KeyboardColors.iosGlassKey
         case .ios: return KeyboardColors.iosKey
