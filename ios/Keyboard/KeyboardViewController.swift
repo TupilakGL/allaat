@@ -34,11 +34,12 @@ final class KeyboardViewController: UIInputViewController {
 
     /// Did the globe key bring the keyboard up? Shared by all controllers:
     /// iOS makes a new one each time, in the same process.
-    private static let leftForAnotherKey = "allaat.leftForAnotherKeyboard"
-    private static var arrival = ArrivalTracker(leftForAnother: UserDefaults.standard.bool(forKey: leftForAnotherKey)) {
+    private static let leftFieldKey = "allaat.leftField"
+    private static var arrival = ArrivalTracker(
+        leftField: UserDefaults.standard.string(forKey: leftFieldKey).flatMap(UUID.init)) {
         didSet {
-            guard arrival.leftForAnother != oldValue.leftForAnother else { return }
-            UserDefaults.standard.set(arrival.leftForAnother, forKey: leftForAnotherKey)
+            guard arrival.leftField != oldValue.leftField else { return }
+            UserDefaults.standard.set(arrival.leftField?.uuidString, forKey: leftFieldKey)
         }
     }
     private static var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
@@ -69,7 +70,7 @@ final class KeyboardViewController: UIInputViewController {
     /// is cheap — one boolean read from the shared App Group.
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        Self.arrival.appeared(field: fieldID, at: Self.now)
+        Self.arrival.appeared(field: fieldID)
         // Settings are changed in the app while this process stays alive, so
         // re-read them on every appearance; the theme is baked into the key
         // views, so a change there means building a fresh panel.
@@ -292,6 +293,7 @@ final class KeyboardViewController: UIInputViewController {
 
     override func textDidChange(_ textInput: UITextInput?) {
         super.textDidChange(textInput)
+        if Self.arrival.leftField != nil, fieldID == nil { Self.arrival.fieldGone() }
         panel?.updateSuggestions()
     }
 

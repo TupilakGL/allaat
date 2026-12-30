@@ -6,59 +6,64 @@ final class ArrivalTrackerTests: XCTestCase {
 
     func testOpensDirectly() {
         var t = ArrivalTracker()
-        t.appeared(field: a, at: 0); XCTAssertFalse(t.switchedTo)
+        t.appeared(field: a); XCTAssertFalse(t.switchedTo)
         t.disappeared(field: nil, at: 5); t.disappeared(field: nil, at: 5.4)
-        t.appeared(field: b, at: 20); XCTAssertFalse(t.switchedTo)
+        t.appeared(field: b); XCTAssertFalse(t.switchedTo)
     }
 
     func testSwitchAwayAndBack() {
         var t = ArrivalTracker()
-        t.appeared(field: a, at: 0)
-        t.disappeared(field: a, at: 5); XCTAssertTrue(t.leftForAnother)
-        t.appeared(field: a, at: 9); XCTAssertTrue(t.switchedTo)
+        t.appeared(field: a)
+        for _ in 0..<2 {
+            t.disappeared(field: a, at: 5)
+            t.appeared(field: a); XCTAssertTrue(t.switchedTo)
+        }
         // closed, then opened again: directly
         t.disappeared(field: nil, at: 12)
-        t.appeared(field: b, at: 30); XCTAssertFalse(t.switchedTo)
+        t.appeared(field: b); XCTAssertFalse(t.switchedTo)
     }
 
-    /// Left for Apple's keyboard, process ended, switched back in another app.
+    /// iOS ended the process while the other keyboard was up.
     func testRemembersAcrossProcesses() {
         var t = ArrivalTracker()
-        t.appeared(field: a, at: 0); t.disappeared(field: a, at: 5)
-        var later = ArrivalTracker(leftForAnother: t.leftForAnother)
-        later.appeared(field: b, at: 1); XCTAssertTrue(later.switchedTo)
+        t.appeared(field: a); t.disappeared(field: a, at: 5)
+        var later = ArrivalTracker(leftField: t.leftField)
+        later.appeared(field: a); XCTAssertTrue(later.switchedTo)
+    }
+
+    /// Left for another keyboard, then opened in another chat or app: iOS may
+    /// open ours directly there, so not certain, so the full strip.
+    func testAnotherFieldIsNotCertain() {
+        var t = ArrivalTracker()
+        t.appeared(field: a); t.disappeared(field: a, at: 5)
+        t.appeared(field: b); XCTAssertFalse(t.switchedTo)
+    }
+
+    /// The field is still there on the first call and gone after it.
+    func testFieldGoneAfterwards() {
+        for second in [true, false] {
+            var t = ArrivalTracker()
+            t.appeared(field: a); t.disappeared(field: a, at: 5)
+            if second { t.disappeared(field: nil, at: 5.4) } else { t.fieldGone() }
+            t.appeared(field: a); XCTAssertFalse(t.switchedTo)
+        }
+    }
+
+    func testNoFieldIsNeverASwitch() {
+        var t = ArrivalTracker()
+        t.appeared(field: nil); XCTAssertFalse(t.switchedTo)
+        t.disappeared(field: nil, at: 3)
+        t.appeared(field: nil); XCTAssertFalse(t.switchedTo)
     }
 
     func testHomeScreenIsNotASwitch() {
         for noticeFirst in [true, false] {
             var t = ArrivalTracker()
-            t.appeared(field: a, at: 0)
+            t.appeared(field: a)
             if noticeFirst { t.appLeft(at: 5); t.disappeared(field: a, at: 5.1) }
             else { t.disappeared(field: a, at: 5); t.appLeft(at: 5.1) }
-            XCTAssertFalse(t.leftForAnother)
-            t.appeared(field: b, at: 60); XCTAssertFalse(t.switchedTo)
+            XCTAssertNil(t.leftField)
+            t.appeared(field: a); XCTAssertFalse(t.switchedTo)
         }
-    }
-
-    func testBackFromHomeKeepsTheHeight() {
-        var t = ArrivalTracker()
-        t.appeared(field: a, at: 0); t.disappeared(field: a, at: 3)
-        t.appeared(field: a, at: 6); XCTAssertTrue(t.switchedTo)
-        t.disappeared(field: a, at: 9); t.appLeft(at: 9.2)
-        t.appeared(field: a, at: 60); XCTAssertTrue(t.switchedTo)
-    }
-
-    func testNextFieldKeepsTheHeight() {
-        var t = ArrivalTracker(leftForAnother: true)
-        t.appeared(field: a, at: 0)
-        t.disappeared(field: nil, at: 5)
-        t.appeared(field: b, at: 5.2); XCTAssertTrue(t.switchedTo)
-    }
-
-    /// Leaving the app later, from the other keyboard, changes nothing.
-    func testAppLeftFromTheOtherKeyboard() {
-        var t = ArrivalTracker()
-        t.appeared(field: a, at: 0); t.disappeared(field: a, at: 5)
-        t.appLeft(at: 40); XCTAssertTrue(t.leftForAnother)
     }
 }
