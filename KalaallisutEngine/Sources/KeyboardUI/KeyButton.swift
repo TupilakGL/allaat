@@ -39,6 +39,12 @@ public final class KeyButton: UIControl {
     /// Either keycap theme: keys that sink rather than shrink.
     private var isKeycaps: Bool { theme == .keycaps || theme == .deepKeycaps }
 
+    /// The gap between keys: how far the face sits inside the control
+    /// (see KeyMetrics).
+    var faceInset = CGSize(width: 3, height: 5) {
+        didSet { if faceInset != oldValue { setNeedsLayout() } }
+    }
+
     public init(key: Key, theme: KeyTheme = .glass) {
         self.key = key
         if #unavailable(iOS 26.0), theme == .glass { self.theme = .flat } else { self.theme = theme }
@@ -99,7 +105,7 @@ public final class KeyButton: UIControl {
         super.layoutSubviews()
         // A small inset gives the visual gap between keys while the control
         // itself stays large, so near-misses still register.
-        bg.frame = bounds.insetBy(dx: 3, dy: 5)
+        bg.frame = bounds.insetBy(dx: faceInset.width, dy: faceInset.height)
         // the large iPad return key runs down over the gap left in the row below
         if key.spansTwoRows { bg.frame.size.height += bounds.height }
         glow?.frame = bg.frame

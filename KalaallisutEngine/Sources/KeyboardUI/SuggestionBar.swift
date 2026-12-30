@@ -93,8 +93,8 @@ public final class SuggestionBar: UIView {
         NSLayoutConstraint.activate([
             line.widthAnchor.constraint(equalToConstant: 1),
             line.centerXAnchor.constraint(equalTo: b.leadingAnchor, constant: -Self.gutter / 2),
-            line.topAnchor.constraint(equalTo: b.topAnchor, constant: 9),
-            line.bottomAnchor.constraint(equalTo: b.bottomAnchor, constant: -9),
+            line.centerYAnchor.constraint(equalTo: b.centerYAnchor),
+            line.heightAnchor.constraint(equalToConstant: 24),
         ])
     }
 

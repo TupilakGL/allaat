@@ -14,7 +14,7 @@ final class DeleteSlider: UIView {
     private let markColor = UIColor.secondaryLabel.withAlphaComponent(0.45)
     private let trailMarkColor: UIColor
     /// How the key faces sit in the key grid.
-    private static let inset = CGSize(width: 3, height: 5)
+    var inset = CGSize(width: 3, height: 5)
 
     init(theme: KeyTheme) {
         let color: UIColor, trackColor: UIColor, trailColor: UIColor
@@ -57,8 +57,8 @@ final class DeleteSlider: UIView {
     /// knob starts; `step`: the way from word to word; `sentences`: the words
     /// (counted from the end) that leave whole sentences, marked longest.
     func prepare(key: CGRect, step: CGFloat, words: Int, sentences: Set<Int>) {
-        track.frame = bounds.insetBy(dx: Self.inset.width, dy: Self.inset.height)
-        knob.bounds = CGRect(origin: .zero, size: key.insetBy(dx: Self.inset.width, dy: Self.inset.height).size)
+        track.frame = bounds.insetBy(dx: inset.width, dy: inset.height)
+        knob.bounds = CGRect(origin: .zero, size: key.insetBy(dx: inset.width, dy: inset.height).size)
         icon.frame = knob.bounds
         marks.forEach { $0.view.removeFromSuperview() }
         marks = []

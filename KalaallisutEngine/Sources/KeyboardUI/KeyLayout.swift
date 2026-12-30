@@ -120,6 +120,18 @@ public enum Layout {
         return rows.dropLast() + [row]
     }
 
+    /// iPhones where iOS draws the globe below the keyboard: 123, emoji and
+    /// return as wide as on the system keyboard, so they stay put when
+    /// switching; the clipboard key takes its room from the space bar.
+    static func withSystemBottomRow(_ rows: [[Key]]) -> [[Key]] {
+        guard var row = rows.last,
+              let space = row.firstIndex(where: { $0.action == .space }),
+              let ret = row.firstIndex(where: { $0.action == .return }) else { return rows }
+        row[ret].width = 2.5
+        row[space].width = row.contains { $0.action == .clipboard } ? 3.75 : 5
+        return rows.dropLast() + [row]
+    }
+
     /// Long-press letters, keyed by the lowercase base letter: the ones
     /// Apple's own keyboard offers, in Apple's order — except that å, æ
     /// (on a) and ø (on o) come first, where Allaat has always had them.
@@ -162,26 +174,30 @@ public enum Layout {
         s.map { Key(action: .character(String($0)), alternates: extras(String($0))) }
     }
 
+    private static let sliver = Key(action: .gap, width: 0.2)
+
     static let letters: [[Key]] = [
         chars("qwertyuiop"),
         [Key(action: .gap, width: 0.5)] + chars("asdfghjkl") + [Key(action: .gap, width: 0.5)],
-        [Key(action: .shift, width: 1.5)] + chars("zxcvbnm") + [Key(action: .backspace, width: 1.5)],
+        // shift and delete 1.3 keys wide with a little room beside them, as
+        // on the system keyboard; touches in that room go to the nearest key
+        [Key(action: .shift, width: 1.3), sliver] + chars("zxcvbnm") + [sliver, Key(action: .backspace, width: 1.3)],
         bottomRow(plane: .numbers),
     ]
 
     static let numbers: [[Key]] = [
         chars("1234567890"),
         chars("-/:;()") + [key("kr"), key("&"), key("@"), key("\"")],
-        [Key(action: .plane(.symbols), width: 1.5)] + chars(".,?!'") +
-            [Key(action: .backspace, width: 1.5)],
+        [Key(action: .plane(.symbols), width: 1.3), sliver] + chars(".,?!'").map { $0.withWidth(1.4) } +
+            [sliver, Key(action: .backspace, width: 1.3)],
         bottomRow(plane: .letters),
     ]
 
     static let symbols: [[Key]] = [
         chars("[]{}#%^*+="),
         chars("_\\|~<>") + [key("€"), key("$"), key("£"), key("·")],
-        [Key(action: .plane(.numbers), width: 1.5)] + chars(".,?!'") +
-            [Key(action: .backspace, width: 1.5)],
+        [Key(action: .plane(.numbers), width: 1.3), sliver] + chars(".,?!'").map { $0.withWidth(1.4) } +
+            [sliver, Key(action: .backspace, width: 1.3)],
         bottomRow(plane: .letters),
     ]
 

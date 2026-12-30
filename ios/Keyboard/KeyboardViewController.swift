@@ -229,8 +229,8 @@ final class KeyboardViewController: UIInputViewController {
 
     private var preferredHeight: CGFloat {
         let screen = view.window?.windowScene?.screen.bounds ?? view.bounds
-        return KeyboardPanel.preferredHeight(for: KeyboardPanel.style(for: view.traitCollection),
-                                             landscape: screen.width > screen.height,
+        return KeyboardPanel.preferredHeight(for: view.traitCollection, screen: screen.size,
+                                             globe: needsInputModeSwitchKey,
                                              numberRow: KeyboardSettings.numberRow)
     }
 

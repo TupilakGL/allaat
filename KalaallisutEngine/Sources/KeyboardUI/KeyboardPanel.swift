@@ -140,16 +140,43 @@ public final class KeyboardPanel: UIView {
         return min(s.width, s.height) >= 1000 ? .padLarge : .pad
     }
 
-    /// The keyboard's height: the 44 pt suggestion strip plus four key rows
-    /// (five with the number row). iPad keys are taller, and taller still in
-    /// landscape, as on the system keyboard.
-    public static func preferredHeight(for style: LayoutStyle, landscape: Bool,
+    /// The keyboard's height: the suggestion strip plus four key rows (five
+    /// with the number row), as tall as the system keyboard (see KeyMetrics).
+    /// `globe`: whether iOS asks for a globe key.
+    public static func preferredHeight(for traits: UITraitCollection, screen: CGSize, globe: Bool,
                                        numberRow: Bool = false) -> CGFloat {
-        switch style {
-        case .phone: return 260 + (numberRow ? (landscape ? 40 : 54) : 0)
-        case .pad:   return 44 + (numberRow ? 5 : 4) * (landscape ? 86 : 66)
-        case .padLarge: return 44 + 5 * (landscape ? 80 : 62)   // has digits already
-        }
+        let style = style(for: traits)
+        let m = KeyMetrics.current(style: style, screen: screen,
+                                   isPhone: traits.userInterfaceIdiom == .phone, globe: globe)
+        // An iPhone with a home button, sideways: little room, so the number
+        // row adds less than a whole row.
+        if style == .phone, globe, numberRow, screen.width > screen.height { return m.height(rows: 4) + 40 }
+        return m.height(rows: numberRow || style == .padLarge ? 5 : 4)   // the large iPad has digits already
+    }
+
+    /// The sizes the keys are laid out in now.
+    private var metrics = KeyMetrics.plain(row: 54, side: 0)
+    private var stripHeight: NSLayoutConstraint!, rowsBelow: NSLayoutConstraint!
+    private var rowsLeading: NSLayoutConstraint!, rowsTrailing: NSLayoutConstraint!
+
+    private func updateMetrics() {
+        // Which way it is turned comes from our own width: while turning, the
+        // screen may still answer with its old bounds, and nothing lays the
+        // keys out again afterwards.
+        let screen = UIScreen.main.bounds.size
+        let short = min(screen.width, screen.height), long = max(screen.width, screen.height)
+        let turned = bounds.width > short + 1
+        let m = KeyMetrics.current(style: Self.style(for: traitCollection),
+                                   screen: turned ? CGSize(width: long, height: short) : CGSize(width: short, height: long),
+                                   isPhone: traitCollection.userInterfaceIdiom == .phone,
+                                   globe: showsNextKeyboardKey, side: insetsKeys ? 3 : 0)
+        guard m != metrics else { return }
+        metrics = m
+        stripHeight.constant = m.strip
+        rowsBelow.constant = -m.below
+        rowsLeading.constant = m.side
+        rowsTrailing.constant = -m.side
+        allKeyButtons.forEach { $0.faceInset = m.face }
     }
 
     /// The themes whose keys stay a little further from the edges, as the
@@ -181,18 +208,19 @@ public final class KeyboardPanel: UIView {
         // frame by one refresh.
         addSubview(rowsStack)
 
+        stripHeight = suggestionBar.heightAnchor.constraint(equalToConstant: metrics.strip)
+        rowsLeading = rowsStack.leadingAnchor.constraint(equalTo: leadingAnchor)
+        rowsTrailing = rowsStack.trailingAnchor.constraint(equalTo: trailingAnchor)
+        rowsBelow = rowsStack.bottomAnchor.constraint(equalTo: bottomAnchor)
         NSLayoutConstraint.activate([
             suggestionBar.topAnchor.constraint(equalTo: topAnchor),
             suggestionBar.leadingAnchor.constraint(equalTo: leadingAnchor),
             suggestionBar.trailingAnchor.constraint(equalTo: trailingAnchor),
-            suggestionBar.heightAnchor.constraint(equalToConstant: 44),
-
+            stripHeight,
             rowsStack.topAnchor.constraint(equalTo: suggestionBar.bottomAnchor),
-            // the system keyboard keeps its keys a little further from the edges
-            rowsStack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: insetsKeys ? 3 : 0),
-            rowsStack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: insetsKeys ? -3 : 0),
-            rowsStack.bottomAnchor.constraint(equalTo: bottomAnchor),
+            rowsLeading, rowsTrailing, rowsBelow,
         ])
+        updateMetrics()
     }
 
     private var emojiView: EmojiView?
@@ -238,6 +266,7 @@ public final class KeyboardPanel: UIView {
                                decimal: numberPadDecimal, calculatorOrder: calculatorOrder,
                                numberRow: numberRow)
         if clipboard != nil { rows = Layout.addingClipboard(to: rows, style: style) }
+        if style == .phone, !showsNextKeyboardKey { rows = Layout.withSystemBottomRow(rows) }
         for fullRow in rows {
             let row = fullRow.filter { showsNextKeyboardKey || $0.action != .nextKeyboard }
             let h = UIStackView()
@@ -257,6 +286,7 @@ public final class KeyboardPanel: UIView {
                     v.isUserInteractionEnabled = false
                 } else {
                     let b = KeyButton(key: key, theme: theme)
+                    b.faceInset = metrics.face
                     // Shift applies to letters only — on the number/symbol planes
                     // it would uppercase things like the "kr" currency key.
                     b.isShifted = shiftShown(on: key)
@@ -686,8 +716,8 @@ public final class KeyboardPanel: UIView {
         let bubble = previewBubble ?? makePreviewBubble()
         previewBubble = bubble
 
-        let keyFrame = button.convert(button.bounds, to: self).insetBy(dx: 3, dy: 5)
-        let w = max(keyFrame.width + 18, 46), h: CGFloat = 54
+        let keyFrame = button.convert(button.bounds, to: self).insetBy(dx: button.faceInset.width, dy: button.faceInset.height)
+        let w = max(keyFrame.width + 18, 46), h = min(54, keyFrame.minY + 4)   // no room above the top row
         let x = min(max(keyFrame.midX - w / 2, 2), bounds.width - w - 2)
         bubble.layer.removeAllAnimations()
         bubble.transform = .identity
@@ -848,12 +878,12 @@ public final class KeyboardPanel: UIView {
             // Mid-word, a tap just above the top row within a moment of the
             // last key is a fast typist's letter, not a suggestion pick —
             // otherwise a high "e" inserts a whole predicted word. That band
-            // is kept narrow (10 pt of the 44 pt strip): at 20 pt it took
+            // is kept narrow (10 pt of the strip): at 20 pt it took
             // real picks, since thumbs land a little below what they aim at
             // (Android's LatinIME measures the same and corrects for it).
             let keysTop = rowsStack.convert(rowsStack.bounds, to: self).minY
             let now = CACurrentMediaTime()
-            let typingFast = now - lastKeyDown < 0.3 && p.y >= keysTop - 10
+            let typingFast = now - lastKeyDown < 0.3 && p.y >= keysTop - (metrics.strip < 40 ? 6 : 10)
             if p.y < keysTop {
                 // Where strip-area touches land and what they became, so a
                 // missed pick can be explained from the app's Touch check.
@@ -862,7 +892,9 @@ public final class KeyboardPanel: UIView {
                            (now - suggestionBar.changedAt) * 1000,
                            suggestionBar.shown.isEmpty ? ", strip empty" : ""))
             }
-            if p.y < keysTop - 6, !suggestionBar.shown.isEmpty, suggestionTouch == nil, !typingFast {
+            // The faces start `face.height` below the row's top, so all but the
+            // last points above it belong to the strip, which is low on iPhone.
+            if p.y < keysTop - (metrics.strip < 40 ? 1 : 6), !suggestionBar.shown.isEmpty, suggestionTouch == nil, !typingFast {
                 guard let i = suggestionBar.slot(at: convert(p, to: suggestionBar).x) else { continue }
                 log("down → suggestion strip")
                 suggestionTouch = (t, i, true, suggestionBar.shown)
@@ -1109,6 +1141,7 @@ public final class KeyboardPanel: UIView {
     }
 
     public override func layoutSubviews() {
+        updateMetrics()                          // turned sideways, or upright again
         super.layoutSubviews()
         // Keep the pad (and the shifted letters) in place on rotation.
         if numpad != nil { placeNumpad() }
@@ -1181,6 +1214,7 @@ public final class KeyboardPanel: UIView {
         }()
         v.frame = frame
         bringSubviewToFront(v)
+        v.inset = metrics.face
         v.prepare(key: key.offsetBy(dx: -frame.minX, dy: -frame.minY), step: step, words: last,
                   sentences: Set((1...last).filter { DeleteSteps.endsSentence(text, deleting: stops[$0]) }))
         deletedLabel.frame = suggestionBar.frame.insetBy(dx: 12, dy: 0)
@@ -1597,8 +1631,8 @@ public final class KeyboardPanel: UIView {
         hideAlternates()
         let b = k.button
         let upper = shiftAppliesToKeys
-        let keyFrame = b.convert(b.bounds, to: self).insetBy(dx: 3, dy: 5)
-        let cellW = max(keyFrame.width + 8, 40), h: CGFloat = 54
+        let keyFrame = b.convert(b.bounds, to: self).insetBy(dx: b.faceInset.width, dy: b.faceInset.height)
+        let cellW = max(keyFrame.width + 8, 40), h = min(54, keyFrame.minY + 4)
         let w = cellW * CGFloat(b.key.alternates.count) + 8
         let x = min(max(keyFrame.minX - 4, 2), bounds.width - w - 2)
 

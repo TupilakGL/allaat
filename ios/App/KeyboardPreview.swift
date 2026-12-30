@@ -59,7 +59,7 @@ final class PreviewController: UIViewController, UITextViewDelegate {
         if let i = CommandLine.arguments.firstIndex(of: "-theme"), i + 1 < CommandLine.arguments.count {
             themeName = CommandLine.arguments[i + 1]
         }
-        let p = KeyboardPanel(predictor: predictor, target: t, theme: KeyTheme(rawValue: themeName) ?? .glass)
+        let p = KeyboardPanel(predictor: predictor, target: t, showsNextKeyboardKey: false, theme: KeyTheme(rawValue: themeName) ?? .glass)
         p.placeNamesEnabled = KeyboardSettings.placeNames
         p.forgiveSlips = KeyboardSettings.forgiveSlips
         p.numberRow = KeyboardSettings.numberRow
@@ -126,8 +126,7 @@ final class PreviewController: UIViewController, UITextViewDelegate {
     /// Same height as the real keyboard: taller on iPad, and in landscape there.
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
-        let h = KeyboardPanel.preferredHeight(for: KeyboardPanel.style(for: traitCollection),
-                                              landscape: view.bounds.width > view.bounds.height,
+        let h = KeyboardPanel.preferredHeight(for: traitCollection, screen: view.bounds.size, globe: false,
                                               numberRow: KeyboardSettings.numberRow)
         if let c = panelHeight, c.constant != h { c.constant = h }
     }
