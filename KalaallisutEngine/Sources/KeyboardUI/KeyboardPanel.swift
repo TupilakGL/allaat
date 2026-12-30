@@ -142,17 +142,22 @@ public final class KeyboardPanel: UIView {
 
     /// The keyboard's height: the suggestion strip plus four key rows (five
     /// with the number row), as tall as the system keyboard (see KeyMetrics).
-    /// `globe`: whether iOS asks for a globe key.
+    /// `globe`: whether iOS asks for a globe key. `switchedTo`: see there.
     public static func preferredHeight(for traits: UITraitCollection, screen: CGSize, globe: Bool,
-                                       numberRow: Bool = false) -> CGFloat {
+                                       numberRow: Bool = false, switchedTo: Bool = false) -> CGFloat {
         let style = style(for: traits)
         let m = KeyMetrics.current(style: style, screen: screen,
-                                   isPhone: traits.userInterfaceIdiom == .phone, globe: globe)
+                                   isPhone: traits.userInterfaceIdiom == .phone, globe: globe,
+                                   switchedTo: switchedTo)
         // An iPhone with a home button, sideways: little room, so the number
         // row adds less than a whole row.
         if style == .phone, globe, numberRow, screen.width > screen.height { return m.height(rows: 4) + 40 }
         return m.height(rows: numberRow || style == .padLarge ? 5 : 4)   // the large iPad has digits already
     }
+
+    /// The globe key brought the keyboard up, so iOS adds room of its own
+    /// above it and the suggestion strip is lower (see ArrivalTracker).
+    public var switchedTo = false { didSet { if switchedTo != oldValue { updateMetrics() } } }
 
     /// The sizes the keys are laid out in now.
     private var metrics = KeyMetrics.plain(row: 54, side: 0)
@@ -169,7 +174,8 @@ public final class KeyboardPanel: UIView {
         let m = KeyMetrics.current(style: Self.style(for: traitCollection),
                                    screen: turned ? CGSize(width: long, height: short) : CGSize(width: short, height: long),
                                    isPhone: traitCollection.userInterfaceIdiom == .phone,
-                                   globe: showsNextKeyboardKey, side: insetsKeys ? 3 : 0)
+                                   globe: showsNextKeyboardKey, switchedTo: switchedTo,
+                                   side: insetsKeys ? 3 : 0)
         guard m != metrics else { return }
         metrics = m
         stripHeight.constant = m.strip

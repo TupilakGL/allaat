@@ -32,8 +32,33 @@ final class KeyboardViewController: UIInputViewController {
     private lazy var clipboard = ClipboardHistory(url: ClipboardHistory.defaultURL())
     private static let appliedResetKey = "kukkuniiaat.learning.appliedReset"
 
+    /// Did the globe key bring the keyboard up? Shared by all controllers:
+    /// iOS makes a new one each time, in the same process.
+    private static let leftForAnotherKey = "allaat.leftForAnotherKeyboard"
+    private static var arrival = ArrivalTracker(leftForAnother: UserDefaults.standard.bool(forKey: leftForAnotherKey)) {
+        didSet {
+            guard arrival.leftForAnother != oldValue.leftForAnother else { return }
+            UserDefaults.standard.set(arrival.leftForAnother, forKey: leftForAnotherKey)
+        }
+    }
+    private static var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
+    /// One for the whole process: the message may come after the controller is gone.
+    private static let watchBackground: Void = {
+        NotificationCenter.default.addObserver(
+            forName: .NSExtensionHostDidEnterBackground, object: nil, queue: .main) { _ in
+            MainActor.assumeIsolated { arrival.appLeft(at: now) }
+        }
+    }()
+
+    /// The text field's id. Asked for this way because it is nil while there
+    /// is no field, and `documentIdentifier` in Swift crashes on that.
+    private var fieldID: UUID? {
+        (textDocumentProxy as? NSObject)?.value(forKey: "documentIdentifier") as? UUID
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
+        _ = Self.watchBackground
         refreshForEntitlement()
     }
 
@@ -44,6 +69,7 @@ final class KeyboardViewController: UIInputViewController {
     /// is cheap — one boolean read from the shared App Group.
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        Self.arrival.appeared(field: fieldID, at: Self.now)
         // Settings are changed in the app while this process stays alive, so
         // re-read them on every appearance; the theme is baked into the key
         // views, so a change there means building a fresh panel.
@@ -63,6 +89,7 @@ final class KeyboardViewController: UIInputViewController {
         panel?.forgiveSlips = KeyboardSettings.forgiveSlips
         panel?.numberRow = KeyboardSettings.numberRow
         panel?.clipboardAccess = hasFullAccess
+        applyHeight()
         if KeyboardSettings.clipboardKeyEnabled {
             clipboard.keepFor = Double(KeyboardSettings.clipboardMinutes) * 60
             panel?.clipboard = clipboard      // also erases what has run out
@@ -94,6 +121,7 @@ final class KeyboardViewController: UIInputViewController {
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        Self.arrival.disappeared(field: fieldID, at: Self.now)
         lexicon.save()
         if let panel, KeyboardDiagnostics.enabled, panel.keyTiming.keys > 0 || !panel.touchLog.isEmpty {
             let t = panel.keyTiming
@@ -231,12 +259,18 @@ final class KeyboardViewController: UIInputViewController {
         let screen = view.window?.windowScene?.screen.bounds ?? view.bounds
         return KeyboardPanel.preferredHeight(for: view.traitCollection, screen: screen.size,
                                              globe: needsInputModeSwitchKey,
-                                             numberRow: KeyboardSettings.numberRow)
+                                             numberRow: KeyboardSettings.numberRow,
+                                             switchedTo: Self.arrival.switchedTo)
     }
 
     /// Rotation, or the iPad keyboard floating / docking.
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
+        applyHeight()
+    }
+
+    private func applyHeight() {
+        panel?.switchedTo = Self.arrival.switchedTo
         let h = preferredHeight
         if let c = heightConstraint, c.constant != h { c.constant = h }
     }
