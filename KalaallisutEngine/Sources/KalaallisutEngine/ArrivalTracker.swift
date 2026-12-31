@@ -303,6 +303,44 @@ public struct ArrivalTracker: Equatable, Sendable {
     }
 }
 
+extension ArrivalTracker {
+    /// For the testers' height check: what an opening is judged by, in a few
+    /// words. Of the text only whether it is the same as before.
+    public func clues(for field: Field, at now: TimeInterval) -> String {
+        var t = self
+        t.alive(at: now)
+        var words: [String] = []
+        if showing != nil { words.append(appActive ? "another still up" : "another still up, app not active") }
+        let how: String? = switch t.left {
+        case .forAnother: "switched"
+        case .forPad: "replaced"
+        case .closed: "closed"
+        case .withApp: "left with the app"
+        case .forApp: "left for an app"
+        case nil: nil
+        }
+        if let how {
+            // After a new start of this process, only that it was switched.
+            words.append(leftAt == 0 ? "\(how), new process" : String(format: "\(how) %.1f s ago", now - leftAt))
+            if leftAt > 0, let paused = t.pausedAt {
+                words.append(String(format: "paused after %.1f, woke %.1f s ago", paused - leftAt, now - t.wokeAt))
+            }
+        } else if showing == nil {
+            words.append("first")
+        }
+        if resignedSince { words.append("app left") }
+        if cutShort { words.append("cut short") }
+        words.append(field.id == nil ? "no field" : field.id == fieldID ? "same field" : "other field")
+        if t.left == .withApp { words.append(field.looksLike(leftLook) ? "looks the same" : "looks different") }
+        switch field.remembered {
+        case .ours: words.append("app remembers ours")
+        case .another: words.append("app remembers another")
+        case nil: break
+        }
+        return words.joined(separator: ", ")
+    }
+}
+
 private extension Character {
     /// As the emoji keyboard types them; not the digits and signs that can
     /// also be shown as one.

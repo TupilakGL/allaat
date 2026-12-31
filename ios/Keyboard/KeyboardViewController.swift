@@ -44,6 +44,7 @@ final class KeyboardViewController: UIInputViewController {
     private var room = lastRoom
     private static var lastRoom = RoomAbove.none
     private var start: RoomAbove.Start?
+    private var startHeight: CGFloat?
 
     /// How did the keyboard come up? Shared by all controllers: iOS makes a
     /// new one each time, in the same process.
@@ -65,12 +66,20 @@ final class KeyboardViewController: UIInputViewController {
                 MainActor.assumeIsolated(act)
             }
         }
-        when(.NSExtensionHostWillResignActive) { tracker.appResigned() }
+        when(.NSExtensionHostWillResignActive) {
+            tracker.appResigned()
+            notes.note("resign", at: now)
+        }
         when(.NSExtensionHostDidBecomeActive) {
+            notes.note("active", at: now)
             if tracker.appActivated(at: now) { startPulse() }
             current?.updateRoom()
+            if notes.isWritten { current?.writeNotes() }
         }
-        when(.NSExtensionHostDidEnterBackground) { tracker.appLeft(at: now) }
+        when(.NSExtensionHostDidEnterBackground) {
+            tracker.appLeft(at: now)
+            notes.note("background", at: now)
+        }
     }()
     /// For ten seconds after the keyboard has gone; iOS pauses this process
     /// sooner. See ArrivalTracker.
@@ -84,6 +93,15 @@ final class KeyboardViewController: UIInputViewController {
                 if now > end { pulse?.invalidate() }
             }
         }
+    }
+
+    /// For the testers' height check in the app. Written down about a second
+    /// after the keyboard has come up, and only in test versions.
+    private static var notes = OpeningNotes()
+    private func writeNotes() {
+        guard Self.notes.isNew, KeyboardDiagnostics.enabled else { return }
+        KeyboardDiagnostics.recordOpening(Self.notes.entry(sizes: String(
+            format: "asked %.0f, got %.0f, start %.0f", heightConstraint?.constant ?? 0, view.bounds.height, startHeight ?? 0)))
     }
 
     /// The text field's id. Asked for this way because it is nil while there
@@ -119,6 +137,7 @@ final class KeyboardViewController: UIInputViewController {
         super.viewDidLoad()
         _ = Self.watchApp
         Self.tracker.made(at: Self.now)
+        Self.notes.note("made", at: Self.now)
         refreshForEntitlement()
     }
 
@@ -132,12 +151,16 @@ final class KeyboardViewController: UIInputViewController {
         Self.pulse?.invalidate()
         Self.current = self
         start = nil
-        Self.tracker.appeared(ObjectIdentifier(self), field: field, onlyEmojiElse: Self.onlyEmojiElse, at: Self.now)
+        startHeight = nil
+        let field = self.field, now = Self.now
+        Self.notes.opened(Self.tracker.clues(for: field, at: now), at: now)
+        Self.tracker.appeared(ObjectIdentifier(self), field: field, onlyEmojiElse: Self.onlyEmojiElse, at: now)
         findRoom()
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak self] in
             guard let self, Self.current === self else { return }
             Self.tracker.settled()
             updateRoom()
+            writeNotes()
         }
         // Settings are changed in the app while this process stays alive, so
         // re-read them on every appearance; the theme is baked into the key
@@ -190,8 +213,13 @@ final class KeyboardViewController: UIInputViewController {
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        let field = self.field
         Self.tracker.disappeared(ObjectIdentifier(self), field: field, at: Self.now)
-        if Self.current === self { Self.startPulse() }
+        Self.notes.note(field.id == nil ? "down, no field" : "down", at: Self.now)
+        if Self.current === self {
+            writeNotes()
+            Self.startPulse()
+        }
         lexicon.save()
         if let panel, KeyboardDiagnostics.enabled, panel.keyTiming.keys > 0 || !panel.touchLog.isEmpty {
             let t = panel.keyTiming
@@ -204,6 +232,7 @@ final class KeyboardViewController: UIInputViewController {
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         Self.tracker.wentAway(ObjectIdentifier(self), animated: animated)
+        Self.notes.note(animated ? "out~" : "out", at: Self.now)
     }
 
     /// Typing felt instant inside the app's own preview but laggy in other
@@ -359,6 +388,7 @@ final class KeyboardViewController: UIInputViewController {
               h > 0, h < screen.height / 2 else { return }
         start = .init(height: h, full: height(numberRow: false, room: .none),
                       withNumberRow: height(numberRow: true, room: .none))
+        startHeight = h
         findRoom()
     }
 
@@ -366,6 +396,7 @@ final class KeyboardViewController: UIInputViewController {
         guard RoomAbove.isPossible() else { return }
         room = .find(Self.tracker.arrival, start: start, last: Self.lastRoom)
         if start != nil { Self.lastRoom = room }
+        Self.notes.chose(room, Self.tracker.arrival, at: Self.now)
     }
 
     /// Is the emoji keyboard the only other one that is turned on?
@@ -375,10 +406,17 @@ final class KeyboardViewController: UIInputViewController {
         return languages == ["emoji"]
     }
 
+    /// Which field it is may have changed.
+    private func typing() {
+        let id = fieldID
+        Self.tracker.typing(in: id)
+        Self.notes.typing(in: id, at: Self.now)
+    }
+
     /// By now it is clearer how the keyboard came up.
     private func updateRoom() {
         guard view.window != nil else { return }
-        Self.tracker.typing(in: fieldID)
+        typing()
         findRoom()
         applyHeight()
     }
@@ -406,7 +444,7 @@ final class KeyboardViewController: UIInputViewController {
 
     override func textDidChange(_ textInput: UITextInput?) {
         super.textDidChange(textInput)
-        Self.tracker.typing(in: fieldID)
+        typing()
         followField()
     }
 
@@ -427,7 +465,7 @@ final class KeyboardViewController: UIInputViewController {
     /// without the keyboard disappearing.
     override func selectionDidChange(_ textInput: UITextInput?) {
         super.selectionDidChange(textInput)
-        Self.tracker.typing(in: fieldID)
+        typing()
         recordFieldTraits()
     }
 }

@@ -171,7 +171,7 @@ public enum KeyboardDiagnostics {
     private static var defaults: UserDefaults? { UserDefaults(suiteName: Entitlement.appGroupID) }
 
     /// Whether the keyboard keeps its tester readouts (field settings, key
-    /// timing, touch log — never letters). Set by the app: on in TestFlight
+    /// timing, touch log, openings — never letters). Set by the app: on in TestFlight
     /// and Xcode builds, off in the App Store version, where nothing shows
     /// them.
     public static var enabled: Bool {
@@ -181,7 +181,7 @@ public enum KeyboardDiagnostics {
 
     /// Clears the tester readouts (when they are switched off).
     public static func clearReadouts() {
-        for k in ["fields", "timing", "touches", "recognizers"] {
+        for k in ["fields", "timing", "touches", "recognizers", "openings"] {
             defaults?.removeObject(forKey: "kukkuniiaat.diag." + k)
         }
     }
@@ -223,6 +223,19 @@ public enum KeyboardDiagnostics {
     public static var recognizers: [String] { defaults?.stringArray(forKey: "kukkuniiaat.diag.recognizers") ?? [] }
 
     public static func clearFields() { defaults?.removeObject(forKey: "kukkuniiaat.diag.fields") }
+
+    /// The last openings of the keyboard and the height it chose (see
+    /// OpeningNotes; never any text), newest first. One that is written again
+    /// starts with the same time and takes the place of the first.
+    public static func recordOpening(_ entry: String) {
+        defaults?.set(adding(entry, to: openings), forKey: "kukkuniiaat.diag.openings")
+    }
+    static func adding(_ entry: String, to list: [String]) -> [String] {
+        let time = entry.prefix(16)
+        return Array(([entry] + (list.first?.prefix(16) == time ? list.dropFirst() : list[...])).prefix(30))
+    }
+    public static var openings: [String] { defaults?.stringArray(forKey: "kukkuniiaat.diag.openings") ?? [] }
+    public static func clearOpenings() { defaults?.removeObject(forKey: "kukkuniiaat.diag.openings") }
 
     /// nil until the keyboard has been shown at least once.
     public static var fullAccess: Bool? { defaults?.object(forKey: "kukkuniiaat.diag.fullAccess") as? Bool }

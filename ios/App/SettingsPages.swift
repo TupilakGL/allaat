@@ -265,6 +265,10 @@ struct TesterTools: View {
 
     var body: some View {
         List {
+            Section {
+                NavigationLink(T("testers.heightcheck")) { HeightCheck() }
+            }
+
             if PurchaseManager.testingAllowed {
                 Section {
                     if purchases.isTestingAsNewCustomer {
@@ -371,5 +375,60 @@ struct TesterTools: View {
             #endif
         }
         .navigationTitle(T("testers.title"))
+    }
+}
+
+/// Each opening of the keyboard and the bar height it chose, to find out where
+/// it guesses wrong on a real iPhone (see OpeningNotes).
+struct HeightCheck: View {
+    @Environment(\.scenePhase) private var phase
+    @State private var openings = KeyboardDiagnostics.openings
+    @State private var copied = false
+
+    /// What the heights depend on: iOS, the size of the screen, the build.
+    private var device: String {
+        let v = ProcessInfo.processInfo.operatingSystemVersion, size = UIScreen.main.bounds.size
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?"
+        return "iOS \(v.majorVersion).\(v.minorVersion).\(v.patchVersion) · \(Int(size.width)) × \(Int(size.height)) · build \(build)"
+            + (KeyboardSettings.numberRow ? " · number row" : "")
+    }
+
+    var body: some View {
+        List {
+            Section {
+                Text(T("testers.heightcheck.note")).font(.footnote).foregroundStyle(.secondary)
+                Text(device).font(.footnote.monospaced())
+            }
+            Section {
+                if openings.isEmpty {
+                    Text(T("testers.heightcheck.none")).foregroundStyle(.secondary)
+                }
+                ForEach(openings, id: \.self) { entry in
+                    let lines = entry.split(separator: "\n", maxSplits: 1)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(lines.first ?? "").font(.footnote.monospaced().weight(.semibold))
+                        Text(lines.dropFirst().first ?? "").font(.caption2.monospaced()).foregroundStyle(.secondary)
+                    }
+                }
+            }
+        }
+        .navigationTitle(T("testers.heightcheck"))
+        .toolbar {
+            Button(T("testers.heightcheck.copy"), systemImage: copied ? "checkmark" : "doc.on.doc") {
+                UIPasteboard.general.string = ([device] + openings).joined(separator: "\n\n")
+                copied = true
+            }
+            .disabled(openings.isEmpty)
+            Button(T("testers.clear"), systemImage: "trash") {
+                KeyboardDiagnostics.clearOpenings(); openings = []
+            }
+            .disabled(openings.isEmpty)
+        }
+        .onAppear { openings = KeyboardDiagnostics.openings }
+        .onChange(of: phase) { _, now in
+            guard now == .active else { return }
+            openings = KeyboardDiagnostics.openings
+            copied = false
+        }
     }
 }
