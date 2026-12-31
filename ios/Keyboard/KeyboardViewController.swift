@@ -36,30 +36,75 @@ final class KeyboardViewController: UIInputViewController {
     private lazy var clipboard = ClipboardHistory(url: ClipboardHistory.defaultURL())
     private static let appliedResetKey = "kukkuniiaat.learning.appliedReset"
 
-    /// Did the globe key bring the keyboard up? Shared by all controllers:
-    /// iOS makes a new one each time, in the same process.
+    /// The room iOS has put above the keyboard. First as it was last time:
+    /// iOS may use our height at once, so it has to be a good guess. Then
+    /// worked out from how the keyboard came up and the height iOS started
+    /// the view at. It is this controller's own, since the one before may
+    /// still be on its way out.
+    private var room = lastRoom
+    private static var lastRoom = RoomAbove.none
+    private var start: RoomAbove.Start?
+
+    /// How did the keyboard come up? Shared by all controllers: iOS makes a
+    /// new one each time, in the same process.
+    private static weak var current: KeyboardViewController?
     private static let leftFieldKey = "allaat.leftField"
-    private static var arrival = ArrivalTracker(
-        leftField: UserDefaults.standard.string(forKey: leftFieldKey).flatMap(UUID.init)) {
+    private static var tracker = ArrivalTracker(
+        leftForAnother: UserDefaults.standard.string(forKey: leftFieldKey).flatMap(UUID.init)) {
         didSet {
-            guard arrival.leftField != oldValue.leftField else { return }
-            UserDefaults.standard.set(arrival.leftField?.uuidString, forKey: leftFieldKey)
+            guard tracker.leftForAnother != oldValue.leftForAnother else { return }
+            UserDefaults.standard.set(tracker.leftForAnother?.uuidString, forKey: leftFieldKey)
         }
     }
-    private static var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
-    /// One for the whole process: the message may come after the controller is gone.
-    private static let watchBackground: Void = {
-        NotificationCenter.default.addObserver(
-            forName: .NSExtensionHostDidEnterBackground, object: nil, queue: .main) { _ in
-            MainActor.assumeIsolated { arrival.appLeft(at: now) }
+    /// Goes on while the phone sleeps.
+    private static var now: TimeInterval { Double(clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW)) / 1e9 }
+    /// Once for the whole process: the messages may come after the controller is gone.
+    private static let watchApp: Void = {
+        func when(_ name: Notification.Name, _ act: @escaping @MainActor @Sendable () -> Void) {
+            NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { _ in
+                MainActor.assumeIsolated(act)
+            }
         }
+        when(.NSExtensionHostWillResignActive) { tracker.appResigned() }
+        when(.NSExtensionHostDidBecomeActive) {
+            if tracker.appActivated(at: now) { startPulse() }
+            current?.updateRoom()
+        }
+        when(.NSExtensionHostDidEnterBackground) { tracker.appLeft(at: now) }
     }()
+    /// For ten seconds after the keyboard has gone; iOS pauses this process
+    /// sooner. See ArrivalTracker.
+    private static var pulse: Timer?
+    private static func startPulse() {
+        let end = now + 10
+        pulse?.invalidate()
+        pulse = .scheduledTimer(withTimeInterval: 0.1, repeats: true) { _ in
+            MainActor.assumeIsolated {
+                tracker.alive(at: now)
+                if now > end { pulse?.invalidate() }
+            }
+        }
+    }
 
     /// The text field's id. Asked for this way because it is nil while there
     /// is no field, and `documentIdentifier` in Swift crashes on that.
     private var fieldID: UUID? {
         (textDocumentProxy as? NSObject)?.value(forKey: "documentIdentifier") as? UUID
     }
+
+    private var field: ArrivalTracker.Field {
+        let p = textDocumentProxy
+        return .init(id: fieldID, text: p.documentContextBeforeInput,
+                     traits: [p.keyboardType?.rawValue, p.returnKeyType?.rawValue, p.keyboardAppearance?.rawValue,
+                              p.autocorrectionType?.rawValue, p.autocapitalizationType?.rawValue,
+                              p.spellCheckingType?.rawValue, p.smartQuotesType?.rawValue, p.smartDashesType?.rawValue,
+                              p.smartInsertDeleteType?.rawValue, p.enablesReturnKeyAutomatically.map { $0 ? 1 : 0 },
+                              p.textContentType??.rawValue.hashValue],
+                     remembered: p.documentInputMode?.primaryLanguage.map { $0 == Self.language ? .ours : .another })
+    }
+
+    /// Ours, as in Info.plist. Apple has a Greenlandic keyboard too.
+    private static let language = "kl"
 
     /// iOS holds on to the outer view of a keyboard it has closed, with
     /// everything in it. Left there, a whole keyboard piled up for each
@@ -72,7 +117,8 @@ final class KeyboardViewController: UIInputViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        _ = Self.watchBackground
+        _ = Self.watchApp
+        Self.tracker.made(at: Self.now)
         refreshForEntitlement()
     }
 
@@ -83,7 +129,16 @@ final class KeyboardViewController: UIInputViewController {
     /// is cheap — one boolean read from the shared App Group.
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        Self.arrival.appeared(field: fieldID)
+        Self.pulse?.invalidate()
+        Self.current = self
+        start = nil
+        Self.tracker.appeared(ObjectIdentifier(self), field: field, onlyEmojiElse: Self.onlyEmojiElse, at: Self.now)
+        findRoom()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak self] in
+            guard let self, Self.current === self else { return }
+            Self.tracker.settled()
+            updateRoom()
+        }
         // Settings are changed in the app while this process stays alive, so
         // re-read them on every appearance; the theme is baked into the key
         // views, so a change there means building a fresh panel.
@@ -111,7 +166,8 @@ final class KeyboardViewController: UIInputViewController {
             panel?.clipboard = nil
         }
         panel?.closeSlideIns()                // start on the letters, not on old texts
-        panel?.fieldChanged()                 // possibly a different field than last time
+        shownField = nil                      // possibly a different field than last time
+        followField()
         // iOS plays a keyboard's sounds only with Full Access; without it,
         // the system click (unless clicks are off).
         KeyClick.canPlaySounds = hasFullAccess
@@ -134,7 +190,8 @@ final class KeyboardViewController: UIInputViewController {
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        Self.arrival.disappeared(field: fieldID, at: Self.now)
+        Self.tracker.disappeared(ObjectIdentifier(self), field: field, at: Self.now)
+        if Self.current === self { Self.startPulse() }
         lexicon.save()
         if let panel, KeyboardDiagnostics.enabled, panel.keyTiming.keys > 0 || !panel.touchLog.isEmpty {
             let t = panel.keyTiming
@@ -142,6 +199,11 @@ final class KeyboardViewController: UIInputViewController {
             KeyboardDiagnostics.recordTouches(panel.touchLog, recognizers: recognizerNames)
             panel.resetKeyTiming()
         }
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        Self.tracker.wentAway(ObjectIdentifier(self), animated: animated)
     }
 
     /// Typing felt instant inside the app's own preview but laggy in other
@@ -166,7 +228,7 @@ final class KeyboardViewController: UIInputViewController {
     /// process — mid-typing lag.
     private var lastTraits: String?
     private func recordFieldTraits() {
-        guard let t = proxyTarget else { return }
+        guard fieldID != nil, let t = proxyTarget else { return }
         let traits = t.fieldTraits
         guard traits != lastTraits else { return }
         lastTraits = traits
@@ -270,22 +332,59 @@ final class KeyboardViewController: UIInputViewController {
         heightConstraint = h
     }
 
+    private var screenSize: CGSize { (view.window?.windowScene?.screen.bounds ?? view.bounds).size }
+
     private var preferredHeight: CGFloat {
-        let screen = view.window?.windowScene?.screen.bounds ?? view.bounds
-        return KeyboardPanel.preferredHeight(for: view.traitCollection, screen: screen.size,
-                                             globe: needsInputModeSwitchKey,
-                                             numberRow: KeyboardSettings.numberRow,
-                                             switchedTo: Self.arrival.switchedTo)
+        height(numberRow: KeyboardSettings.numberRow, room: room)
+    }
+
+    private func height(numberRow: Bool, room: RoomAbove) -> CGFloat {
+        KeyboardPanel.preferredHeight(for: view.traitCollection, screen: screenSize,
+                                      globe: needsInputModeSwitchKey, numberRow: numberRow, room: room)
     }
 
     /// Rotation, or the iPad keyboard floating / docking.
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
+        noteStartHeight()
+        applyHeight()
+    }
+
+    /// At first the view is as large as the screen, then as high as iOS
+    /// starts it, and only then as high as we ask for. The one in the middle
+    /// helps to tell whether there is room above the keyboard.
+    private func noteStartHeight() {
+        let screen = screenSize, h = view.bounds.height
+        guard start == nil, view.window != nil, screen.height > screen.width,
+              h > 0, h < screen.height / 2 else { return }
+        start = .init(height: h, full: height(numberRow: false, room: .none),
+                      withNumberRow: height(numberRow: true, room: .none))
+        findRoom()
+    }
+
+    private func findRoom() {
+        guard RoomAbove.isPossible() else { return }
+        room = .find(Self.tracker.arrival, start: start, last: Self.lastRoom)
+        if start != nil { Self.lastRoom = room }
+    }
+
+    /// Is the emoji keyboard the only other one that is turned on?
+    private static var onlyEmojiElse: Bool {
+        var languages = UITextInputMode.activeInputModes.map(\.primaryLanguage)
+        if let ours = languages.firstIndex(of: language) { languages.remove(at: ours) }
+        return languages == ["emoji"]
+    }
+
+    /// By now it is clearer how the keyboard came up.
+    private func updateRoom() {
+        guard view.window != nil else { return }
+        Self.tracker.typing(in: fieldID)
+        findRoom()
         applyHeight()
     }
 
     private func applyHeight() {
-        panel?.switchedTo = Self.arrival.switchedTo
+        panel?.room = room
         let h = preferredHeight
         if let c = heightConstraint, c.constant != h { c.constant = h }
     }
@@ -307,14 +406,28 @@ final class KeyboardViewController: UIInputViewController {
 
     override func textDidChange(_ textInput: UITextInput?) {
         super.textDidChange(textInput)
-        if Self.arrival.leftField != nil, fieldID == nil { Self.arrival.fieldGone() }
-        panel?.updateSuggestions()
+        Self.tracker.typing(in: fieldID)
+        followField()
+    }
+
+    /// The field the keys are set for.
+    private var shownField: UUID?
+
+    /// Sets the keys for the text, and for the field if it is another one.
+    /// Without a field they stay as they are: iOS has yet to hand it over
+    /// (it can come after the keyboard), or the keyboard is closing.
+    private func followField() {
+        guard let id = fieldID else { return }
+        if id == shownField { panel?.updateSuggestions(); return }
+        shownField = id
+        panel?.fieldChanged()
     }
 
     /// Fires when the host moves to another field (e.g. a new Safari tab)
     /// without the keyboard disappearing.
     override func selectionDidChange(_ textInput: UITextInput?) {
         super.selectionDidChange(textInput)
+        Self.tracker.typing(in: fieldID)
         recordFieldTraits()
     }
 }

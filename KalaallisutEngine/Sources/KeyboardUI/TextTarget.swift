@@ -54,6 +54,9 @@ public protocol TextTarget: AnyObject {
     /// A field the app marks as an address or location, where a street name
     /// is likely even as the first word.
     var isAddressField: Bool { get }
+    /// Whether sentences start with a capital here. False where the app asks
+    /// for none, as for email addresses and user names.
+    var wantsCapitals: Bool { get }
     /// The text selected in the field, if any (for copying).
     var selectedText: String? { get }
     /// Whether texts copied or pasted here may go in the clipboard history.
@@ -64,6 +67,7 @@ public protocol TextTarget: AnyObject {
 extension TextTarget {
     public var keepsClipboard: Bool { true }
     public var isAddressField: Bool { false }
+    public var wantsCapitals: Bool { true }
 }
 
 /// Adapter for the real keyboard extension.
@@ -105,6 +109,8 @@ public final class ProxyTarget: TextTarget {
         return [.fullStreetAddress, .streetAddressLine1, .streetAddressLine2,
                 .location, .addressCity].contains(c)
     }
+
+    public var wantsCapitals: Bool { proxy.autocapitalizationType != UITextAutocapitalizationType.none }
 
     public var selectedText: String? { proxy.selectedText }
 

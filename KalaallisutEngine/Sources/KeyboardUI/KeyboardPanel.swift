@@ -20,6 +20,11 @@ public final class KeyboardPanel: UIView {
     /// large iPad layout's number-row keys type the character above ("!"),
     /// so "1" at the start of a sentence stays "1".
     private var shiftByUser = false
+    /// When shift was last tapped, and when a key (or a word picked, pasted or
+    /// swiped) last changed the text: see `followText`.
+    private var shiftTapped: CFTimeInterval = 0
+    private var lastEdit: CFTimeInterval = 0
+    private var shiftTimer: Timer?
     private var backspaceTimer: Timer?
 
     /// Reused for every key press: allocating a fresh glass view per
@@ -108,14 +113,12 @@ public final class KeyboardPanel: UIView {
             addSubview(bg)
         }
         build()
-        // Derive shift from the text already in the field. Assuming an empty
-        // field would wrongly capitalise the first letter typed into a field
-        // that already has content — and would make the first shift tap latch
-        // caps lock instead of shifting.
+        // In the extension iOS has not handed over the field's text yet;
+        // `updateSuggestions` sees to shift when it does.
         let ctx = target.contextBefore
         isShifted = Self.shouldCapitalise(after: ctx)
         rebuildKeys()
-        refresh(context: ctx, applyAutoCap: false)
+        suggest(for: ctx)
         // Docking, undocking or floating the iPad keyboard changes its width
         // class: switch between the iPad and iPhone arrangements.
         registerForTraitChanges([UITraitHorizontalSizeClass.self, UITraitUserInterfaceIdiom.self]) {
@@ -142,22 +145,21 @@ public final class KeyboardPanel: UIView {
 
     /// The keyboard's height: the suggestion strip plus four key rows (five
     /// with the number row), as tall as the system keyboard (see KeyMetrics).
-    /// `globe`: whether iOS asks for a globe key. `switchedTo`: see there.
+    /// `globe`: whether iOS asks for a globe key. `room`: see there.
     public static func preferredHeight(for traits: UITraitCollection, screen: CGSize, globe: Bool,
-                                       numberRow: Bool = false, switchedTo: Bool = false) -> CGFloat {
+                                       numberRow: Bool = false, room: RoomAbove = .none) -> CGFloat {
         let style = style(for: traits)
         let m = KeyMetrics.current(style: style, screen: screen,
                                    isPhone: traits.userInterfaceIdiom == .phone, globe: globe,
-                                   switchedTo: switchedTo)
+                                   room: room)
         // An iPhone with a home button, sideways: little room, so the number
         // row adds less than a whole row.
         if style == .phone, globe, numberRow, screen.width > screen.height { return m.height(rows: 4) + 40 }
         return m.height(rows: numberRow || style == .padLarge ? 5 : 4)   // the large iPad has digits already
     }
 
-    /// The globe key brought the keyboard up, so iOS adds room of its own
-    /// above it and the suggestion strip is lower (see ArrivalTracker).
-    public var switchedTo = false { didSet { if switchedTo != oldValue { updateMetrics() } } }
+    /// Room iOS has put above the keyboard: the suggestion strip is lower then.
+    public var room = RoomAbove.none { didSet { if room != oldValue { updateMetrics() } } }
 
     /// The sizes the keys are laid out in now.
     private var metrics = KeyMetrics.plain(row: 54, side: 0)
@@ -174,7 +176,7 @@ public final class KeyboardPanel: UIView {
         let m = KeyMetrics.current(style: Self.style(for: traitCollection),
                                    screen: turned ? CGSize(width: long, height: short) : CGSize(width: short, height: long),
                                    isPhone: traitCollection.userInterfaceIdiom == .phone,
-                                   globe: showsNextKeyboardKey, switchedTo: switchedTo,
+                                   globe: showsNextKeyboardKey, room: room,
                                    side: insetsKeys ? 3 : 0)
         guard m != metrics else { return }
         metrics = m
@@ -1561,7 +1563,7 @@ public final class KeyboardPanel: UIView {
         // punctuation gets its space first.
         let needsSpace = ctx.last.map { !$0.isWhitespace && !"([{\"'“‘«/-".contains($0) } ?? false
         let spaced = needsSpace ? ctx + " " : ctx
-        let capital = isShifted || Self.shouldCapitalise(after: spaced)
+        let capital = isShifted || startsCapital(after: spaced)
         let shown = words.map { w -> String in
             if capsLock { return w.uppercased() }
             return capital ? w.prefix(1).uppercased() + w.dropFirst() : w
@@ -1779,6 +1781,7 @@ public final class KeyboardPanel: UIView {
             capsLock.toggle()
             isShifted = capsLock
             shiftByUser = false
+            shiftTapped = CACurrentMediaTime()
             refreshShiftState()
             return
         case .backspace:
@@ -1788,6 +1791,7 @@ public final class KeyboardPanel: UIView {
             else if capsLock { capsLock = false; isShifted = false }
             else { isShifted = true }
             shiftByUser = isShifted && !capsLock
+            shiftTapped = CACurrentMediaTime()
             refreshShiftState()
             // Return early: auto-capitalisation must not run here, or it would
             // immediately undo the shift the user just pressed.
@@ -1845,16 +1849,33 @@ public final class KeyboardPanel: UIView {
             || before.hasSuffix("! ") || before.hasSuffix("\n")
     }
 
+    /// The same in this field, which may want no capitals.
+    private func startsCapital(after before: String) -> Bool {
+        target?.wantsCapitals != false && Self.shouldCapitalise(after: before)
+    }
+
     private func autoCapitalise(for ctx: String) {
         guard !capsLock else { return }
-        let should = Self.shouldCapitalise(after: ctx)
+        let should = startsCapital(after: ctx)
         if should != isShifted { isShifted = should; shiftByUser = false; refreshShiftState() }
     }
 
-    /// Re-derive shift when the text changes underneath us (cursor moved, host
-    /// field replaced its contents).
-    public func syncShiftState() {
-        autoCapitalise(for: target?.contextBefore ?? "")
+    /// Shift for a text our own keys did not leave: there already when the
+    /// keyboard opened, emptied by the app after sending, or with the cursor
+    /// in another place. An app may report our own keys late, each with the
+    /// text as it was then, so this waits for a pause in the typing; and a
+    /// shift just tapped stays.
+    private func followText(_ ctx: String) {
+        shiftTimer?.invalidate()
+        let now = CACurrentMediaTime(), wait = lastEdit + 0.3 - now
+        guard now - shiftTapped > 1 else { return }
+        guard wait > 0 else { return autoCapitalise(for: ctx) }
+        shiftTimer = Timer.scheduledTimer(withTimeInterval: wait, repeats: false) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.followText(self.target?.contextBefore ?? "")
+            }
+        }
     }
 
     // MARK: - prediction
@@ -1887,7 +1908,9 @@ public final class KeyboardPanel: UIView {
     /// Called by the host on `textDidChange` (and by the preview). Skips the
     /// work when the text is what the last keystroke already handled.
     public func updateSuggestions() {
-        refresh(context: target?.contextBefore ?? "", applyAutoCap: false)
+        let ctx = target?.contextBefore ?? ""
+        if ctx != lastContext { followText(ctx) }
+        suggest(for: ctx)
     }
 
     /// The host moved to another field (or the keyboard reappeared): its
@@ -1954,8 +1977,14 @@ public final class KeyboardPanel: UIView {
         }
     }
 
+    /// After a change of our own.
     private func refresh(context ctx: String, applyAutoCap: Bool) {
+        lastEdit = CACurrentMediaTime()
         if applyAutoCap { autoCapitalise(for: ctx) }
+        suggest(for: ctx)
+    }
+
+    private func suggest(for ctx: String) {
         guard ctx != lastContext else { return }
         lastContext = ctx
         correctionTask?.cancel()

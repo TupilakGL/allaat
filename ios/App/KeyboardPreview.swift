@@ -142,7 +142,6 @@ final class PreviewController: UIViewController, UITextViewDelegate {
            i + 1 < CommandLine.arguments.count {
             textView.text = CommandLine.arguments[i + 1]
             panel?.updateSuggestions()
-            panel?.syncShiftState()
         }
     }
 
